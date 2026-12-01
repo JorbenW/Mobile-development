@@ -12,6 +12,7 @@ import edu.ap.savebite.SaveBiteApplication
 import edu.ap.savebite.data.BagRepository
 import edu.ap.savebite.data.LocationRepository
 import edu.ap.savebite.data.model.Bag
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,6 +45,9 @@ class MapViewModel(
     private val _uiState = MutableStateFlow(MapUiState())
     val uiState: StateFlow<MapUiState> = _uiState.asStateFlow()
 
+    /** The last list from Firestore, filtered again every minute for pickup windows that end. */
+    private var lastBags: List<Bag> = emptyList()
+
     init {
         viewModelScope.launch {
             locationRepository.chosenLocation.collect { location -> _uiState.update { it.copy(location = location) } }
@@ -53,15 +57,25 @@ class MapViewModel(
 
     private fun observeBags() {
         viewModelScope.launch {
-            bagRepository.observeAvailableBags()
+            bagRepository.observeAvailableBagsWithSource()
                 .catch { e ->
                     Log.w(TAG, "Loading the bags failed", e)
                     _uiState.update { it.copy(isLoading = false, errorMessage = R.string.error_map_load_failed) }
                 }
                 // Same flow as Ontdekken: a sold-out bag disappears here without reloading (K5)
-                .collect { bags ->
-                    _uiState.update { it.copy(stores = toMarkers(bags), isLoading = false, errorMessage = null) }
+                .collect { (bags, fromCache) ->
+                    lastBags = bags
+                    // Nothing in the offline cache: no internet, not "no bags" (G1)
+                    val error = if (bags.isEmpty() && fromCache) R.string.error_no_internet else null
+                    _uiState.update { it.copy(stores = toMarkers(bags), isLoading = false, errorMessage = error) }
                 }
+        }
+        // Firestore sends nothing when a pickup window ends, so check the time ourselves
+        viewModelScope.launch {
+            while (true) {
+                delay(60_000)
+                _uiState.update { it.copy(stores = toMarkers(lastBags)) }
+            }
         }
     }
 
