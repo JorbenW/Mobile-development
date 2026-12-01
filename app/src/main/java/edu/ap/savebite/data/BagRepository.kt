@@ -81,4 +81,13 @@ class BagRepository(private val firestore: FirebaseFirestore) {
         bags.whereEqualTo("storeId", storeId)
             .snapshots()
             .map { snapshot -> snapshot.toObjects(Bag::class.java) }
+
+    /**
+     * All bags a customer can still reserve, realtime (K3, K4, K5): shared by the list and the map,
+     * so a sold-out bag disappears from both at once. Sorting and filtering happen in the ViewModel (ADR 0005).
+     */
+    fun observeAvailableBags(): Flow<List<Bag>> =
+        bags.whereEqualTo("active", true)
+            .snapshots()
+            .map { snapshot -> snapshot.toObjects(Bag::class.java).filter { it.quantityLeft > 0 } }
 }
