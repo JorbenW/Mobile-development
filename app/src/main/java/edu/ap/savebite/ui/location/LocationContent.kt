@@ -46,7 +46,14 @@ import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Tomato
 
 /** Where the customer is in the permission flow. Only screen state, so it lives here. */
-private enum class LocationStep { EXPLAIN, APPROXIMATE, REFUSED }
+private enum class LocationStep {
+    EXPLAIN,
+    APPROXIMATE,
+    /** Refused once: the dialog can still be shown again. */
+    REFUSED,
+    /** Refused for good (second refusal or "Niet meer vragen"): only the app settings can allow it. */
+    DENIED_FOREVER,
+}
 
 private val LOCATION_PERMISSIONS = arrayOf(
     Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION
@@ -77,7 +84,11 @@ fun LocationContent(
             }
             // Only approximate: still usable, but tell the customer the distances can be off
             results[Manifest.permission.ACCESS_COARSE_LOCATION] == true -> LocationStep.APPROXIMATE
-            else -> LocationStep.REFUSED
+            // Checked here, right after the answer: the step must change for the screen to update
+            activity != null && ActivityCompat.shouldShowRequestPermissionRationale(
+                activity, Manifest.permission.ACCESS_FINE_LOCATION
+            ) -> LocationStep.REFUSED
+            else -> LocationStep.DENIED_FOREVER
         }
     }
 
@@ -131,11 +142,8 @@ fun LocationContent(
                     onClick = viewModel::useDeviceLocation
                 )
             }
-            LocationStep.REFUSED -> PermissionRefused(
-                // False after "Niet meer vragen" or a second refusal: Android no longer shows the dialog
-                shouldShowRationale = activity != null && ActivityCompat.shouldShowRequestPermissionRationale(
-                    activity, Manifest.permission.ACCESS_FINE_LOCATION
-                ),
+            LocationStep.REFUSED, LocationStep.DENIED_FOREVER -> PermissionRefused(
+                shouldShowRationale = step == LocationStep.REFUSED,
                 rationale = stringResource(R.string.location_customer_rationale),
                 askAgainText = stringResource(R.string.location_permission_ask_again),
                 onAskAgain = { launcher.launch(LOCATION_PERMISSIONS) },
@@ -146,7 +154,7 @@ fun LocationContent(
         uiState.errorMessage?.let { ErrorMessage(stringResource(it)) }
 
         // Without the device location, the customer picks the place on the map
-        if (step == LocationStep.REFUSED || uiState.errorMessage != null) {
+        if (step == LocationStep.REFUSED || step == LocationStep.DENIED_FOREVER || uiState.errorMessage != null) {
             InfoMessage(stringResource(R.string.location_pin_hint))
             OsmMap(
                 pinLat = pinLat,
