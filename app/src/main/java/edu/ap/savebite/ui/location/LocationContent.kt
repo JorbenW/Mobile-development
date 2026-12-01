@@ -21,7 +21,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -92,12 +91,12 @@ fun LocationContent(
         }
     }
 
-    // On opening and after returning from the app settings: permission already there, so no need to ask
-    val currentStep by rememberUpdatedState(step)
+    // On opening and after returning from the app settings: permission already there, so no need to ask.
+    // Reads `step` itself, not rememberUpdatedState: ON_RESUME comes right after the answer, before a recomposition
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME && currentStep != LocationStep.APPROXIMATE &&
+            if (event == Lifecycle.Event.ON_RESUME && step != LocationStep.APPROXIMATE &&
                 viewModel.hasPermission()
             ) {
                 viewModel.useDeviceLocation()
