@@ -9,7 +9,9 @@ import androidx.core.content.ContextCompat
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.tasks.await
+import org.osmdroid.util.GeoPoint
 
 /**
  * The current location of the device, for the ViewModels (analysis §4: FusedLocationProviderClient).
@@ -18,6 +20,12 @@ import kotlinx.coroutines.tasks.await
 class LocationRepository(context: Context) {
     private val appContext = context.applicationContext
     private val client = LocationServices.getFusedLocationProviderClient(appContext)
+
+    /**
+     * Where the customer searches from (K1): the device location, or a pin they placed when they
+     * refused the permission. Null until one of the two is set. Discover and Map both read it.
+     */
+    val chosenLocation = MutableStateFlow<GeoPoint?>(null)
 
     /** True when the user allowed at least the approximate location. */
     fun hasPermission(): Boolean =
