@@ -2,9 +2,11 @@ package edu.ap.savebite.data
 
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.MetadataChanges
 import com.google.firebase.firestore.snapshots
 import edu.ap.savebite.data.model.Bag
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
@@ -86,8 +88,19 @@ class BagRepository(private val firestore: FirebaseFirestore) {
      * All bags a customer can still reserve, realtime (K3, K4, K5): shared by the list and the map,
      * so a sold-out bag disappears from both at once. Sorting and filtering happen in the ViewModel (ADR 0005).
      */
-    fun observeAvailableBags(): Flow<List<Bag>> =
+    fun observeAvailableBags(): Flow<List<Bag>> = observeAvailableBagsWithSource().map { it.first }
+        // A change of only the source gives the same list again: let the list screen skip it
+        .distinctUntilChanged()
+
+    /**
+     * Same list, plus true when it came from the offline cache instead of the server (G1):
+     * without internet Firestore gives no error, only the (often empty) cache.
+     * MetadataChanges.INCLUDE: also a new value when only the source changes, e.g. when the internet comes back.
+     */
+    fun observeAvailableBagsWithSource(): Flow<Pair<List<Bag>, Boolean>> =
         bags.whereEqualTo("active", true)
-            .snapshots()
-            .map { snapshot -> snapshot.toObjects(Bag::class.java).filter { it.quantityLeft > 0 } }
+            .snapshots(MetadataChanges.INCLUDE)
+            .map { snapshot ->
+                snapshot.toObjects(Bag::class.java).filter { it.quantityLeft > 0 } to snapshot.metadata.isFromCache
+            }
 }

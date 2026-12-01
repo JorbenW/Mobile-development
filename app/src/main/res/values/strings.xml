@@ -156,4 +156,19 @@
     <string name="error_bag_save_failed">Je pakket kon niet opgeslagen worden. Probeer het opnieuw.</string>
     <string name="error_bag_saved_offline">Geen internet. Je pakket wordt aangeboden zodra je weer verbinding hebt.</string>
 
+    <!-- Kaart -->
+    <string name="location_title">Waar zoek je pakketten?</string>
+    <string name="location_customer_explain">SaveBite toont pakketten bij winkels in jouw buurt. Daarvoor hebben we je locatie nodig. We gebruiken ze alleen om pakketten in de buurt te zoeken.</string>
+    <string name="location_customer_approximate">Je deelt alleen je benaderde locatie. De afstanden tot de winkels kunnen daardoor een eind afwijken.</string>
+    <string name="location_continue_approximate">Doorgaan met benaderde locatie</string>
+    <string name="location_customer_rationale">Zonder je locatie weet SaveBite niet welke pakketten dichtbij zijn. Geef toegang, of zet hieronder zelf een pin.</string>
+    <string name="location_customer_denied_forever">De toegang tot je locatie is geweigerd. Zet ze aan in de instellingen van de app, of zet hieronder zelf een pin.</string>
+    <string name="location_pin_hint">Tik op de kaart waar je pakketten wil zoeken. Je kan de pin daarna verslepen.</string>
+    <string name="location_use_pin">Zoek rond deze pin</string>
+    <string name="location_loading">Je locatie bepalen…</string>
+    <string name="map_my_location">Jouw locatie</string>
+    <string name="map_no_bags">Er zijn nu geen pakketten beschikbaar. Kijk later nog eens.</string>
+    <string name="map_view_store">Bekijk</string>
+    <string name="error_map_load_failed">De pakketten konden niet geladen worden. Controleer je internet.</string>
+
 </resources>
