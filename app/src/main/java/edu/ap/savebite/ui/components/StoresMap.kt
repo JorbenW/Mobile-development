@@ -3,8 +3,10 @@ package edu.ap.savebite.ui.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -17,6 +19,7 @@ import edu.ap.savebite.R
 import edu.ap.savebite.ui.map.StoreMarker
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
@@ -73,6 +76,8 @@ fun StoresMap(
         }
     }
     val storeMarkers = remember { mutableListOf<Marker>() }
+    // Zoom to the customer and all stores once; later realtime updates keep the zoom the customer chose
+    var zoomedToStores by remember { mutableStateOf(false) }
 
     // Lifecycle of the MapView, as in OsmMap
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -114,6 +119,16 @@ fun StoresMap(
                 }
             }
             map.overlays.addAll(storeMarkers)
+            if (!zoomedToStores && stores.isNotEmpty()) {
+                zoomedToStores = true
+                val box = BoundingBox.fromGeoPoints(stores.map { it.position } + myLocation)
+                // post: the map must have its size before it can fit the box
+                map.post {
+                    map.zoomToBoundingBox(box, false, 150)
+                    // One store next to the customer: do not zoom in to street level
+                    if (map.zoomLevelDouble > 16.0) map.controller.setZoom(16.0)
+                }
+            }
             map.invalidate()
         },
         modifier = modifier
