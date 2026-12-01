@@ -1,20 +1,14 @@
 package edu.ap.savebite.ui.components
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import edu.ap.savebite.R
 import edu.ap.savebite.ui.map.StoreMarker
 import org.osmdroid.events.MapEventsReceiver
@@ -77,24 +71,9 @@ fun StoresMap(
     }
     val storeMarkers = remember { mutableListOf<Marker>() }
     // Zoom to the customer and all stores once; later realtime updates keep the zoom the customer chose
-    var zoomedToStores by remember { mutableStateOf(false) }
+    val zoomedToStores = remember { booleanArrayOf(false) }
 
-    // Lifecycle of the MapView, as in OsmMap
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle, mapView) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
-                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
-                else -> Unit
-            }
-        }
-        lifecycle.addObserver(observer)
-        onDispose {
-            lifecycle.removeObserver(observer)
-            mapView.onDetach()
-        }
-    }
+    MapLifecycle(mapView)
 
     AndroidView(
         factory = { mapView },
@@ -119,8 +98,8 @@ fun StoresMap(
                 }
             }
             map.overlays.addAll(storeMarkers)
-            if (!zoomedToStores && stores.isNotEmpty()) {
-                zoomedToStores = true
+            if (!zoomedToStores[0] && stores.isNotEmpty()) {
+                zoomedToStores[0] = true
                 val box = BoundingBox.fromGeoPoints(stores.map { it.position } + myLocation)
                 // post: the map must have its size before it can fit the box
                 map.post {

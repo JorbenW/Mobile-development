@@ -83,23 +83,7 @@ fun OsmMap(
         }
     }
 
-    // Lifecycle of the MapView (lab OSM, there still in comments):
-    // stop loading tiles in the background and free memory when the screen disappears.
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle, mapView) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
-                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
-                else -> Unit
-            }
-        }
-        lifecycle.addObserver(observer)
-        onDispose {
-            lifecycle.removeObserver(observer)
-            mapView.onDetach()
-        }
-    }
+    MapLifecycle(mapView)
 
     AndroidView(
         factory = { mapView },
@@ -118,4 +102,27 @@ fun OsmMap(
         },
         modifier = modifier
     )
+}
+
+/**
+ * Lifecycle of a MapView (lab OSM, there still in comments): stop loading tiles in the background
+ * and free memory when the screen disappears. Shared by [OsmMap] and [StoresMap].
+ */
+@Composable
+fun MapLifecycle(mapView: MapView) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, mapView) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> mapView.onResume()
+                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            mapView.onDetach()
+        }
+    }
 }
