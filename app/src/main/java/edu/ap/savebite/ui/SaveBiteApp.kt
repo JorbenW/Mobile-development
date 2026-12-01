@@ -53,6 +53,7 @@ import edu.ap.savebite.ui.bag.BagFormScreen
 import edu.ap.savebite.ui.bag.BagFormViewModel
 import edu.ap.savebite.ui.bags.MyBagsScreen
 import edu.ap.savebite.ui.login.LoginScreen
+import edu.ap.savebite.ui.map.MapScreen
 import edu.ap.savebite.ui.register.RegisterScreen
 import edu.ap.savebite.ui.start.StartScreen
 import edu.ap.savebite.ui.store.MyStoreScreen
@@ -182,9 +183,12 @@ fun SaveBiteApp(
                     onSaved = { navController.popBackStack() }
                 )
             }
+            composable(SaveBiteScreen.Map.name) {
+                MapScreen()
+            }
             val builtScreens = listOf(
                 SaveBiteScreen.Start, SaveBiteScreen.Login, SaveBiteScreen.Register, SaveBiteScreen.MyStore,
-                SaveBiteScreen.MyBags, SaveBiteScreen.BagForm
+                SaveBiteScreen.MyBags, SaveBiteScreen.BagForm, SaveBiteScreen.Map
             )
             (SaveBiteScreen.entries - builtScreens).forEach { screen ->
                 composable(screen.name) { PlaceholderScreen(screen) }
