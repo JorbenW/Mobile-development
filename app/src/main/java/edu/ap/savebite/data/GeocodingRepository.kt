@@ -21,12 +21,16 @@ class GeocodingRepository(
     private val mutex = Mutex()
     private var lastRequestAt = 0L
 
-    /** Coordinates → address (H2). Returns null when Nominatim finds no address at this place. */
-    suspend fun reverse(lat: Double, lon: Double): CachedAddress? {
-        val key = cacheKey(lat, lon)
+    /**
+     * Coordinates → address. Returns null when Nominatim finds no address at this place.
+     * @param zoom 18 = building, street + number (H2); 10 = municipality (K2)
+     */
+    suspend fun reverse(lat: Double, lon: Double, zoom: Int = ZOOM_ADDRESS): CachedAddress? {
+        // The zoom is part of the key: the same place gives another answer at zoom 10 than at 18
+        val key = cacheKey(lat, lon, zoom)
         cache.get(key)?.let { return it }
 
-        val result = throttled { nominatim.reverse(lat, lon) }
+        val result = throttled { nominatim.reverse(lat, lon, zoom) }
         if (result.error != null || result.displayName == null) return null
 
         val address = CachedAddress(
@@ -41,6 +45,12 @@ class GeocodingRepository(
         cache.insert(address)
         return address
     }
+
+    /**
+     * The municipality at this place, for "Pakketten in de buurt van {gemeente}" (K2).
+     * Uses zoom 10 and the same cache. Returns null when Nominatim finds no municipality.
+     */
+    suspend fun municipality(lat: Double, lon: Double): String? = reverse(lat, lon, ZOOM_MUNICIPALITY)?.city
 
     /** Address → coordinates, e.g. "Meir 1, 2000 Antwerpen". Returns null when nothing is found. */
     suspend fun search(address: String): SearchResult? =
@@ -59,8 +69,14 @@ class GeocodingRepository(
 
     private companion object {
         const val MIN_INTERVAL_MS = 1_000L
+        const val ZOOM_ADDRESS = 18
+        const val ZOOM_MUNICIPALITY = 10
 
-        // Locale.US: a Belgian device would otherwise write a comma as decimal separator
-        fun cacheKey(lat: Double, lon: Double) = String.format(Locale.US, "%.4f,%.4f", lat, lon)
+        /**
+         * Latitude and longitude rounded to 4 decimals (about 10 m), plus the zoom: "51.2194,4.4025,z10".
+         * Locale.US: a Belgian device would otherwise write a comma as decimal separator.
+         * Keys from before the zoom (without ",z") are simply no longer read; the Room schema stays the same.
+         */
+        fun cacheKey(lat: Double, lon: Double, zoom: Int) = String.format(Locale.US, "%.4f,%.4f,z%d", lat, lon, zoom)
     }
 }
