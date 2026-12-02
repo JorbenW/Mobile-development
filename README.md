@@ -1,2 +1,2 @@
 # Mobile Development
-# Groep 11
+# Groep 6
