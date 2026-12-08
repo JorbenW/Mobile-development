@@ -20,13 +20,24 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.osmdroid.util.GeoPoint
+import java.text.NumberFormat
 import java.util.Date
+import java.util.Locale
+
+/** An available bag of a store, to choose from in the store card. */
+data class StoreBag(
+    val id: String,
+    val title: String,
+    /** e.g. "€ 3,50" */
+    val price: String,
+)
 
 /** One marker on the map: a store with at least one available bag. */
 data class StoreMarker(
     val storeId: String,
     val storeName: String,
     val position: GeoPoint,
+    val bags: List<StoreBag>,
 )
 
 data class MapUiState(
@@ -87,12 +98,19 @@ class MapViewModel(
             .groupBy { it.storeId }
             .map { (storeId, storeBags) ->
                 val bag = storeBags.first()
-                StoreMarker(storeId, bag.storeName, GeoPoint(bag.location!!.latitude, bag.location.longitude))
+                StoreMarker(
+                    storeId = storeId,
+                    storeName = bag.storeName,
+                    position = GeoPoint(bag.location!!.latitude, bag.location.longitude),
+                    bags = storeBags.map { StoreBag(it.id, it.title, euro.format(it.price)) }
+                )
             }
     }
 
     companion object {
         private const val TAG = "MapViewModel"
+
+        private val euro = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("nl-BE"))
 
         val Factory = viewModelFactory {
             initializer {

@@ -2,14 +2,20 @@ package edu.ap.savebite.ui.map
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +43,10 @@ import edu.ap.savebite.ui.theme.Tomato
 
 /** Kaart (K4): the location screen first (K1), then the map with one marker per store. */
 @Composable
-fun MapScreen(viewModel: MapViewModel = viewModel(factory = MapViewModel.Factory)) {
+fun MapScreen(
+    onBagClick: (bagId: String) -> Unit,
+    viewModel: MapViewModel = viewModel(factory = MapViewModel.Factory)
+) {
     val uiState by viewModel.uiState.collectAsState()
     val location = uiState.location
     if (location == null) {
@@ -66,16 +75,18 @@ fun MapScreen(viewModel: MapViewModel = viewModel(factory = MapViewModel.Factory
 
         // A store that sells out disappears from the list, so its card closes too (K5)
         uiState.stores.find { it.storeId == selectedStoreId }?.let { store ->
-            StoreCard(store, Modifier.align(Alignment.BottomCenter).padding(12.dp))
+            StoreCard(store, onBagClick, Modifier.align(Alignment.BottomCenter).padding(12.dp))
         }
     }
 }
 
+/** The tapped store (K4). "Bekijk" opens its bag (K7), or first a choice when the store has more than one. */
 @Composable
-private fun StoreCard(store: StoreMarker, modifier: Modifier = Modifier) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+private fun StoreCard(store: StoreMarker, onBagClick: (bagId: String) -> Unit, modifier: Modifier = Modifier) {
+    // Only screen state, so it lives here; another store starts closed again
+    var showBags by rememberSaveable(store.storeId) { mutableStateOf(false) }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier
             .fillMaxWidth()
             .hardShadow()
@@ -83,18 +94,44 @@ private fun StoreCard(store: StoreMarker, modifier: Modifier = Modifier) {
             .border(2.dp, Ink, MaterialTheme.shapes.medium)
             .padding(14.dp)
     ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                store.storeName,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            SaveBiteSecondaryButton(
+                text = stringResource(R.string.map_view_store),
+                onClick = { store.bags.singleOrNull()?.let { onBagClick(it.id) } ?: run { showBags = !showBags } },
+                modifier = Modifier.width(110.dp)
+            )
+        }
+        if (showBags) {
+            // Scrolls, so a store with many bags does not cover the whole map
+            Column(Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())) {
+                store.bags.forEach { bag -> BagChoice(bag, onClick = { onBagClick(bag.id) }) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BagChoice(bag: StoreBag, onClick: () -> Unit) {
+    HorizontalDivider(color = Ink)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 48.dp)
+    ) {
         Text(
-            store.storeName,
-            style = MaterialTheme.typography.titleMedium,
-            maxLines = 2,
+            bag.title,
+            style = MaterialTheme.typography.bodyLarge,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
-        // shortcut: does nothing yet, opens the bag detail once K7 exists
-        SaveBiteSecondaryButton(
-            text = stringResource(R.string.map_view_store),
-            onClick = {},
-            modifier = Modifier.width(110.dp)
-        )
+        Text(bag.price, style = MaterialTheme.typography.titleMedium)
     }
 }

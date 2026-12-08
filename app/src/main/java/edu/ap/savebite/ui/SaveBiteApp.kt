@@ -192,7 +192,7 @@ fun SaveBiteApp(
                 )
             }
             composable(SaveBiteScreen.Map.name) {
-                MapScreen()
+                MapScreen(onBagClick = { navController.navigateToBag(it) })
             }
             composable(SaveBiteScreen.Discover.name) {
                 DiscoverScreen(onBagClick = { navController.navigateToBag(it) })
