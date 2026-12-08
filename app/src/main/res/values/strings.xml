@@ -197,5 +197,38 @@
     <string name="reserved_bags">%1$d × %2$s</string>
     <string name="reserved_total">Totaal %1$s</string>
     <string name="reserved_done">Klaar</string>
+    <string name="reserved_to_orders">Naar Bestellingen</string>
+
+    <!-- Bestellingen -->
+    <string name="orders_empty">Je hebt nog geen reservaties.</string>
+    <string name="orders_active">Actief</string>
+    <string name="orders_past">Vroeger</string>
+    <string name="orders_code">Ophaalcode %1$s</string>
+    <string name="status_reserved">Gereserveerd</string>
+    <string name="status_collected">Opgehaald</string>
+    <string name="status_cancelled">Geannuleerd</string>
+    <string name="status_expired">Verlopen</string>
+    <string name="cancel_reservation">Annuleren</string>
+    <string name="cancel_busy">Annuleren…</string>
+    <string name="cancel_title">Reservatie annuleren?</string>
+    <string name="cancel_question">%1$d × %2$s bij %3$s. De pakketten komen terug vrij voor anderen.</string>
+    <string name="cancel_confirm">Annuleren</string>
+    <string name="cancel_keep">Behouden</string>
+    <string name="error_cancel_too_late">Annuleren kan niet meer: het ophaalvenster is begonnen of de reservatie is al afgerond.</string>
+    <string name="screen_code_check">Code controleren</string>
+    <string name="label_pickup_code">Ophaalcode</string>
+    <string name="pickup_code_placeholder">bv. K7RX4P</string>
+    <string name="code_search">Zoeken</string>
+    <string name="code_searching">Zoeken…</string>
+    <string name="code_mark_collected">Opgehaald</string>
+    <string name="code_collected">Gemarkeerd als opgehaald. Je kunt de volgende code intikken.</string>
+    <string name="error_code_length">Een ophaalcode heeft 6 tekens.</string>
+    <string name="error_code_not_found">Deze code bestaat niet bij jouw winkel.</string>
+    <string name="error_code_already_collected">Deze reservatie is al opgehaald.</string>
+    <string name="error_code_cancelled">Deze reservatie is geannuleerd.</string>
+    <string name="error_code_not_reserved">Deze reservatie is intussen geannuleerd of al opgehaald.</string>
+    <string name="error_code_search_failed">De code kon niet opgezocht worden. Probeer het opnieuw.</string>
+    <string name="error_collect_failed">Markeren als opgehaald is niet gelukt. Probeer het opnieuw.</string>
+    <string name="error_cancel_failed">Annuleren is niet gelukt. Probeer het opnieuw.</string>
 
 </resources>

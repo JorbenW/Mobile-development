@@ -54,6 +54,7 @@ import edu.ap.savebite.ui.theme.Tomato
 fun MyBagsScreen(
     onNewBag: () -> Unit,
     onEditBag: (bagId: String) -> Unit,
+    onCodeCheck: () -> Unit,
     onGoToStore: () -> Unit,
     viewModel: MyBagsViewModel = viewModel(factory = MyBagsViewModel.Factory)
 ) {
@@ -64,13 +65,16 @@ fun MyBagsScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 4.dp)
         ) {
-            // shortcut: "Code check" (H6) from the wireframe comes in week 4
             SaveBiteButton(
                 text = stringResource(R.string.new_bag),
                 onClick = {
                     if (uiState.hasStore == false) viewModel.onNewBagWithoutStore() else onNewBag()
                 }
             )
+            // A pickup code only exists for a store, so without one there is nothing to check
+            if (uiState.hasStore != false) {
+                SaveBiteSecondaryButton(text = stringResource(R.string.screen_code_check), onClick = onCodeCheck)
+            }
             if (uiState.showNoStoreMessage) {
                 InfoMessage(stringResource(R.string.no_store_yet))
                 SaveBiteSecondaryButton(text = stringResource(R.string.go_to_my_store), onClick = onGoToStore)

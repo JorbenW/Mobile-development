@@ -7,11 +7,13 @@ import androidx.room.RoomDatabase
 
 /**
  * The only Room database of the app, as a singleton (lab Room).
- * FavoriteStore and CachedReservation are added in the coming weeks.
+ * FavoriteStore is added in a coming week.
+ * Version 2 adds CachedReservation; the destructive migration empties the address cache once.
  */
-@Database(entities = [CachedAddress::class], version = 1, exportSchema = false)
+@Database(entities = [CachedAddress::class, CachedReservation::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun cachedAddressDao(): CachedAddressDao
+    abstract fun cachedReservationDao(): CachedReservationDao
 
     companion object {
         @Volatile

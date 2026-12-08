@@ -52,11 +52,13 @@ import android.net.Uri
 import edu.ap.savebite.ui.bag.BagFormScreen
 import edu.ap.savebite.ui.bag.BagFormViewModel
 import edu.ap.savebite.ui.bags.MyBagsScreen
+import edu.ap.savebite.ui.codecheck.CodeCheckScreen
 import edu.ap.savebite.ui.login.LoginScreen
 import edu.ap.savebite.ui.detail.BagDetailScreen
 import edu.ap.savebite.ui.detail.BagDetailViewModel
 import edu.ap.savebite.ui.discover.DiscoverScreen
 import edu.ap.savebite.ui.map.MapScreen
+import edu.ap.savebite.ui.orders.OrdersScreen
 import edu.ap.savebite.ui.register.RegisterScreen
 import edu.ap.savebite.ui.start.StartScreen
 import edu.ap.savebite.ui.store.MyStoreScreen
@@ -75,7 +77,8 @@ enum class SaveBiteScreen(@StringRes val title: Int, val icon: ImageVector? = nu
     MyBags(R.string.screen_my_bags, Icons.AutoMirrored.Filled.List),
     MyStore(R.string.screen_my_store, Icons.Filled.Home),
     BagForm(R.string.screen_new_bag),
-    BagDetail(R.string.screen_bag_detail)
+    BagDetail(R.string.screen_bag_detail),
+    CodeCheck(R.string.screen_code_check)
 }
 
 /** Route of the bag form, with the bag to edit as optional argument (H7). */
@@ -170,6 +173,7 @@ fun SaveBiteApp(
                     onEditBag = { bagId ->
                         navController.navigate("${SaveBiteScreen.BagForm.name}?$BAG_ID=${Uri.encode(bagId)}")
                     },
+                    onCodeCheck = { navController.navigate(SaveBiteScreen.CodeCheck.name) { launchSingleTop = true } },
                     onGoToStore = {
                         navController.navigate(SaveBiteScreen.MyStore.name) {
                             popUpTo(SaveBiteScreen.MyBags.name)
@@ -205,12 +209,27 @@ fun SaveBiteApp(
                     defaultValue = ""
                 })
             ) {
-                BagDetailScreen(onBack = { navController.navigateUp() })
+                BagDetailScreen(
+                    onBack = { navController.navigateUp() },
+                    // Like a tab: Back from Bestellingen goes to Ontdekken, not to the detail
+                    onOrders = {
+                        navController.navigate(SaveBiteScreen.Orders.name) {
+                            popUpTo(SaveBiteScreen.Discover.name)
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+            composable(SaveBiteScreen.CodeCheck.name) {
+                CodeCheckScreen(onBack = { navController.navigateUp() })
+            }
+            composable(SaveBiteScreen.Orders.name) {
+                OrdersScreen()
             }
             val builtScreens = listOf(
                 SaveBiteScreen.Start, SaveBiteScreen.Login, SaveBiteScreen.Register, SaveBiteScreen.MyStore,
                 SaveBiteScreen.MyBags, SaveBiteScreen.BagForm, SaveBiteScreen.Map, SaveBiteScreen.Discover,
-                SaveBiteScreen.BagDetail
+                SaveBiteScreen.BagDetail, SaveBiteScreen.Orders, SaveBiteScreen.CodeCheck
             )
             (SaveBiteScreen.entries - builtScreens).forEach { screen ->
                 composable(screen.name) { PlaceholderScreen(screen) }
