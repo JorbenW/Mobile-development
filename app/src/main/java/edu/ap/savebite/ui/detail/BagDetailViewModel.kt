@@ -12,7 +12,11 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import edu.ap.savebite.R
 import edu.ap.savebite.SaveBiteApplication
+import edu.ap.savebite.data.AuthRepository
+import edu.ap.savebite.data.BagNotAvailableException
 import edu.ap.savebite.data.BagRepository
+import edu.ap.savebite.data.NotEnoughLeftException
+import edu.ap.savebite.data.ReservationRepository
 import edu.ap.savebite.data.StoreRepository
 import edu.ap.savebite.data.model.Bag
 import edu.ap.savebite.ui.authErrorMessage
@@ -61,11 +65,32 @@ data class BagDetailUiState(
     @StringRes val unavailableMessage: Int? = null,
     val isLoading: Boolean = true,
     @StringRes val errorMessage: Int? = null,
+    /** How many the customer wants, from 1 to what is left (K8). */
+    val quantity: Int = 1,
+    /** Price of [quantity] bags, e.g. "€ 7,00". */
+    val totalPrice: String = "",
+    val isReserving: Boolean = false,
+    /** Reserving failed, e.g. somebody else was faster. */
+    @StringRes val reserveError: Int? = null,
+    /** Set after a successful reservation; the screen then shows the pickup code (K9). */
+    val confirmation: Confirmation? = null,
 )
 
-/** Pakketdetail (K7): one bag with its store, realtime, so the number left is always right. */
+/** What the customer sees after reserving (K9). A copy, so a later change of the bag does not change it. */
+data class Confirmation(
+    val pickupCode: String,
+    val bagTitle: String,
+    val storeName: String,
+    val pickupWindow: String,
+    val quantity: Int,
+    val totalPrice: String,
+)
+
+/** Pakketdetail (K7): one bag with its store, realtime, and reserving it (K8, K9). */
 class BagDetailViewModel(
     savedStateHandle: SavedStateHandle,
+    private val authRepository: AuthRepository,
+    private val reservationRepository: ReservationRepository,
     private val bagRepository: BagRepository,
     private val storeRepository: StoreRepository,
     private val photoConverter: PhotoConverter,
@@ -75,6 +100,9 @@ class BagDetailViewModel(
 
     private val _uiState = MutableStateFlow(BagDetailUiState())
     val uiState: StateFlow<BagDetailUiState> = _uiState.asStateFlow()
+
+    /** Price of one bag, to calculate the total. */
+    private var unitPrice = 0.0
 
     /** The decoded photo with its Base64 text, so a new quantityLeft does not decode it again. */
     private var decodedPhoto: Pair<String, Bitmap?>? = null
@@ -106,9 +134,14 @@ class BagDetailViewModel(
             return
         }
         val detail = toDetail(bag)
+        unitPrice = bag.price
         _uiState.update {
+            // Somebody else reserved: never keep a quantity higher than what is left
+            val quantity = it.quantity.coerceIn(1, bag.quantityLeft.coerceAtLeast(1))
             it.copy(
                 bag = detail,
+                quantity = quantity,
+                totalPrice = totalPrice(quantity),
                 unavailableMessage = unavailableMessage(bag, now),
                 isLoading = false,
                 errorMessage = null
@@ -119,6 +152,57 @@ class BagDetailViewModel(
             loadAddress(bag.storeId)
         }
     }
+
+    fun onQuantityChange(quantity: Int) = _uiState.update {
+        val left = it.bag?.quantityLeft ?: 1
+        val newQuantity = quantity.coerceIn(1, left.coerceAtLeast(1))
+        it.copy(quantity = newQuantity, totalPrice = totalPrice(newQuantity), reserveError = null)
+    }
+
+    /** Reserves the chosen quantity (K8) and shows the pickup code (K9). */
+    fun reserve() {
+        val state = _uiState.value
+        val bag = state.bag ?: return
+        // A double tap must not reserve twice
+        if (state.isReserving || state.confirmation != null) return
+        val uid = authRepository.currentUid
+        if (uid == null) {
+            _uiState.update { it.copy(reserveError = R.string.error_reserve_failed) }
+            return
+        }
+        _uiState.update { it.copy(isReserving = true, reserveError = null) }
+        viewModelScope.launch {
+            try {
+                val reservation = reservationRepository.reserve(bagId, uid, state.quantity)
+                val confirmation = Confirmation(
+                    pickupCode = reservation.pickupCode,
+                    bagTitle = reservation.bagTitle,
+                    storeName = reservation.storeName,
+                    pickupWindow = bag.pickupWindow,
+                    quantity = reservation.quantity,
+                    totalPrice = state.totalPrice,
+                )
+                _uiState.update { it.copy(isReserving = false, confirmation = confirmation) }
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                Log.w(TAG, "Reserving failed", e)
+                _uiState.update { it.copy(isReserving = false, reserveError = reserveErrorMessage(e)) }
+            }
+        }
+    }
+
+    /** Firestore can wrap an exception from inside the transaction, so look at the cause too. */
+    @StringRes
+    private fun reserveErrorMessage(e: Exception): Int {
+        val causes = listOf(e, e.cause)
+        return when {
+            causes.any { it is NotEnoughLeftException } -> R.string.error_reserve_not_enough
+            causes.any { it is BagNotAvailableException } -> R.string.error_reserve_not_available
+            else -> authErrorMessage(e, R.string.error_reserve_failed)
+        }
+    }
+
+    private fun totalPrice(quantity: Int): String = euro.format(unitPrice * quantity)
 
     /** The address is not copied into the bag, so it comes from the store. */
     private fun loadAddress(storeId: String) {
@@ -186,6 +270,8 @@ class BagDetailViewModel(
                 val container = (this[APPLICATION_KEY] as SaveBiteApplication).container
                 BagDetailViewModel(
                     createSavedStateHandle(),
+                    container.authRepository,
+                    container.reservationRepository,
                     container.bagRepository,
                     container.storeRepository,
                     container.photoConverter

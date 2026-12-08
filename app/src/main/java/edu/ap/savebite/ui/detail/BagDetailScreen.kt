@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -30,7 +31,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,6 +43,7 @@ import edu.ap.savebite.R
 import edu.ap.savebite.ui.components.ErrorMessage
 import edu.ap.savebite.ui.components.InfoMessage
 import edu.ap.savebite.ui.components.OsmMap
+import edu.ap.savebite.ui.components.SaveBiteButton
 import edu.ap.savebite.ui.components.StatusBadge
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
@@ -46,13 +51,21 @@ import edu.ap.savebite.ui.theme.PhotoPeach
 import edu.ap.savebite.ui.theme.Slate
 import edu.ap.savebite.ui.theme.Tomato
 
-/** Pakketdetail (K7): photo, store, address, description, price, pickup window, number left and a small map. */
+/**
+ * Pakketdetail (K7): photo, store, address, description, price, pickup window, number left and a small map.
+ * Below it the customer reserves (K8); after that the screen shows the pickup code (K9).
+ */
 @Composable
 fun BagDetailScreen(
     onBack: () -> Unit,
     viewModel: BagDetailViewModel = viewModel(factory = BagDetailViewModel.Factory)
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    uiState.confirmation?.let { confirmation ->
+        ReservationConfirmation(confirmation, address = uiState.address, onDone = onBack)
+        return
+    }
 
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -84,6 +97,18 @@ fun BagDetailScreen(
             uiState.unavailableMessage?.let { InfoMessage(stringResource(it)) }
             BagInfo(bag)
             StoreInfo(bag, address = uiState.address, addressFailed = uiState.addressFailed)
+            // Above the button, so it does not fall below the edge of the screen
+            uiState.reserveError?.let { ErrorMessage(stringResource(it)) }
+            if (uiState.unavailableMessage == null) {
+                ReserveSection(
+                    quantity = uiState.quantity,
+                    quantityLeft = bag.quantityLeft,
+                    totalPrice = uiState.totalPrice,
+                    isReserving = uiState.isReserving,
+                    onQuantityChange = viewModel::onQuantityChange,
+                    onReserve = viewModel::reserve
+                )
+            }
         }
     }
 }
@@ -130,6 +155,68 @@ private fun StoreInfo(bag: BagDetail, address: String?, addressFailed: Boolean) 
             onPinMoved = null,
             zoom = 16.0,
             modifier = Modifier.fillMaxWidth().height(180.dp).clip(shape).border(2.dp, Ink, shape)
+        )
+    }
+}
+
+/** Choose how many, at most what is left, and reserve (K8). */
+@Composable
+private fun ReserveSection(
+    quantity: Int,
+    quantityLeft: Int,
+    totalPrice: String,
+    isReserving: Boolean,
+    onQuantityChange: (Int) -> Unit,
+    onReserve: () -> Unit
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.label_bag_quantity),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f)
+        )
+        QuantityButton(
+            symbol = "−",
+            description = stringResource(R.string.quantity_less),
+            enabled = quantity > 1 && !isReserving,
+            onClick = { onQuantityChange(quantity - 1) }
+        )
+        Text(
+            quantity.toString(),
+            style = MaterialTheme.typography.titleLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(min = 32.dp)
+        )
+        QuantityButton(
+            symbol = "+",
+            description = stringResource(R.string.quantity_more),
+            enabled = quantity < quantityLeft && !isReserving,
+            onClick = { onQuantityChange(quantity + 1) }
+        )
+    }
+    SaveBiteButton(
+        text = stringResource(R.string.reserve_for, totalPrice),
+        onClick = onReserve,
+        isLoading = isReserving,
+        // Room for the hard shadow below the button
+        modifier = Modifier.padding(bottom = 6.dp)
+    )
+}
+
+@Composable
+private fun QuantityButton(symbol: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+    OutlinedIconButton(
+        onClick = onClick,
+        enabled = enabled,
+        shape = MaterialTheme.shapes.small,
+        border = BorderStroke(2.dp, if (enabled) Ink else Ink.copy(alpha = 0.4f)),
+        modifier = Modifier.size(44.dp)
+    ) {
+        // TalkBack reads "Eén meer" instead of "+"
+        Text(
+            symbol,
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.clearAndSetSemantics { contentDescription = description }
         )
     }
 }
