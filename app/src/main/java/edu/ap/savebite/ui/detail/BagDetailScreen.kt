@@ -93,13 +93,15 @@ fun BagDetailScreen(
         }
         uiState.errorMessage?.let { ErrorMessage(stringResource(it)) }
         uiState.bag?.let { bag ->
-            // The bag can sell out or go offline while the customer is looking (K5)
-            uiState.unavailableMessage?.let { InfoMessage(stringResource(it)) }
+            // The bag can sell out or go offline while the customer is looking (K5). Not while reserving:
+            // taking the last bag yourself must not show "uitverkocht" just before the pickup code
+            val unavailable = uiState.unavailableMessage.takeUnless { uiState.isReserving }
+            unavailable?.let { InfoMessage(stringResource(it)) }
             BagInfo(bag)
             StoreInfo(bag, address = uiState.address, addressFailed = uiState.addressFailed)
             // Above the button, so it does not fall below the edge of the screen
             uiState.reserveError?.let { ErrorMessage(stringResource(it)) }
-            if (uiState.unavailableMessage == null) {
+            if (unavailable == null) {
                 ReserveSection(
                     quantity = uiState.quantity,
                     quantityLeft = bag.quantityLeft,

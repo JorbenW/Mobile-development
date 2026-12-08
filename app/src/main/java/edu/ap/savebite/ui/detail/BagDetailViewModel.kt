@@ -10,6 +10,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.google.firebase.Timestamp
 import edu.ap.savebite.R
 import edu.ap.savebite.SaveBiteApplication
 import edu.ap.savebite.data.AuthRepository
@@ -162,7 +163,7 @@ class BagDetailViewModel(
     /** Reserves the chosen quantity (K8) and shows the pickup code (K9). */
     fun reserve() {
         val state = _uiState.value
-        val bag = state.bag ?: return
+        if (state.bag == null) return
         // A double tap must not reserve twice
         if (state.isReserving || state.confirmation != null) return
         val uid = authRepository.currentUid
@@ -178,7 +179,7 @@ class BagDetailViewModel(
                     pickupCode = reservation.pickupCode,
                     bagTitle = reservation.bagTitle,
                     storeName = reservation.storeName,
-                    pickupWindow = bag.pickupWindow,
+                    pickupWindow = pickupWindow(reservation.pickupStart, reservation.pickupEnd),
                     quantity = reservation.quantity,
                     totalPrice = state.totalPrice,
                 )
@@ -234,12 +235,15 @@ class BagDetailViewModel(
         photo = photoFor(bag),
         price = euro.format(bag.price),
         originalValue = euro.format(bag.originalValue),
-        pickupWindow = listOfNotNull(bag.pickupStart, bag.pickupEnd)
-            .joinToString("–") { timeFormat.format(it.toDate()) },
+        pickupWindow = pickupWindow(bag.pickupStart, bag.pickupEnd),
         quantityLeft = bag.quantityLeft,
         storeLat = bag.location?.latitude,
         storeLon = bag.location?.longitude,
     )
+
+    /** e.g. "17:00–18:00" */
+    private fun pickupWindow(start: Timestamp?, end: Timestamp?): String =
+        listOfNotNull(start, end).joinToString("–") { timeFormat.format(it.toDate()) }
 
     /** Decodes on Dispatchers.Default (in PhotoConverter), not in the composable. */
     private suspend fun photoFor(bag: Bag): Bitmap? {

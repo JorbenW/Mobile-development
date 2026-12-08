@@ -1,11 +1,14 @@
 package edu.ap.savebite.data
 
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
 import edu.ap.savebite.data.model.Bag
 import edu.ap.savebite.data.model.Reservation
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.tasks.await
 import java.security.SecureRandom
 import java.util.Date
+import kotlin.random.Random
 
 /** Thrown when the customer wants more bags than there are left. */
 class NotEnoughLeftException(val left: Int) : Exception()
@@ -16,15 +19,33 @@ class BagNotAvailableException : Exception()
 class ReservationRepository(private val firestore: FirebaseFirestore) {
     private val bags = firestore.collection("bags")
     private val reservations = firestore.collection("reservations")
-    private val random = SecureRandom()
+    private val secureRandom = SecureRandom()
 
     /**
      * Reserves [quantity] bags (K8) and returns the reservation with its pickup code (K9).
-     * In a transaction: when two customers reserve the last bag at the same moment, Firestore
-     * runs the second one again with the new quantityLeft, so a bag is never sold twice.
-     * A transaction needs internet, so it fails offline.
+     *
+     * When two customers reserve at the same moment, the second one still has the old quantityLeft.
+     * firestore.rules then refuses it with PERMISSION_DENIED, and Firestore does not retry that by itself.
+     * So try again: the new attempt reads the new quantityLeft and succeeds, or says there are not enough left.
      */
     suspend fun reserve(bagId: String, customerId: String, quantity: Int): Reservation {
+        repeat(MAX_RETRIES) {
+            try {
+                return tryReserve(bagId, customerId, quantity)
+            } catch (e: FirebaseFirestoreException) {
+                if (e.code != FirebaseFirestoreException.Code.PERMISSION_DENIED) throw e
+            }
+            // A random pause, so the same customers do not collide again
+            delay(Random.nextLong(100, 600))
+        }
+        return tryReserve(bagId, customerId, quantity)
+    }
+
+    /**
+     * One attempt, in a transaction: lowering quantityLeft and creating the reservation both happen,
+     * or neither. A transaction needs internet, so it fails offline.
+     */
+    private suspend fun tryReserve(bagId: String, customerId: String, quantity: Int): Reservation {
         val bagRef = bags.document(bagId)
         val reservationRef = reservations.document()
         val pickupCode = newPickupCode()
@@ -45,17 +66,25 @@ class ReservationRepository(private val firestore: FirebaseFirestore) {
                 pickupStart = bag.pickupStart,
                 pickupEnd = bag.pickupEnd,
             )
-            // Both or nothing: firestore.rules checks that quantityLeft drops by exactly quantity
-            transaction.update(bagRef, "quantityLeft", bag.quantityLeft - quantity)
+            // Both or nothing: firestore.rules checks that quantityLeft drops by exactly quantity,
+            // and with lastReservationId that every drop belongs to one new reservation
+            transaction.update(
+                bagRef,
+                mapOf(
+                    "quantityLeft" to bag.quantityLeft - quantity,
+                    "lastReservationId" to reservationRef.id,
+                )
+            )
             transaction.set(reservationRef, reservation)
             reservation
         }.await()
     }
 
     private fun newPickupCode(): String =
-        (1..CODE_LENGTH).map { CODE_CHARS[random.nextInt(CODE_CHARS.length)] }.joinToString("")
+        (1..CODE_LENGTH).map { CODE_CHARS[secureRandom.nextInt(CODE_CHARS.length)] }.joinToString("")
 
     companion object {
+        private const val MAX_RETRIES = 5
         private const val CODE_LENGTH = 6
 
         /** Without 0/O and 1/I, which look the same when the merchant types the code. */
