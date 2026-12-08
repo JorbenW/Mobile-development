@@ -31,6 +31,15 @@ class BagRepository(private val firestore: FirebaseFirestore) {
         bags.document(bagId).get().await().toObject(Bag::class.java)
 
     /**
+     * One bag, realtime (K7), plus true when it came from the offline cache instead of the server (G1).
+     * The bag is null when it does not exist, or when it is not in the cache while there is no internet.
+     */
+    fun observeBagWithSource(bagId: String): Flow<Pair<Bag?, Boolean>> =
+        bags.document(bagId)
+            .snapshots(MetadataChanges.INCLUDE)
+            .map { snapshot -> snapshot.toObject(Bag::class.java) to snapshot.metadata.isFromCache }
+
+    /**
      * Saves the changes of the merchant (H7). In a transaction, because a customer can
      * reserve at the same moment: the number already reserved must stay reserved.
      */
