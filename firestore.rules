@@ -166,7 +166,12 @@ service cloud.firestore {
                     && getAfter(bagPath(resource.data)).data.quantityLeft
                          == get(bagPath(resource.data)).data.quantityLeft + resource.data.quantity;
 
-      // Collecting (H6) adds its own rule.
+      // Only the store itself marks a reservation as collected (H6). quantityLeft does not change.
+      allow update: if signedIn()
+                    && resource.data.storeId == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                    && resource.data.status == 'reserved'
+                    && request.resource.data.status == 'collected';
     }
   }
 }

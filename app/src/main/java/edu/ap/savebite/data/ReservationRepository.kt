@@ -3,6 +3,7 @@ package edu.ap.savebite.data
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.MetadataChanges
+import com.google.firebase.firestore.Source
 import com.google.firebase.firestore.snapshots
 import edu.ap.savebite.data.local.CachedReservation
 import edu.ap.savebite.data.local.CachedReservationDao
@@ -24,6 +25,9 @@ class BagNotAvailableException : Exception()
 
 /** Thrown when the reservation is no longer reserved, or its pickup window has started (K11). */
 class CannotCancelException : Exception()
+
+/** Thrown when the reservation is no longer reserved, e.g. the customer cancelled it just now (H6). */
+class CannotCollectException : Exception()
 
 class ReservationRepository(
     private val firestore: FirebaseFirestore,
@@ -161,6 +165,34 @@ class ReservationRepository(
                 )
             )
             transaction.update(reservationRef, "status", ReservationStatus.CANCELLED.value)
+        }.await()
+    }
+
+    /**
+     * The reservation of this store with this pickup code, or null (H6).
+     * Codes are not unique (K9), so a reserved one comes before an old collected or cancelled one.
+     * Source.SERVER: offline the cache would wrongly say the code does not exist; now it fails with UNAVAILABLE.
+     */
+    suspend fun findByCode(storeId: String, pickupCode: String): Reservation? {
+        val found = reservations
+            .whereEqualTo("storeId", storeId)
+            .whereEqualTo("pickupCode", pickupCode)
+            .get(Source.SERVER)
+            .await()
+            .toObjects(Reservation::class.java)
+        return found.firstOrNull { it.status == ReservationStatus.RESERVED.value } ?: found.firstOrNull()
+    }
+
+    /**
+     * The merchant marks a reservation as collected (H6). quantityLeft does not change.
+     * A transaction, so it fails offline instead of waiting, and sees a cancel of the same moment.
+     */
+    suspend fun markCollected(reservationId: String) {
+        val reservationRef = reservations.document(reservationId)
+        firestore.runTransaction { transaction ->
+            val status = transaction.get(reservationRef).getString("status")
+            if (status != ReservationStatus.RESERVED.value) throw CannotCollectException()
+            transaction.update(reservationRef, "status", ReservationStatus.COLLECTED.value)
         }.await()
     }
 
