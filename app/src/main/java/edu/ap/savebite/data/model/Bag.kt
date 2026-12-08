@@ -30,6 +30,8 @@ data class Bag(
     val active: Boolean = true,
     /** JPEG of at most 800 px as Base64 text. */
     val photoBase64: String = "",
+    /** The reservation that last lowered quantityLeft; firestore.rules uses it to check that they belong together. */
+    val lastReservationId: String = "",
     /** Filled in by the server on the first save. */
     @ServerTimestamp val createdAt: Timestamp? = null,
 )

@@ -53,6 +53,8 @@ import edu.ap.savebite.ui.bag.BagFormScreen
 import edu.ap.savebite.ui.bag.BagFormViewModel
 import edu.ap.savebite.ui.bags.MyBagsScreen
 import edu.ap.savebite.ui.login.LoginScreen
+import edu.ap.savebite.ui.detail.BagDetailScreen
+import edu.ap.savebite.ui.detail.BagDetailViewModel
 import edu.ap.savebite.ui.discover.DiscoverScreen
 import edu.ap.savebite.ui.map.MapScreen
 import edu.ap.savebite.ui.register.RegisterScreen
@@ -72,12 +74,17 @@ enum class SaveBiteScreen(@StringRes val title: Int, val icon: ImageVector? = nu
     Favorites(R.string.screen_favorites, Icons.Filled.Favorite),
     MyBags(R.string.screen_my_bags, Icons.AutoMirrored.Filled.List),
     MyStore(R.string.screen_my_store, Icons.Filled.Home),
-    BagForm(R.string.screen_new_bag)
+    BagForm(R.string.screen_new_bag),
+    BagDetail(R.string.screen_bag_detail)
 }
 
 /** Route of the bag form, with the bag to edit as optional argument (H7). */
 private const val BAG_ID = BagFormViewModel.BAG_ID
 private val bagFormRoute = "${SaveBiteScreen.BagForm.name}?$BAG_ID={$BAG_ID}"
+
+/** Route of the bag detail (K7), with the bag to show as argument. */
+private const val DETAIL_BAG_ID = BagDetailViewModel.BAG_ID
+private val bagDetailRoute = "${SaveBiteScreen.BagDetail.name}?$DETAIL_BAG_ID={$DETAIL_BAG_ID}"
 
 private val customerTabs = listOf(
     SaveBiteScreen.Discover, SaveBiteScreen.Map, SaveBiteScreen.Orders, SaveBiteScreen.Favorites
@@ -185,20 +192,36 @@ fun SaveBiteApp(
                 )
             }
             composable(SaveBiteScreen.Map.name) {
-                MapScreen()
+                MapScreen(onBagClick = { navController.navigateToBag(it) })
             }
             composable(SaveBiteScreen.Discover.name) {
-                DiscoverScreen()
+                DiscoverScreen(onBagClick = { navController.navigateToBag(it) })
+            }
+            composable(
+                route = bagDetailRoute,
+                arguments = listOf(navArgument(DETAIL_BAG_ID) {
+                    type = NavType.StringType
+                    // An argument after "?" needs a default; the detail is always opened with a bag
+                    defaultValue = ""
+                })
+            ) {
+                BagDetailScreen(onBack = { navController.navigateUp() })
             }
             val builtScreens = listOf(
                 SaveBiteScreen.Start, SaveBiteScreen.Login, SaveBiteScreen.Register, SaveBiteScreen.MyStore,
-                SaveBiteScreen.MyBags, SaveBiteScreen.BagForm, SaveBiteScreen.Map, SaveBiteScreen.Discover
+                SaveBiteScreen.MyBags, SaveBiteScreen.BagForm, SaveBiteScreen.Map, SaveBiteScreen.Discover,
+                SaveBiteScreen.BagDetail
             )
             (SaveBiteScreen.entries - builtScreens).forEach { screen ->
                 composable(screen.name) { PlaceholderScreen(screen) }
             }
         }
     }
+}
+
+/** Opens the detail of a bag (K7). launchSingleTop: a double tap opens it only once. */
+private fun NavHostController.navigateToBag(bagId: String) {
+    navigate("${SaveBiteScreen.BagDetail.name}?$DETAIL_BAG_ID=${Uri.encode(bagId)}") { launchSingleTop = true }
 }
 
 /** Opens [screen] and clears the back stack, so Back cannot return to the previous flow. */

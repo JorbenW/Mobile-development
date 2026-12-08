@@ -179,4 +179,23 @@
     <string name="discover_distance">%1$s km</string>
     <string name="error_discover_load_failed">De pakketten konden niet geladen worden. Probeer het later opnieuw.</string>
 
+    <!-- Pakketdetail -->
+    <string name="screen_bag_detail">Pakket</string>
+    <string name="detail_address_loading">Adres laden…</string>
+    <string name="detail_address_failed">Het adres kon niet geladen worden. De winkel staat wel op de kaart.</string>
+    <string name="detail_offline">De winkel biedt dit pakket niet meer aan.</string>
+    <string name="detail_pickup_over">Het ophaalvenster van dit pakket is voorbij.</string>
+    <string name="detail_sold_out">Dit pakket is uitverkocht.</string>
+    <string name="quantity_less">Eén minder</string>
+    <string name="quantity_more">Eén meer</string>
+    <string name="reserve_for">Reserveer voor %1$s</string>
+    <string name="error_reserve_not_enough">Er zijn niet genoeg pakketten meer over. Kies een lager aantal.</string>
+    <string name="error_reserve_not_available">Dit pakket is niet meer beschikbaar.</string>
+    <string name="error_reserve_failed">Reserveren is niet gelukt. Probeer het opnieuw.</string>
+    <string name="reserved_title">Gereserveerd!</string>
+    <string name="reserved_show_code">Toon deze ophaalcode in de winkel.</string>
+    <string name="reserved_bags">%1$d × %2$s</string>
+    <string name="reserved_total">Totaal %1$s</string>
+    <string name="reserved_done">Klaar</string>
+
 </resources>

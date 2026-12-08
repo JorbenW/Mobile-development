@@ -10,6 +10,10 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'merchant';
     }
 
+    function isCustomer() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'customer';
+    }
+
     // Profile of a user: only the owner reads and writes it,
     // so nobody can list the names and e-mails of other users.
     // The role is chosen once at registration and can never change.
@@ -66,13 +70,70 @@ service cloud.firestore {
                     && request.resource.data.quantityLeft == request.resource.data.quantityTotal;
 
       // The owner edits his bag or takes it offline (H7).
-      // Week 4 adds a second update rule so a customer can lower quantityLeft.
       allow update: if signedIn()
                     && resource.data.storeId == request.auth.uid
                     && request.resource.data.storeId == resource.data.storeId
                     && validBag(request.resource.data);
 
+      // True when this same transaction creates the reservation, for this bag and this customer.
+      // exists() looks before the transaction, getAfter() after it.
+      function isNewReservation(reservationId) {
+        let path = /databases/$(database)/documents/reservations/$(reservationId);
+        return !exists(path)
+            && getAfter(path).data.bagId == bagId
+            && getAfter(path).data.customerId == request.auth.uid;
+      }
+
+      // A customer reserves (K8): quantityLeft can only go down, together with a new reservation.
+      // The rule of the reservation checks that it drops by exactly the reserved quantity.
+      allow update: if signedIn() && isCustomer()
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['quantityLeft', 'lastReservationId'])
+                    && request.resource.data.quantityLeft is int
+                    && request.resource.data.quantityLeft >= 0
+                    && request.resource.data.quantityLeft < resource.data.quantityLeft
+                    && isNewReservation(request.resource.data.lastReservationId);
+
       // No delete: a bag is taken offline instead (active = false).
+    }
+
+    // Reservation of a customer. bagTitle, storeName and the pickup window are copied from the bag.
+    match /reservations/{reservationId} {
+      function bagPath(d) {
+        return /databases/$(database)/documents/bags/$(d.bagId);
+      }
+
+      // get() is the bag before the transaction, getAfter() the bag after it:
+      // quantityLeft must drop by exactly the reserved quantity, and the bag must point to this
+      // reservation, so one drop can never be used for two reservations.
+      function matchesBag(d) {
+        let bag = get(bagPath(d)).data;
+        let bagAfter = getAfter(bagPath(d)).data;
+        return bag.active == true
+            && request.time < bag.pickupEnd
+            && d.storeId == bag.storeId
+            && d.storeName == bag.storeName
+            && d.bagTitle == bag.title
+            && d.pickupStart == bag.pickupStart
+            && d.pickupEnd == bag.pickupEnd
+            && bagAfter.lastReservationId == reservationId
+            && bagAfter.quantityLeft == bag.quantityLeft - d.quantity;
+      }
+
+      // Only the customer and the store see the reservation and its pickup code.
+      allow read: if signedIn()
+                  && (resource.data.customerId == request.auth.uid
+                      || resource.data.storeId == request.auth.uid);
+
+      allow create: if signedIn() && isCustomer()
+                    && request.resource.data.customerId == request.auth.uid
+                    && request.resource.data.status == 'reserved'
+                    && request.resource.data.quantity is int && request.resource.data.quantity >= 1
+                    && request.resource.data.pickupCode.matches('^[A-HJ-NP-Z2-9]{6}$')
+                    && request.resource.data.createdAt == request.time
+                    && matchesBag(request.resource.data);
+
+      // No update yet: cancelling (K11) and collecting (H6) each add their own rule.
     }
   }
 }

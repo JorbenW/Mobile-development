@@ -29,13 +29,14 @@ private val ANTWERP = GeoPoint(51.2194, 4.4025)
  * the pin is placed or released, so the screen asks Nominatim once per move.
  *
  * @param pinLat latitude of the pin, or null when there is no pin yet
+ * @param onPinMoved null for a map that only shows the pin, e.g. the store in Pakketdetail (K7)
  */
 @SuppressLint("ClickableViewAccessibility")
 @Composable
 fun OsmMap(
     pinLat: Double?,
     pinLon: Double?,
-    onPinMoved: (lat: Double, lon: Double) -> Unit,
+    onPinMoved: ((lat: Double, lon: Double) -> Unit)?,
     modifier: Modifier = Modifier,
     zoom: Double = 17.0
 ) {
@@ -54,7 +55,7 @@ fun OsmMap(
             // Tap on the map: place the pin there
             overlays.add(MapEventsOverlay(object : MapEventsReceiver {
                 override fun singleTapConfirmedHelper(p: GeoPoint): Boolean {
-                    currentOnPinMoved(p.latitude, p.longitude)
+                    currentOnPinMoved?.invoke(p.latitude, p.longitude)
                     return true
                 }
 
@@ -70,14 +71,16 @@ fun OsmMap(
     val marker = remember {
         Marker(mapView).apply {
             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-            isDraggable = true
+            isDraggable = onPinMoved != null
+            // Only showing the pin: no empty info bubble on a tap
+            if (onPinMoved == null) setOnMarkerClickListener { _, _ -> true }
             setOnMarkerDragListener(object : Marker.OnMarkerDragListener {
                 override fun onMarkerDrag(marker: Marker) = Unit
                 override fun onMarkerDragStart(marker: Marker) = Unit
 
                 // Only when the pin is released, not during the drag
                 override fun onMarkerDragEnd(marker: Marker) {
-                    currentOnPinMoved(marker.position.latitude, marker.position.longitude)
+                    currentOnPinMoved?.invoke(marker.position.latitude, marker.position.longitude)
                 }
             })
         }
@@ -91,6 +94,8 @@ fun OsmMap(
         update = { map ->
             if (pinLat != null && pinLon != null) {
                 val point = GeoPoint(pinLat, pinLon)
+                // Only showing the pin: keep it in the middle
+                if (onPinMoved == null && marker.position != point) map.controller.setCenter(point)
                 marker.position = point
                 if (!map.overlays.contains(marker)) map.overlays.add(marker)
                 // A loaded store or a new map after rotation: bring the pin into view
