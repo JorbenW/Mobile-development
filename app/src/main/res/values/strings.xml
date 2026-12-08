@@ -179,4 +179,12 @@
     <string name="discover_distance">%1$s km</string>
     <string name="error_discover_load_failed">De pakketten konden niet geladen worden. Probeer het later opnieuw.</string>
 
+    <!-- Pakketdetail -->
+    <string name="screen_bag_detail">Pakket</string>
+    <string name="detail_address_loading">Adres laden…</string>
+    <string name="detail_address_failed">Het adres kon niet geladen worden. De winkel staat wel op de kaart.</string>
+    <string name="detail_offline">De winkel biedt dit pakket niet meer aan.</string>
+    <string name="detail_pickup_over">Het ophaalvenster van dit pakket is voorbij.</string>
+    <string name="detail_sold_out">Dit pakket is uitverkocht.</string>
+
 </resources>

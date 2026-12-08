@@ -3,6 +3,7 @@ package edu.ap.savebite.ui.discover
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,7 +46,10 @@ import edu.ap.savebite.ui.theme.Tomato
 
 /** Ontdekken (K2, K3): available bags near the customer, nearest first, realtime. */
 @Composable
-fun DiscoverScreen(viewModel: DiscoverViewModel = viewModel(factory = DiscoverViewModel.Factory)) {
+fun DiscoverScreen(
+    onBagClick: (bagId: String) -> Unit,
+    viewModel: DiscoverViewModel = viewModel(factory = DiscoverViewModel.Factory)
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize()) {
@@ -77,9 +81,8 @@ fun DiscoverScreen(viewModel: DiscoverViewModel = viewModel(factory = DiscoverVi
                 contentPadding = PaddingValues(start = 18.dp, end = 22.dp, top = 10.dp, bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                // key: the list changes realtime (K5), so Compose must know which card is which.
-                // shortcut: a tap does nothing yet, the bag detail (K7) comes next week
-                items(uiState.bags, key = { it.id }) { bag -> DiscoverCard(bag) }
+                // key: the list changes realtime (K5), so Compose must know which card is which
+                items(uiState.bags, key = { it.id }) { bag -> DiscoverCard(bag, onClick = { onBagClick(bag.id) }) }
             }
         }
     }
@@ -87,14 +90,16 @@ fun DiscoverScreen(viewModel: DiscoverViewModel = viewModel(factory = DiscoverVi
 
 /** One bag as a card (K3), in the style of BagRow in Mijn pakketten. */
 @Composable
-private fun DiscoverCard(bag: DiscoverItem) {
+private fun DiscoverCard(bag: DiscoverItem, onClick: () -> Unit) {
     val shape = MaterialTheme.shapes.large
     Row(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
             .hardShadow(cornerRadius = 16.dp)
-            .background(Color.White, shape)
+            .clip(shape)
+            .background(Color.White)
+            .clickable(onClick = onClick)
             .border(2.dp, Ink, shape)
             .padding(10.dp)
     ) {
