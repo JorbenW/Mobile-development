@@ -94,6 +94,27 @@ service cloud.firestore {
                     && request.resource.data.quantityLeft < resource.data.quantityLeft
                     && isNewReservation(request.resource.data.lastReservationId);
 
+      // True when this same transaction cancels the reservation of this customer for this bag,
+      // and quantityLeft rises by exactly its quantity. get() is before the transaction, getAfter() after it.
+      function isCancelledReservation(reservationId) {
+        let path = /databases/$(database)/documents/reservations/$(reservationId);
+        let before = get(path).data;
+        return before.bagId == bagId
+            && before.customerId == request.auth.uid
+            && before.status == 'reserved'
+            && getAfter(path).data.status == 'cancelled'
+            && request.resource.data.quantityLeft == resource.data.quantityLeft + before.quantity;
+      }
+
+      // A customer cancels (K11): quantityLeft goes back up, at most to quantityTotal,
+      // together with cancelling one of his reservations.
+      allow update: if signedIn() && isCustomer()
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['quantityLeft', 'lastReservationId'])
+                    && request.resource.data.quantityLeft is int
+                    && request.resource.data.quantityLeft <= resource.data.quantityTotal
+                    && isCancelledReservation(request.resource.data.lastReservationId);
+
       // No delete: a bag is taken offline instead (active = false).
     }
 
@@ -133,7 +154,19 @@ service cloud.firestore {
                     && request.resource.data.createdAt == request.time
                     && matchesBag(request.resource.data);
 
-      // No update yet: cancelling (K11) and collecting (H6) each add their own rule.
+      // The customer cancels (K11) before the pickup window starts, and in the same transaction
+      // the bag gets the quantity back and points to this reservation.
+      allow update: if signedIn()
+                    && resource.data.customerId == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                    && resource.data.status == 'reserved'
+                    && request.resource.data.status == 'cancelled'
+                    && request.time < resource.data.pickupStart
+                    && getAfter(bagPath(resource.data)).data.lastReservationId == reservationId
+                    && getAfter(bagPath(resource.data)).data.quantityLeft
+                         == get(bagPath(resource.data)).data.quantityLeft + resource.data.quantity;
+
+      // Collecting (H6) adds its own rule.
     }
   }
 }

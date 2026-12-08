@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -30,8 +32,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import edu.ap.savebite.R
 import edu.ap.savebite.data.model.ReservationStatus
+import edu.ap.savebite.ui.components.ErrorMessage
+import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.StatusBadge
 import edu.ap.savebite.ui.components.hardShadow
+import edu.ap.savebite.ui.theme.Cream
 import edu.ap.savebite.ui.theme.CreamDark
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
@@ -43,6 +48,25 @@ import edu.ap.savebite.ui.theme.Tomato
 @Composable
 fun OrdersScreen(viewModel: OrdersViewModel = viewModel(factory = OrdersViewModel.Factory)) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    uiState.confirmCancel?.let { order ->
+        AlertDialog(
+            onDismissRequest = viewModel::onCancelDismiss,
+            title = { Text(stringResource(R.string.cancel_title)) },
+            text = { Text(stringResource(R.string.cancel_question, order.quantity, order.bagTitle, order.storeName)) },
+            confirmButton = {
+                TextButton(onClick = viewModel::cancel) {
+                    Text(stringResource(R.string.cancel_confirm), color = Tomato)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::onCancelDismiss) {
+                    Text(stringResource(R.string.cancel_keep), color = Ink)
+                }
+            },
+            containerColor = Cream
+        )
+    }
 
     when {
         uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -59,9 +83,17 @@ fun OrdersScreen(viewModel: OrdersViewModel = viewModel(factory = OrdersViewMode
             contentPadding = PaddingValues(start = 18.dp, end = 22.dp, top = 10.dp, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            uiState.errorMessage?.let { item { ErrorMessage(stringResource(it)) } }
             if (uiState.active.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.orders_active)) }
-                items(uiState.active, key = { it.id }) { order -> OrderRow(order, active = true) }
+                items(uiState.active, key = { it.id }) { order ->
+                    OrderRow(
+                        order,
+                        active = true,
+                        isCancelling = order.id == uiState.cancellingId,
+                        onCancel = { viewModel.onCancelClick(order) }
+                    )
+                }
             }
             if (uiState.past.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.orders_past)) }
@@ -77,7 +109,12 @@ private fun SectionTitle(text: String) {
 }
 
 @Composable
-private fun OrderRow(order: OrderItem, active: Boolean) {
+private fun OrderRow(
+    order: OrderItem,
+    active: Boolean,
+    isCancelling: Boolean = false,
+    onCancel: () -> Unit = {}
+) {
     val shape = MaterialTheme.shapes.large
     Column(
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -120,6 +157,14 @@ private fun OrderRow(order: OrderItem, active: Boolean) {
                 stringResource(R.string.orders_code, order.pickupCode),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Slate
+            )
+        }
+        if (order.canCancel) {
+            SaveBiteSecondaryButton(
+                text = stringResource(if (isCancelling) R.string.cancel_busy else R.string.cancel_reservation),
+                onClick = onCancel,
+                enabled = !isCancelling,
+                modifier = Modifier.padding(top = 4.dp, bottom = 3.dp)
             )
         }
     }

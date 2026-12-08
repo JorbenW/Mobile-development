@@ -8,6 +8,7 @@ import edu.ap.savebite.data.local.CachedReservation
 import edu.ap.savebite.data.local.CachedReservationDao
 import edu.ap.savebite.data.model.Bag
 import edu.ap.savebite.data.model.Reservation
+import edu.ap.savebite.data.model.ReservationStatus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.tasks.await
@@ -20,6 +21,9 @@ class NotEnoughLeftException(val left: Int) : Exception()
 
 /** Thrown when the bag is offline or its pickup window is over. */
 class BagNotAvailableException : Exception()
+
+/** Thrown when the reservation is no longer reserved, or its pickup window has started (K11). */
+class CannotCancelException : Exception()
 
 class ReservationRepository(
     private val firestore: FirebaseFirestore,
@@ -117,6 +121,46 @@ class ReservationRepository(
             )
             transaction.set(reservationRef, reservation)
             reservation
+        }.await()
+    }
+
+    /**
+     * Cancels a reservation of the customer (K11): the status becomes cancelled and the bags are available again.
+     * Retried like [reserve]: when somebody reserves the same bag at the same moment,
+     * firestore.rules refuses the transaction with PERMISSION_DENIED.
+     */
+    suspend fun cancel(reservationId: String) {
+        repeat(MAX_RETRIES) {
+            try {
+                return tryCancel(reservationId)
+            } catch (e: FirebaseFirestoreException) {
+                if (e.code != FirebaseFirestoreException.Code.PERMISSION_DENIED) throw e
+            }
+            delay(Random.nextLong(100, 600))
+        }
+        tryCancel(reservationId)
+    }
+
+    private suspend fun tryCancel(reservationId: String) {
+        val reservationRef = reservations.document(reservationId)
+        firestore.runTransaction { transaction ->
+            val reservation = transaction.get(reservationRef).toObject(Reservation::class.java)
+                ?: throw CannotCancelException()
+            if (reservation.status != ReservationStatus.RESERVED.value) throw CannotCancelException()
+            if (reservation.pickupStart?.toDate()?.after(Date()) != true) throw CannotCancelException()
+
+            val bagRef = bags.document(reservation.bagId)
+            val bag = transaction.get(bagRef).toObject(Bag::class.java) ?: throw CannotCancelException()
+            // Both or nothing. lastReservationId lets firestore.rules check that quantityLeft rises by exactly
+            // the quantity of this reservation, and only once
+            transaction.update(
+                bagRef,
+                mapOf(
+                    "quantityLeft" to bag.quantityLeft + reservation.quantity,
+                    "lastReservationId" to reservationId,
+                )
+            )
+            transaction.update(reservationRef, "status", ReservationStatus.CANCELLED.value)
         }.await()
     }
 
