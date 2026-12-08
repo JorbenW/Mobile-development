@@ -2,9 +2,14 @@ package edu.ap.savebite.data
 
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.MetadataChanges
+import com.google.firebase.firestore.snapshots
+import edu.ap.savebite.data.local.CachedReservation
+import edu.ap.savebite.data.local.CachedReservationDao
 import edu.ap.savebite.data.model.Bag
 import edu.ap.savebite.data.model.Reservation
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.tasks.await
 import java.security.SecureRandom
 import java.util.Date
@@ -16,10 +21,45 @@ class NotEnoughLeftException(val left: Int) : Exception()
 /** Thrown when the bag is offline or its pickup window is over. */
 class BagNotAvailableException : Exception()
 
-class ReservationRepository(private val firestore: FirebaseFirestore) {
+class ReservationRepository(
+    private val firestore: FirebaseFirestore,
+    private val cachedReservationDao: CachedReservationDao,
+) {
     private val bags = firestore.collection("bags")
     private val reservations = firestore.collection("reservations")
     private val secureRandom = SecureRandom()
+
+    /** The reservations of a customer from Room (K10): also without internet and after a restart. */
+    fun observeMyReservations(customerId: String): Flow<List<CachedReservation>> =
+        cachedReservationDao.observeForCustomer(customerId)
+
+    /**
+     * Follows the reservations of a customer in Firestore and writes every change to Room.
+     * Runs until the caller's coroutine stops.
+     * Only snapshots from the server are written: offline Firestore gives its (often empty or
+     * incomplete) cache, and that must not overwrite what Room already knows.
+     * MetadataChanges.INCLUDE: also a new value when only the source changes, e.g. when the internet comes back.
+     */
+    suspend fun syncMyReservations(customerId: String) {
+        reservations.whereEqualTo("customerId", customerId)
+            .snapshots(MetadataChanges.INCLUDE)
+            .collect { snapshot ->
+                if (snapshot.metadata.isFromCache) return@collect
+                cachedReservationDao.insertAll(snapshot.toObjects(Reservation::class.java).map { it.toCached() })
+            }
+    }
+
+    private fun Reservation.toCached() = CachedReservation(
+        id = id,
+        customerId = customerId,
+        bagTitle = bagTitle,
+        storeName = storeName,
+        quantity = quantity,
+        pickupCode = pickupCode,
+        pickupStart = pickupStart?.toDate()?.time,
+        pickupEnd = pickupEnd?.toDate()?.time,
+        status = status,
+    )
 
     /**
      * Reserves [quantity] bags (K8) and returns the reservation with its pickup code (K9).

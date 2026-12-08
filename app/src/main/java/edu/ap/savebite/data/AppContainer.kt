@@ -17,7 +17,7 @@ class AppContainer(context: Context) {
     val storeRepository = StoreRepository(firestore)
     val geocodingRepository = GeocodingRepository(RetrofitClient.nominatim, database.cachedAddressDao())
     val bagRepository = BagRepository(firestore)
-    val reservationRepository = ReservationRepository(firestore)
+    val reservationRepository = ReservationRepository(firestore, database.cachedReservationDao())
     val photoConverter = PhotoConverter(context.contentResolver)
     val locationRepository = LocationRepository(context)
 }

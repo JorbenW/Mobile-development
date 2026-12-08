@@ -57,6 +57,7 @@ import edu.ap.savebite.ui.detail.BagDetailScreen
 import edu.ap.savebite.ui.detail.BagDetailViewModel
 import edu.ap.savebite.ui.discover.DiscoverScreen
 import edu.ap.savebite.ui.map.MapScreen
+import edu.ap.savebite.ui.orders.OrdersScreen
 import edu.ap.savebite.ui.register.RegisterScreen
 import edu.ap.savebite.ui.start.StartScreen
 import edu.ap.savebite.ui.store.MyStoreScreen
@@ -205,12 +206,24 @@ fun SaveBiteApp(
                     defaultValue = ""
                 })
             ) {
-                BagDetailScreen(onBack = { navController.navigateUp() })
+                BagDetailScreen(
+                    onBack = { navController.navigateUp() },
+                    // Like a tab: Back from Bestellingen goes to Ontdekken, not to the detail
+                    onOrders = {
+                        navController.navigate(SaveBiteScreen.Orders.name) {
+                            popUpTo(SaveBiteScreen.Discover.name)
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+            composable(SaveBiteScreen.Orders.name) {
+                OrdersScreen()
             }
             val builtScreens = listOf(
                 SaveBiteScreen.Start, SaveBiteScreen.Login, SaveBiteScreen.Register, SaveBiteScreen.MyStore,
                 SaveBiteScreen.MyBags, SaveBiteScreen.BagForm, SaveBiteScreen.Map, SaveBiteScreen.Discover,
-                SaveBiteScreen.BagDetail
+                SaveBiteScreen.BagDetail, SaveBiteScreen.Orders
             )
             (SaveBiteScreen.entries - builtScreens).forEach { screen ->
                 composable(screen.name) { PlaceholderScreen(screen) }

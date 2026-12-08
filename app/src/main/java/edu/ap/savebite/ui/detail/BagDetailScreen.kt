@@ -58,12 +58,13 @@ import edu.ap.savebite.ui.theme.Tomato
 @Composable
 fun BagDetailScreen(
     onBack: () -> Unit,
+    onOrders: () -> Unit,
     viewModel: BagDetailViewModel = viewModel(factory = BagDetailViewModel.Factory)
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     uiState.confirmation?.let { confirmation ->
-        ReservationConfirmation(confirmation, address = uiState.address, onDone = onBack)
+        ReservationConfirmation(confirmation, address = uiState.address, onDone = onBack, onOrders = onOrders)
         return
     }
 
