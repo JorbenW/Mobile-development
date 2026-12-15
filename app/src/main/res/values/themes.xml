@@ -3,6 +3,6 @@
 
     <style name="Theme.SaveBite" parent="android:Theme.Material.Light.NoActionBar">
         <!-- Cream behind the app while it starts, instead of the default color -->
-        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:windowBackground">@color/window_background</item>
     </style>
 </resources>
