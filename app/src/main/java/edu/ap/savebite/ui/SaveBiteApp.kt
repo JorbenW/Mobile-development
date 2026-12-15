@@ -9,10 +9,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
@@ -34,7 +34,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -56,6 +55,7 @@ import edu.ap.savebite.ui.discover.DiscoverScreen
 import edu.ap.savebite.ui.favorites.FavoritesScreen
 import edu.ap.savebite.ui.map.MapScreen
 import edu.ap.savebite.ui.orders.OrdersScreen
+import edu.ap.savebite.ui.profile.ProfileScreen
 import edu.ap.savebite.ui.register.RegisterScreen
 import edu.ap.savebite.ui.start.StartScreen
 import edu.ap.savebite.ui.store.MyStoreScreen
@@ -74,7 +74,8 @@ enum class SaveBiteScreen(@StringRes val title: Int, val icon: ImageVector? = nu
     MyStore(R.string.screen_my_store, Icons.Filled.Home),
     BagForm(R.string.screen_new_bag),
     BagDetail(R.string.screen_bag_detail),
-    CodeCheck(R.string.screen_code_check)
+    CodeCheck(R.string.screen_code_check),
+    Profile(R.string.screen_profile)
 }
 
 /** Route of the bag form, with the bag to edit as optional argument (H7). */
@@ -91,10 +92,7 @@ private val customerTabs = listOf(
 private val merchantTabs = listOf(SaveBiteScreen.MyBags, SaveBiteScreen.MyStore)
 
 @Composable
-fun SaveBiteApp(
-    navController: NavHostController = rememberNavController(),
-    appViewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
-) {
+fun SaveBiteApp(navController: NavHostController = rememberNavController()) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     // A route can carry arguments after "?", e.g. "BagForm?bagId={bagId}"
     val current = SaveBiteScreen.valueOf(
@@ -111,10 +109,7 @@ fun SaveBiteApp(
             if (tabs.isNotEmpty()) {
                 SaveBiteTopBar(
                     title = stringResource(current.title),
-                    onLogout = {
-                        appViewModel.logout()
-                        navController.navigateAndClear(SaveBiteScreen.Login)
-                    }
+                    onProfile = { navController.navigate(SaveBiteScreen.Profile.name) { launchSingleTop = true } }
                 )
             }
         },
@@ -225,6 +220,12 @@ fun SaveBiteApp(
             composable(SaveBiteScreen.Favorites.name) {
                 FavoritesScreen()
             }
+            composable(SaveBiteScreen.Profile.name) {
+                ProfileScreen(
+                    onBack = { navController.navigateUp() },
+                    onLoggedOut = { navController.navigateAndClear(SaveBiteScreen.Login) }
+                )
+            }
         }
     }
 }
@@ -243,20 +244,17 @@ private fun NavHostController.navigateAndClear(screen: SaveBiteScreen) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SaveBiteTopBar(title: String, onLogout: () -> Unit) {
+private fun SaveBiteTopBar(title: String, onProfile: () -> Unit) {
     TopAppBar(
         title = { Text(title, style = MaterialTheme.typography.headlineSmall) },
         actions = {
             OutlinedIconButton(
-                onClick = onLogout,
+                onClick = onProfile,
                 shape = MaterialTheme.shapes.small,
                 border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.padding(end = 8.dp)
             ) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ExitToApp,
-                    contentDescription = stringResource(R.string.logout)
-                )
+                Icon(Icons.Filled.Person, contentDescription = stringResource(R.string.screen_profile))
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)

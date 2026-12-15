@@ -2,7 +2,7 @@
 <resources>
 
     <!-- Android 12+: splash screen with the SaveBite logo on cream -->
-    <style name="Theme.SaveBite" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.SaveBite" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:windowSplashScreenBackground">@color/window_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>

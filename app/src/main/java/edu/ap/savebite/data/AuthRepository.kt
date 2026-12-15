@@ -10,6 +10,9 @@ enum class Role(val value: String) {
     MERCHANT("merchant")
 }
 
+/** The profile of a user at `users/{uid}`. */
+data class UserProfile(val name: String, val role: Role?)
+
 class AuthRepository(
     private val auth: FirebaseAuth,
     private val firestore: FirebaseFirestore
@@ -17,6 +20,9 @@ class AuthRepository(
     /** The uid of the signed-in user, or null when nobody is signed in. */
     val currentUid: String?
         get() = auth.currentUser?.uid
+
+    val currentEmail: String?
+        get() = auth.currentUser?.email
 
     /** Creates the Auth account and the profile document `users/{uid}`. */
     suspend fun register(name: String, email: String, password: String, role: Role) {
@@ -47,6 +53,14 @@ class AuthRepository(
         // Firebase uses its Dutch template for the mail
         auth.setLanguageCode("nl")
         auth.sendPasswordResetEmail(email).await()
+    }
+
+    suspend fun getProfile(uid: String): UserProfile {
+        val user = firestore.collection("users").document(uid).get().await()
+        return UserProfile(
+            name = user.getString("name").orEmpty(),
+            role = Role.entries.firstOrNull { it.value == user.getString("role") }
+        )
     }
 
     /** Reads the role from `users/{uid}`. */

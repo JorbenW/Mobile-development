@@ -248,4 +248,18 @@
     <string name="favorite_add">Bewaar als favoriet</string>
     <string name="favorite_remove">Verwijder uit favorieten</string>
 
+    <!-- Profiel -->
+    <string name="screen_profile">Profiel</string>
+    <string name="settings_language">Taal</string>
+    <string name="settings_theme">Thema</string>
+    <string name="settings_system">Zoals telefoon</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="error_profile_failed">Je profiel kon niet geladen worden. Probeer het later opnieuw.</string>
+    <!-- A language is always shown in that language itself -->
+    <string name="language_dutch" translatable="false">Nederlands</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_french" translatable="false">Français</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+
 </resources>
