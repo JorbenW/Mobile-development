@@ -123,7 +123,7 @@ class SearchLocationViewModel(
         if (state.isAddressEdited || state.lat == null || state.lon == null) {
             searchAddress(chooseWhenFound = true)
         } else {
-            choose(state.lat, state.lon)
+            viewModelScope.launch { choose(state.lat, state.lon) }
         }
     }
 
@@ -181,9 +181,9 @@ class SearchLocationViewModel(
         }
     }
 
-    /** Ontdekken and Kaart both follow this location. */
-    private fun choose(lat: Double, lon: Double) {
-        locationRepository.chosenLocation.value = GeoPoint(lat, lon)
+    /** Ontdekken and Kaart both follow this location. First save it, then close: closing stops this ViewModel. */
+    private suspend fun choose(lat: Double, lon: Double) {
+        locationRepository.chooseAndRemember(GeoPoint(lat, lon))
         _uiState.update { it.copy(isChosen = true) }
     }
 
