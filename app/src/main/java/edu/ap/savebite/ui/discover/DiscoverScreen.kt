@@ -1,21 +1,28 @@
 package edu.ap.savebite.ui.discover
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,7 +42,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import edu.ap.savebite.R
+import edu.ap.savebite.data.model.StoreCategory
 import edu.ap.savebite.ui.components.ErrorMessage
+import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.StatusBadge
 import edu.ap.savebite.ui.components.hardShadow
 import edu.ap.savebite.ui.theme.Ink
@@ -44,7 +53,7 @@ import edu.ap.savebite.ui.theme.PhotoPeach
 import edu.ap.savebite.ui.theme.Slate
 import edu.ap.savebite.ui.theme.Tomato
 
-/** Ontdekken (K2, K3): available bags near the customer, nearest first, realtime. */
+/** Ontdekken (K2, K3, K6): available bags near the customer, nearest first, realtime, with filters. */
 @Composable
 fun DiscoverScreen(
     onBagClick: (bagId: String) -> Unit,
@@ -52,39 +61,125 @@ fun DiscoverScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Column(Modifier.fillMaxSize()) {
-        // "Pakketten in de buurt van Antwerpen" (K2); without municipality just "in de buurt"
-        Text(
-            text = uiState.municipality?.let { stringResource(R.string.discover_nearby, it) }
-                ?: stringResource(R.string.discover_nearby_unknown),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(horizontal = 18.dp, vertical = 4.dp)
-        )
+    // Title and filters scroll along, otherwise they leave no room for the bags in landscape
+    LazyColumn(
+        contentPadding = PaddingValues(start = 18.dp, end = 22.dp, top = 4.dp, bottom = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.fillMaxSize()
+    ) {
+        item {
+            // "Pakketten in de buurt van Antwerpen" (K2); without municipality just "in de buurt"
+            Text(
+                text = uiState.municipality?.let { stringResource(R.string.discover_nearby, it) }
+                    ?: stringResource(R.string.discover_nearby_unknown),
+                style = MaterialTheme.typography.titleLarge
+            )
+            Filters(
+                filters = uiState.filters,
+                onMaxDistanceChange = viewModel::onMaxDistanceChange,
+                onCategoryChange = viewModel::onCategoryChange
+            )
+        }
 
         val error = uiState.errorMessage
         when {
             // G3: a loading indicator until the first list arrived
-            uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Tomato)
+            uiState.isLoading -> item {
+                Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = Tomato)
+                }
             }
             // G1: no internet or loading failed
-            error != null -> ErrorMessage(stringResource(error), Modifier.padding(18.dp))
+            error != null -> item { ErrorMessage(stringResource(error)) }
             // G1: an empty list is not an error, but it gets a message
-            uiState.bags.isEmpty() -> Text(
-                stringResource(R.string.discover_no_bags),
-                style = MaterialTheme.typography.bodyLarge,
-                color = Slate,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(32.dp)
-            )
-            else -> LazyColumn(
-                contentPadding = PaddingValues(start = 18.dp, end = 22.dp, top = 10.dp, bottom = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                // key: the list changes realtime (K5), so Compose must know which card is which
-                items(uiState.bags, key = { it.id }) { bag -> DiscoverCard(bag, onClick = { onBagClick(bag.id) }) }
+            uiState.bags.isEmpty() -> item {
+                EmptyMessage(noMatch = uiState.noMatch, onClearFilters = viewModel::clearFilters)
+            }
+            // key: the list changes realtime (K5), so Compose must know which card is which
+            else -> items(uiState.bags, key = { it.id }) { bag ->
+                DiscoverCard(bag, onClick = { onBagClick(bag.id) })
             }
         }
+    }
+}
+
+/** Filter on distance and on category (K6). Each row scrolls sideways when it does not fit. */
+@Composable
+private fun Filters(
+    filters: DiscoverFilters,
+    onMaxDistanceChange: (Int?) -> Unit,
+    onCategoryChange: (StoreCategory?) -> Unit
+) {
+    Column(Modifier.padding(top = 4.dp)) {
+        FilterRow {
+            Choice(
+                text = stringResource(R.string.filter_any_distance),
+                selected = filters.maxDistanceKm == null,
+                onClick = { onMaxDistanceChange(null) }
+            )
+            DiscoverViewModel.DISTANCES_KM.forEach { km ->
+                Choice(
+                    text = stringResource(R.string.filter_distance, km),
+                    selected = filters.maxDistanceKm == km,
+                    onClick = { onMaxDistanceChange(km) }
+                )
+            }
+        }
+        FilterRow {
+            Choice(
+                text = stringResource(R.string.filter_all_categories),
+                selected = filters.category == null,
+                onClick = { onCategoryChange(null) }
+            )
+            StoreCategory.entries.forEach { category ->
+                Choice(
+                    text = stringResource(category.label),
+                    selected = filters.category == category,
+                    onClick = { onCategoryChange(category) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FilterRow(content: @Composable RowScope.() -> Unit) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        content = content
+    )
+}
+
+@Composable
+private fun Choice(text: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(text) },
+        shape = CircleShape,
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = Color.White,
+            labelColor = Ink,
+            selectedContainerColor = Mustard,
+            selectedLabelColor = Ink
+        ),
+        border = BorderStroke(2.dp, Ink)
+    )
+}
+
+/** No bags at all, or none that match the filters; then the customer can clear them. */
+@Composable
+private fun EmptyMessage(noMatch: Boolean, onClearFilters: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(14.dp)) {
+        Text(
+            stringResource(if (noMatch) R.string.discover_no_match else R.string.discover_no_bags),
+            style = MaterialTheme.typography.bodyLarge,
+            color = Slate,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (noMatch) SaveBiteSecondaryButton(text = stringResource(R.string.filter_clear), onClick = onClearFilters)
     }
 }
 

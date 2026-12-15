@@ -177,6 +177,11 @@
     <string name="discover_no_bags">Aucun panier à proximité pour le moment. Reviens plus tard.</string>
     <string name="discover_left">Reste : %1$d</string>
     <string name="discover_distance">%1$s km</string>
+    <string name="filter_any_distance">Toutes distances</string>
+    <string name="filter_distance">%1$d km</string>
+    <string name="filter_all_categories">Toutes catégories</string>
+    <string name="filter_clear">Effacer les filtres</string>
+    <string name="discover_no_match">Aucun panier ne correspond à ces filtres. Choisis une distance plus grande ou une autre catégorie.</string>
     <string name="error_discover_load_failed">Les paniers n\'ont pas pu être chargés. Réessaie plus tard.</string>
 
     <!-- Pakketdetail -->
