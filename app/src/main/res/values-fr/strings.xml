@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">SaveBite</string>
 
     <string name="screen_login">Connexion</string>
@@ -256,5 +256,30 @@
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
     <string name="error_profile_failed">Ton profil n\'a pas pu être chargé. Réessaie plus tard.</string>
+    <string name="profile_edit_name">Modifier le nom</string>
+    <string name="profile_save">Enregistrer</string>
+    <string name="profile_name_saved_offline">Pas d\'internet. Ton nouveau nom sera enregistré dès que tu seras reconnecté.</string>
+    <string name="error_name_save_failed">Ton nom n\'a pas pu être enregistré. Réessaie.</string>
+    <string name="impact_title">Ton impact</string>
+    <string name="impact_customer_none">Aucun panier retiré pour le moment. Sauve ton premier panier aujourd\'hui !</string>
+    <string name="impact_merchant_none">Aucun panier retiré dans ton magasin pour le moment.</string>
+    <string name="screen_search_location">Lieu de recherche</string>
+    <string name="search_location_default">Anvers, jusqu\'à ce que tu choisisses un lieu</string>
+    <string name="search_location_chosen">Choisi sur la carte</string>
+    <string name="search_location_change">Modifier le lieu de recherche</string>
+    <string name="search_location_hint">Touche la carte ou tape une adresse. Une commune seule suffit aussi.</string>
+    <string name="search_location_no_address">Aucune adresse trouvée ici. Tu peux quand même chercher autour.</string>
+    <string name="search_location_confirm">Chercher autour de ce lieu</string>
+    <!-- "one" is also 0 in French, but the number is shown above the text and never 0 here -->
+    <plurals name="impact_customer" tools:ignore="ImpliedQuantity">
+        <item quantity="one">panier sauvé de la poubelle</item>
+        <item quantity="many">paniers sauvés de la poubelle</item>
+        <item quantity="other">paniers sauvés de la poubelle</item>
+    </plurals>
+    <plurals name="impact_merchant" tools:ignore="ImpliedQuantity">
+        <item quantity="one">panier sauvé grâce à ton magasin</item>
+        <item quantity="many">paniers sauvés grâce à ton magasin</item>
+        <item quantity="other">paniers sauvés grâce à ton magasin</item>
+    </plurals>
 
 </resources>

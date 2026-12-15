@@ -256,5 +256,27 @@
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
     <string name="error_profile_failed">Dein Profil konnte nicht geladen werden. Versuche es später erneut.</string>
+    <string name="profile_edit_name">Name ändern</string>
+    <string name="profile_save">Speichern</string>
+    <string name="profile_name_saved_offline">Kein Internet. Dein neuer Name wird gespeichert, sobald du wieder verbunden bist.</string>
+    <string name="error_name_save_failed">Dein Name konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="impact_title">Deine Wirkung</string>
+    <string name="impact_customer_none">Noch keine Pakete abgeholt. Rette heute dein erstes!</string>
+    <string name="impact_merchant_none">Noch keine Pakete in deinem Geschäft abgeholt.</string>
+    <string name="screen_search_location">Suchort</string>
+    <string name="search_location_default">Antwerpen, bis du selbst einen Ort wählst</string>
+    <string name="search_location_chosen">Auf der Karte gewählt</string>
+    <string name="search_location_change">Suchort ändern</string>
+    <string name="search_location_hint">Tippe auf die Karte oder gib eine Adresse ein. Nur ein Ort reicht auch.</string>
+    <string name="search_location_no_address">Hier wurde keine Adresse gefunden. Du kannst trotzdem rundherum suchen.</string>
+    <string name="search_location_confirm">Rund um diesen Ort suchen</string>
+    <plurals name="impact_customer">
+        <item quantity="one">Paket vor dem Müll gerettet</item>
+        <item quantity="other">Pakete vor dem Müll gerettet</item>
+    </plurals>
+    <plurals name="impact_merchant">
+        <item quantity="one">Paket dank deines Geschäfts gerettet</item>
+        <item quantity="other">Pakete dank deines Geschäfts gerettet</item>
+    </plurals>
 
 </resources>

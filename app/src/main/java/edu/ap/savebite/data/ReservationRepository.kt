@@ -12,6 +12,7 @@ import edu.ap.savebite.data.model.Reservation
 import edu.ap.savebite.data.model.ReservationStatus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import java.security.SecureRandom
 import java.util.Date
@@ -167,6 +168,17 @@ class ReservationRepository(
             transaction.update(reservationRef, "status", ReservationStatus.CANCELLED.value)
         }.await()
     }
+
+    /** The number of bags customers collected at this store, realtime; null while only an empty cache is known. */
+    fun observeCollectedAtStore(storeId: String): Flow<Int?> =
+        reservations
+            .whereEqualTo("storeId", storeId)
+            .whereEqualTo("status", ReservationStatus.COLLECTED.value)
+            .snapshots(MetadataChanges.INCLUDE)
+            .map { snapshot ->
+                if (snapshot.isEmpty && snapshot.metadata.isFromCache) null
+                else snapshot.toObjects(Reservation::class.java).sumOf { it.quantity }
+            }
 
     /**
      * The reservation of this store with this pickup code, or null (H6).

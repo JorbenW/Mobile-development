@@ -256,5 +256,27 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="error_profile_failed">Your profile could not be loaded. Try again later.</string>
+    <string name="profile_edit_name">Change name</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_name_saved_offline">No internet. Your new name is saved as soon as you are connected again.</string>
+    <string name="error_name_save_failed">Your name could not be saved. Try again.</string>
+    <string name="impact_title">Your impact</string>
+    <string name="impact_customer_none">No bags collected yet. Save your first one today!</string>
+    <string name="impact_merchant_none">No bags collected at your store yet.</string>
+    <string name="screen_search_location">Search location</string>
+    <string name="search_location_default">Antwerp, until you choose a place yourself</string>
+    <string name="search_location_chosen">Chosen on the map</string>
+    <string name="search_location_change">Change search location</string>
+    <string name="search_location_hint">Tap the map or type an address. Just a town is fine too.</string>
+    <string name="search_location_no_address">No address was found here. You can still search around it.</string>
+    <string name="search_location_confirm">Search around this place</string>
+    <plurals name="impact_customer">
+        <item quantity="one">bag saved from the bin</item>
+        <item quantity="other">bags saved from the bin</item>
+    </plurals>
+    <plurals name="impact_merchant">
+        <item quantity="one">bag saved thanks to your store</item>
+        <item quantity="other">bags saved thanks to your store</item>
+    </plurals>
 
 </resources>
