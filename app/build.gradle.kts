@@ -71,4 +71,6 @@ dependencies {
     implementation(libs.accompanist.permissions)
     // Current location of the device (FusedLocationProviderClient)
     implementation(libs.play.services.location)
+    // Make and scan the QR code of a pickup code (ADR 0007)
+    implementation(libs.zxing.android.embedded)
 }

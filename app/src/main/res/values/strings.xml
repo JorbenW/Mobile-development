@@ -231,6 +231,13 @@
     <string name="error_collect_failed">Markeren als opgehaald is niet gelukt. Probeer het opnieuw.</string>
     <string name="error_cancel_failed">Annuleren is niet gelukt. Probeer het opnieuw.</string>
 
+    <!-- QR-code -->
+    <string name="qr_code">QR-code van je ophaalcode</string>
+    <string name="scan_qr">Scan QR-code</string>
+    <string name="scan_prompt">Richt de camera op de QR-code van de klant.</string>
+    <string name="scan_permission_rationale">Om een QR-code te scannen heeft SaveBite toegang tot je camera nodig. Je kan de code ook intikken.</string>
+    <string name="scan_permission_denied_forever">De toegang tot de camera is geweigerd. Zet ze aan in de instellingen van de app, of tik de code in.</string>
+
     <!-- Favorieten -->
     <string name="favorites_empty">Je hebt nog geen favoriete winkels. Tik bij een pakket op het hartje om een winkel te bewaren.</string>
     <string name="favorite_add">Bewaar als favoriet</string>
