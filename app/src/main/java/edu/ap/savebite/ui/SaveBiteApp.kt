@@ -48,6 +48,7 @@ import edu.ap.savebite.ui.bag.BagFormScreen
 import edu.ap.savebite.ui.bag.BagFormViewModel
 import edu.ap.savebite.ui.bags.MyBagsScreen
 import edu.ap.savebite.ui.codecheck.CodeCheckScreen
+import edu.ap.savebite.ui.location.SearchLocationScreen
 import edu.ap.savebite.ui.login.LoginScreen
 import edu.ap.savebite.ui.detail.BagDetailScreen
 import edu.ap.savebite.ui.detail.BagDetailViewModel
@@ -75,7 +76,8 @@ enum class SaveBiteScreen(@StringRes val title: Int, val icon: ImageVector? = nu
     BagForm(R.string.screen_new_bag),
     BagDetail(R.string.screen_bag_detail),
     CodeCheck(R.string.screen_code_check),
-    Profile(R.string.screen_profile)
+    Profile(R.string.screen_profile),
+    SearchLocation(R.string.screen_search_location)
 }
 
 /** Route of the bag form, with the bag to edit as optional argument (H7). */
@@ -223,8 +225,14 @@ fun SaveBiteApp(navController: NavHostController = rememberNavController()) {
             composable(SaveBiteScreen.Profile.name) {
                 ProfileScreen(
                     onBack = { navController.navigateUp() },
-                    onLoggedOut = { navController.navigateAndClear(SaveBiteScreen.Login) }
+                    onLoggedOut = { navController.navigateAndClear(SaveBiteScreen.Login) },
+                    onChangeLocation = {
+                        navController.navigate(SaveBiteScreen.SearchLocation.name) { launchSingleTop = true }
+                    }
                 )
+            }
+            composable(SaveBiteScreen.SearchLocation.name) {
+                SearchLocationScreen(onBack = { navController.navigateUp() })
             }
         }
     }

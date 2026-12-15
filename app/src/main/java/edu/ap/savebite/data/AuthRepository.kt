@@ -63,6 +63,10 @@ class AuthRepository(
         )
     }
 
+    suspend fun updateName(uid: String, name: String) {
+        firestore.collection("users").document(uid).update("name", name).await()
+    }
+
     /** Reads the role from `users/{uid}`. */
     suspend fun getRole(uid: String): Role {
         val value = firestore.collection("users").document(uid).get().await().getString("role")

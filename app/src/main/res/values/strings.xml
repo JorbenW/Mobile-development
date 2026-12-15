@@ -261,5 +261,24 @@
     <string name="language_english" translatable="false">English</string>
     <string name="language_french" translatable="false">Français</string>
     <string name="language_german" translatable="false">Deutsch</string>
+    <string name="profile_edit_name">Naam aanpassen</string>
+    <string name="profile_save">Opslaan</string>
+    <string name="profile_name_saved_offline">Geen internet. Je nieuwe naam wordt bewaard zodra je weer verbinding hebt.</string>
+    <string name="error_name_save_failed">Je naam kon niet opgeslagen worden. Probeer het opnieuw.</string>
+    <string name="impact_title">Jouw impact</string>
+    <string name="impact_customer_none">Nog geen pakketten opgehaald. Red vandaag je eerste!</string>
+    <string name="impact_merchant_none">Nog geen pakketten opgehaald in je winkel.</string>
+    <string name="screen_search_location">Zoeklocatie</string>
+    <string name="search_location_default">Antwerpen, tot je zelf een plek kiest</string>
+    <string name="search_location_chosen">Zelf gekozen op de kaart</string>
+    <string name="search_location_change">Zoeklocatie wijzigen</string>
+    <plurals name="impact_customer">
+        <item quantity="one">pakket gered van de vuilnisbak</item>
+        <item quantity="other">pakketten gered van de vuilnisbak</item>
+    </plurals>
+    <plurals name="impact_merchant">
+        <item quantity="one">pakket gered dankzij jouw winkel</item>
+        <item quantity="other">pakketten gered dankzij jouw winkel</item>
+    </plurals>
 
 </resources>
