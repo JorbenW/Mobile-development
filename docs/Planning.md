@@ -42,6 +42,7 @@ Presentatie: **woensdag 6 januari 2027**. Alles (Musts én Shoulds) is af tegen 
 - Filters op afstand en categorie
 - Extra, als er tijd over is: kaarticonen per winkelcategorie (bakker = brood …)
 - Extra, als er tijd over is: QR-code bij de ophaalcode, handelaar scant die met de camera
+- Andere talen: Engels, Frans en Duits naast Nederlands, elk met een eigen `strings.xml`
 - Eigen huisstijl, app-icoon, dark mode
 - Geen crashes: geen internet, geen locatie, lege lijsten, ongeldige invoer
 - Laadindicatoren bij netwerkacties
