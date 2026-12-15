@@ -14,6 +14,7 @@ import edu.ap.savebite.data.BagRepository
 import edu.ap.savebite.data.GeocodingRepository
 import edu.ap.savebite.data.LocationRepository
 import edu.ap.savebite.data.model.Bag
+import edu.ap.savebite.data.model.StoreCategory
 import edu.ap.savebite.ui.authErrorMessage
 import edu.ap.savebite.util.PhotoConverter
 import kotlinx.coroutines.CancellationException
@@ -52,11 +53,20 @@ data class DiscoverItem(
     val distance: String,
 )
 
+/** What the customer filters on (K6); null means no limit. */
+data class DiscoverFilters(
+    val maxDistanceKm: Int? = null,
+    val category: StoreCategory? = null,
+)
+
 data class DiscoverUiState(
     /** "Pakketten in de buurt van {gemeente}" (K2); null while unknown. */
     val municipality: String? = null,
-    /** Sorted on distance, nearest first. */
+    /** Sorted on distance, nearest first, and only those that match [filters]. */
     val bags: List<DiscoverItem> = emptyList(),
+    val filters: DiscoverFilters = DiscoverFilters(),
+    /** True when there are bags, but none that match [filters]. */
+    val noMatch: Boolean = false,
     /** True until the first list arrived (G3). */
     val isLoading: Boolean = true,
     /** No internet or loading failed (G1). An empty list without error is not an error. */
@@ -64,7 +74,7 @@ data class DiscoverUiState(
 )
 
 /**
- * Ontdekken (K2, K3, K5): available bags near the chosen location, sorted on distance, realtime.
+ * Ontdekken (K2, K3, K5, K6): available bags near the chosen location, sorted on distance, realtime.
  * Filtering and sorting happen here, not in Firestore (ADR 0005), like MapViewModel.
  */
 class DiscoverViewModel(
@@ -82,6 +92,8 @@ class DiscoverViewModel(
      */
     private val photoCache = mutableMapOf<String, Pair<String, Bitmap?>>()
 
+    private val filters = MutableStateFlow(DiscoverFilters())
+
     /** Where the customer searches from: the chosen location (K1), or Antwerp until K1 is done. */
     private val searchLocation = locationRepository.chosenLocation.map { it ?: ANTWERP }
 
@@ -96,21 +108,40 @@ class DiscoverViewModel(
                 bagRepository.observeAvailableBagsWithSource(),
                 searchLocation,
                 // Firestore sends nothing when a pickup window ends, so check the time every minute
-                everyMinute()
-            ) { (bags, fromCache), location, now -> Triple(bags, fromCache, toItems(bags, location, now)) }
+                everyMinute(),
+                filters
+            ) { (bags, fromCache), location, now, filters ->
+                val available = withDistance(bags, location, now)
+                val matching = available.filter { (bag, meters) -> filters.matches(bag, meters) }
+                DiscoverUiState(
+                    bags = toItems(matching),
+                    filters = filters,
+                    noMatch = available.isNotEmpty() && matching.isEmpty(),
+                    isLoading = false,
+                    // Nothing in the offline cache: no internet, not "no bags" (G1)
+                    errorMessage = if (bags.isEmpty() && fromCache) R.string.error_no_internet else null
+                )
+            }
                 .catch { e ->
                     Log.w(TAG, "Loading the bags failed", e)
                     val message = if (e is Exception) authErrorMessage(e, R.string.error_discover_load_failed)
                     else R.string.error_discover_load_failed
                     _uiState.update { it.copy(isLoading = false, errorMessage = message) }
                 }
-                .collect { (bags, fromCache, items) ->
-                    // Nothing in the offline cache: no internet, not "no bags" (G1)
-                    val error = if (bags.isEmpty() && fromCache) R.string.error_no_internet else null
-                    _uiState.update { it.copy(bags = items, isLoading = false, errorMessage = error) }
-                }
+                // The municipality comes from its own coroutine, so keep it
+                .collect { new -> _uiState.update { new.copy(municipality = it.municipality) } }
         }
     }
+
+    fun onMaxDistanceChange(km: Int?) = filters.update { it.copy(maxDistanceKm = km) }
+
+    fun onCategoryChange(category: StoreCategory?) = filters.update { it.copy(category = category) }
+
+    fun clearFilters() = filters.update { DiscoverFilters() }
+
+    private fun DiscoverFilters.matches(bag: Bag, meters: Double): Boolean =
+        (maxDistanceKm == null || meters <= maxDistanceKm * 1000) &&
+            (category == null || StoreCategory.fromValue(bag.category) == category)
 
     /** The municipality of the search location, again only when the location changes (K2). */
     private fun observeMunicipality() {
@@ -129,27 +160,29 @@ class DiscoverViewModel(
         }
     }
 
-    /** Only bags whose pickup window is not over (ADR 0005), with their distance, nearest first. */
-    private suspend fun toItems(bags: List<Bag>, location: GeoPoint, now: Date): List<DiscoverItem> =
+    /** Only bags whose pickup window is not over (ADR 0005), with their distance in meters, nearest first. */
+    private fun withDistance(bags: List<Bag>, location: GeoPoint, now: Date): List<Pair<Bag, Double>> =
         bags
             .filter { it.location != null && it.pickupEnd?.toDate()?.after(now) != false }
             // bag.location is a Firestore GeoPoint: make it an OSMDroid GeoPoint for distanceToAsDouble
             .map { it to GeoPoint(it.location!!.latitude, it.location.longitude).distanceToAsDouble(location) }
             .sortedBy { (_, meters) -> meters }
-            .map { (bag, meters) ->
-                DiscoverItem(
-                    id = bag.id,
-                    storeName = bag.storeName,
-                    title = bag.title,
-                    photo = photoFor(bag),
-                    price = euro.format(bag.price),
-                    originalValue = euro.format(bag.originalValue),
-                    pickupWindow = listOfNotNull(bag.pickupStart, bag.pickupEnd)
-                        .joinToString("–") { timeFormat.format(it.toDate()) },
-                    quantityLeft = bag.quantityLeft,
-                    distance = String.format(BELGIUM, "%.1f", meters / 1000),
-                )
-            }
+
+    private suspend fun toItems(bags: List<Pair<Bag, Double>>): List<DiscoverItem> =
+        bags.map { (bag, meters) ->
+            DiscoverItem(
+                id = bag.id,
+                storeName = bag.storeName,
+                title = bag.title,
+                photo = photoFor(bag),
+                price = euro.format(bag.price),
+                originalValue = euro.format(bag.originalValue),
+                pickupWindow = listOfNotNull(bag.pickupStart, bag.pickupEnd)
+                    .joinToString("–") { timeFormat.format(it.toDate()) },
+                quantityLeft = bag.quantityLeft,
+                distance = String.format(BELGIUM, "%.1f", meters / 1000),
+            )
+        }
 
     /** Decodes on Dispatchers.Default (in PhotoConverter), not in the composable. */
     private suspend fun photoFor(bag: Bag): Bitmap? {
@@ -169,6 +202,9 @@ class DiscoverViewModel(
 
     companion object {
         private const val TAG = "DiscoverViewModel"
+
+        /** The distances to choose from (K6). */
+        val DISTANCES_KM = listOf(1, 5, 10)
 
         /** Fallback until the customer chose a location (K1): the Groenplaats in Antwerp. */
         private val ANTWERP = GeoPoint(51.2194, 4.4025)

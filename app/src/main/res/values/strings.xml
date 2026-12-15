@@ -177,6 +177,11 @@
     <string name="discover_no_bags">Er zijn nu geen pakketten in de buurt. Kijk later nog eens.</string>
     <string name="discover_left">%1$d over</string>
     <string name="discover_distance">%1$s km</string>
+    <string name="filter_any_distance">Elke afstand</string>
+    <string name="filter_distance">%1$d km</string>
+    <string name="filter_all_categories">Alle categorieën</string>
+    <string name="filter_clear">Filters wissen</string>
+    <string name="discover_no_match">Geen pakketten met deze filters. Kies een grotere afstand of een andere categorie.</string>
     <string name="error_discover_load_failed">De pakketten konden niet geladen worden. Probeer het later opnieuw.</string>
 
     <!-- Pakketdetail -->

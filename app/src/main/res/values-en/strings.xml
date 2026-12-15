@@ -177,6 +177,11 @@
     <string name="discover_no_bags">There are no bags nearby right now. Check again later.</string>
     <string name="discover_left">%1$d left</string>
     <string name="discover_distance">%1$s km</string>
+    <string name="filter_any_distance">Any distance</string>
+    <string name="filter_distance">%1$d km</string>
+    <string name="filter_all_categories">All categories</string>
+    <string name="filter_clear">Clear filters</string>
+    <string name="discover_no_match">No bags match these filters. Choose a larger distance or another category.</string>
     <string name="error_discover_load_failed">The bags could not be loaded. Try again later.</string>
 
     <!-- Pakketdetail -->
