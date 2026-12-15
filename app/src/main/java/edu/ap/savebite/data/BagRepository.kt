@@ -86,12 +86,13 @@ class BagRepository(private val firestore: FirebaseFirestore) {
 
     /**
      * All bags of one store, realtime (H5): a new list every time a bag changes,
-     * e.g. when a customer reserves one.
+     * e.g. when a customer reserves one. Plus true when the list came from the offline cache
+     * instead of the server (G1), see [observeAvailableBagsWithSource].
      */
-    fun observeMyBags(storeId: String): Flow<List<Bag>> =
+    fun observeMyBagsWithSource(storeId: String): Flow<Pair<List<Bag>, Boolean>> =
         bags.whereEqualTo("storeId", storeId)
-            .snapshots()
-            .map { snapshot -> snapshot.toObjects(Bag::class.java) }
+            .snapshots(MetadataChanges.INCLUDE)
+            .map { snapshot -> snapshot.toObjects(Bag::class.java) to snapshot.metadata.isFromCache }
 
     /**
      * All bags a customer can still reserve, realtime (K3, K4, K5): shared by the list and the map,

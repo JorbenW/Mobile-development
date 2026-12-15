@@ -49,6 +49,7 @@
     <string name="error_email_in_use">There is already an account with this email address.</string>
     <string name="error_email_invalid">This is not a valid email address.</string>
     <string name="error_no_internet">No internet. Check your connection and try again.</string>
+    <string name="error_check_fields">Not everything is filled in correctly yet. Check the red fields.</string>
     <string name="error_reset_failed">The email could not be sent. Try again.</string>
     <string name="error_start_failed">Your details could not be loaded. Try again or log out.</string>
     <string name="error_register_failed">Registering failed. Try again.</string>
@@ -224,7 +225,6 @@
     <string name="label_pickup_code">Pickup code</string>
     <string name="pickup_code_placeholder">e.g. K7RX4P</string>
     <string name="code_search">Search</string>
-    <string name="code_searching">Searching…</string>
     <string name="code_mark_collected">Collected</string>
     <string name="code_collected">Marked as collected. You can enter the next code.</string>
     <string name="error_code_length">A pickup code has 6 characters.</string>

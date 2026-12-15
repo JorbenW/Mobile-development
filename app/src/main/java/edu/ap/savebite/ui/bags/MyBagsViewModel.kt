@@ -16,10 +16,13 @@ import edu.ap.savebite.data.StoreRepository
 import edu.ap.savebite.data.model.Bag
 import edu.ap.savebite.ui.authErrorMessage
 import edu.ap.savebite.util.PhotoConverter
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -95,27 +98,36 @@ class MyBagsViewModel(
 
     private fun observeBags(uid: String) {
         viewModelScope.launch {
-            bagRepository.observeMyBags(uid)
+            // Firestore sends nothing when a pickup window ends, so check the time every minute
+            combine(bagRepository.observeMyBagsWithSource(uid), everyMinute()) { (bags, fromCache), now ->
+                // Today's bags first
+                val items = bags.sortedByDescending { it.pickupStart }.map { it.toItem(now) }
+                // Nothing in the offline cache: no internet, not "no bags yet" (G1)
+                items to if (bags.isEmpty() && fromCache) R.string.error_no_internet else null
+            }
                 .catch { e ->
                     Log.w(TAG, "Loading the bags failed", e)
                     val message = if (e is Exception) authErrorMessage(e, R.string.error_bags_load_failed)
                     else R.string.error_bags_load_failed
                     _uiState.update { it.copy(isLoading = false, errorMessage = message) }
                 }
-                .collect { bags ->
-                    val items = bags
-                        // Today's bags first
-                        .sortedByDescending { it.pickupStart }
-                        .map { it.toItem() }
-                    _uiState.update { it.copy(bags = items, isLoading = false, errorMessage = null) }
+                .collect { (items, error) ->
+                    _uiState.update { it.copy(bags = items, isLoading = false, errorMessage = error) }
                 }
         }
     }
 
     fun onNewBagWithoutStore() = _uiState.update { it.copy(showNoStoreMessage = true) }
 
-    private suspend fun Bag.toItem(): BagItem {
-        val now = Date()
+    /** The current time now, and again every minute. */
+    private fun everyMinute() = flow {
+        while (true) {
+            emit(Date())
+            delay(60_000)
+        }
+    }
+
+    private suspend fun Bag.toItem(now: Date): BagItem {
         val status = when {
             !active -> BagStatus.OFFLINE
             pickupEnd != null && pickupEnd.toDate().before(now) -> BagStatus.ENDED

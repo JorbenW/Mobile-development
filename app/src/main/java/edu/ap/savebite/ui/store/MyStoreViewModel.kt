@@ -245,7 +245,11 @@ class MyStoreViewModel(
         val cityError = if (state.city.isBlank()) R.string.error_store_city_empty else null
         if (listOf(nameError, pinError, addressError, cityError).any { it != null }) {
             _uiState.update {
-                it.copy(nameError = nameError, pinError = pinError, addressError = addressError, cityError = cityError)
+                it.copy(
+                    nameError = nameError, pinError = pinError, addressError = addressError, cityError = cityError,
+                    // A wrong field can be above the screen when the merchant taps the button
+                    errorMessage = R.string.error_check_fields
+                )
             }
             return
         }
