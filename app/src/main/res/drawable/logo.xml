@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The SaveBite logo: a yellow circle with a bite taken out, the same as the app icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    <!-- Same path as ic_launcher_foreground.xml -->
+    <group android:translateX="-28" android:translateY="-28">
+        <path
+            android:fillColor="@color/mustard"
+            android:strokeColor="@color/ink"
+            android:strokeWidth="2.6"
+            android:strokeLineJoin="round"
+            android:pathData="M76.43,45.45 A24,24 0 1,1 62.55,31.57 A11,11 0 0,0 76.43,45.45 Z" />
+    </group>
+</vector>
