@@ -49,6 +49,7 @@
     <string name="error_email_in_use">Er bestaat al een account met dit e-mailadres.</string>
     <string name="error_email_invalid">Dit is geen geldig e-mailadres.</string>
     <string name="error_no_internet">Geen internet. Controleer je verbinding en probeer opnieuw.</string>
+    <string name="error_check_fields">Nog niet alles is juist ingevuld. Kijk de rode velden na.</string>
     <string name="error_reset_failed">De mail kon niet verstuurd worden. Probeer het opnieuw.</string>
     <string name="error_start_failed">Je gegevens konden niet geladen worden. Probeer opnieuw of log uit.</string>
     <string name="error_register_failed">Registreren is mislukt. Probeer het opnieuw.</string>
@@ -224,7 +225,6 @@
     <string name="label_pickup_code">Ophaalcode</string>
     <string name="pickup_code_placeholder">bv. K7RX4P</string>
     <string name="code_search">Zoeken</string>
-    <string name="code_searching">Zoeken…</string>
     <string name="code_mark_collected">Opgehaald</string>
     <string name="code_collected">Gemarkeerd als opgehaald. Je kunt de volgende code intikken.</string>
     <string name="error_code_length">Een ophaalcode heeft 6 tekens.</string>

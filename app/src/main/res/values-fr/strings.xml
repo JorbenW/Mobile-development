@@ -49,6 +49,7 @@
     <string name="error_email_in_use">Il existe déjà un compte avec cette adresse e-mail.</string>
     <string name="error_email_invalid">Cette adresse e-mail n\'est pas valide.</string>
     <string name="error_no_internet">Pas d\'internet. Vérifie ta connexion et réessaie.</string>
+    <string name="error_check_fields">Tout n\'est pas encore rempli correctement. Vérifie les champs en rouge.</string>
     <string name="error_reset_failed">L\'e-mail n\'a pas pu être envoyé. Réessaie.</string>
     <string name="error_start_failed">Tes données n\'ont pas pu être chargées. Réessaie ou déconnecte-toi.</string>
     <string name="error_register_failed">L\'inscription a échoué. Réessaie.</string>
@@ -224,7 +225,6 @@
     <string name="label_pickup_code">Code de retrait</string>
     <string name="pickup_code_placeholder">p. ex. K7RX4P</string>
     <string name="code_search">Chercher</string>
-    <string name="code_searching">Recherche…</string>
     <string name="code_mark_collected">Retiré</string>
     <string name="code_collected">Marqué comme retiré. Tu peux saisir le code suivant.</string>
     <string name="error_code_length">Un code de retrait compte 6 caractères.</string>

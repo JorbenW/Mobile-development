@@ -88,17 +88,18 @@ fun SaveBiteButton(
     }
 }
 
-/** Secondary white button with a smaller hard shadow, e.g. "Kies uit galerij". */
+/** Secondary white button with a smaller hard shadow, e.g. "Kies uit galerij". Shows a spinner while [isLoading]. */
 @Composable
 fun SaveBiteSecondaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    isLoading: Boolean = false
 ) {
     Button(
         onClick = onClick,
-        enabled = enabled,
+        enabled = enabled && !isLoading,
         shape = MaterialTheme.shapes.small,
         border = BorderStroke(2.dp, Ink),
         colors = ButtonDefaults.buttonColors(
@@ -109,7 +110,11 @@ fun SaveBiteSecondaryButton(
         ),
         modifier = modifier.fillMaxWidth().heightIn(min = 42.dp).hardShadow(offset = 3.dp, cornerRadius = 12.dp)
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        if (isLoading) {
+            CircularProgressIndicator(color = Tomato, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+        } else {
+            Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        }
     }
 }
 

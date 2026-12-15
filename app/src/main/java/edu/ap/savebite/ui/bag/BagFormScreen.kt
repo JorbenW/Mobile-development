@@ -57,6 +57,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.util.Calendar
@@ -387,6 +388,8 @@ private fun TimePickerDialog(initialMinutes: Int, onConfirm: (Int) -> Unit, onDi
     }
     AlertDialog(
         onDismissRequest = onDismiss,
+        // In landscape the clock is next to the time, which does not fit in the default width
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         confirmButton = {
             TextButton(onClick = { onConfirm(state.hour * 60 + roundToStep(state.minute)) }) {
                 Text(stringResource(R.string.ok), color = Ink)

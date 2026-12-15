@@ -125,9 +125,9 @@ fun CodeCheckScreen(
             )
         )
         SaveBiteSecondaryButton(
-            text = stringResource(if (uiState.isSearching) R.string.code_searching else R.string.code_search),
+            text = stringResource(R.string.code_search),
             onClick = viewModel::search,
-            enabled = !uiState.isSearching
+            isLoading = uiState.isSearching
         )
         SaveBiteSecondaryButton(
             text = stringResource(R.string.scan_qr),

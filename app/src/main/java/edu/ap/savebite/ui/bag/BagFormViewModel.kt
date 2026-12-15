@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import java.math.RoundingMode
 import java.util.Calendar
 import java.util.Locale
 
@@ -191,9 +192,8 @@ class BagFormViewModel(
         if (state.isSaving || state.isProcessingPhoto || state.isLoading) return
         val uid = authRepository.currentUid ?: return
 
-        // Accept both 3,50 and 3.50
-        val price = state.price.replace(',', '.').trim().toDoubleOrNull()
-        val originalValue = state.originalValue.replace(',', '.').trim().toDoubleOrNull()
+        val price = parseAmount(state.price)
+        val originalValue = parseAmount(state.originalValue)
         val quantity = state.quantity.trim().toIntOrNull()
         val start = state.pickupStart
         val end = state.pickupEnd
@@ -224,7 +224,9 @@ class BagFormViewModel(
                 it.copy(
                     titleError = titleError, priceError = priceError, originalValueError = originalValueError,
                     quantityError = quantityError, pickupStartError = pickupStartError,
-                    pickupEndError = pickupEndError, photoError = photoError, errorMessage = null
+                    pickupEndError = pickupEndError, photoError = photoError,
+                    // A wrong field can be above the screen when the merchant taps the button
+                    errorMessage = R.string.error_check_fields
                 )
             }
             return
@@ -316,6 +318,10 @@ class BagFormViewModel(
         val calendar = Calendar.getInstance().apply { time = timestamp.toDate() }
         return calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE)
     }
+
+    /** Accepts both 3,50 and 3.50, in whole cents: 0,001 becomes 0 and so is not a valid price. */
+    private fun parseAmount(text: String): Double? =
+        text.replace(',', '.').trim().toBigDecimalOrNull()?.setScale(2, RoundingMode.HALF_UP)?.toDouble()
 
     /** 3.5 → "3,50", as a Belgian merchant types it. */
     private fun formatAmount(amount: Double) = String.format(Locale.forLanguageTag("nl-BE"), "%.2f", amount)

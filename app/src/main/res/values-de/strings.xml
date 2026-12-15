@@ -49,6 +49,7 @@
     <string name="error_email_in_use">Es gibt bereits ein Konto mit dieser E-Mail-Adresse.</string>
     <string name="error_email_invalid">Das ist keine gültige E-Mail-Adresse.</string>
     <string name="error_no_internet">Kein Internet. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="error_check_fields">Es ist noch nicht alles richtig ausgefüllt. Prüfe die roten Felder.</string>
     <string name="error_reset_failed">Die E-Mail konnte nicht gesendet werden. Versuche es erneut.</string>
     <string name="error_start_failed">Deine Daten konnten nicht geladen werden. Versuche es erneut oder melde dich ab.</string>
     <string name="error_register_failed">Die Registrierung ist fehlgeschlagen. Versuche es erneut.</string>
@@ -224,7 +225,6 @@
     <string name="label_pickup_code">Abholcode</string>
     <string name="pickup_code_placeholder">z. B. K7RX4P</string>
     <string name="code_search">Suchen</string>
-    <string name="code_searching">Suche läuft…</string>
     <string name="code_mark_collected">Abgeholt</string>
     <string name="code_collected">Als abgeholt markiert. Du kannst den nächsten Code eingeben.</string>
     <string name="error_code_length">Ein Abholcode hat 6 Zeichen.</string>
