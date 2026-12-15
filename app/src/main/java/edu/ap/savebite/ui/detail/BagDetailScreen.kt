@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import edu.ap.savebite.R
 import edu.ap.savebite.ui.components.ErrorMessage
+import edu.ap.savebite.ui.components.FavoriteButton
 import edu.ap.savebite.ui.components.InfoMessage
 import edu.ap.savebite.ui.components.OsmMap
 import edu.ap.savebite.ui.components.SaveBiteButton
@@ -99,7 +100,13 @@ fun BagDetailScreen(
             val unavailable = uiState.unavailableMessage.takeUnless { uiState.isReserving }
             unavailable?.let { InfoMessage(stringResource(it)) }
             BagInfo(bag)
-            StoreInfo(bag, address = uiState.address, addressFailed = uiState.addressFailed)
+            StoreInfo(
+                bag,
+                address = uiState.address,
+                addressFailed = uiState.addressFailed,
+                isFavorite = uiState.isFavorite,
+                onFavoriteClick = viewModel::toggleFavorite
+            )
             // Above the button, so it does not fall below the edge of the screen
             uiState.reserveError?.let { ErrorMessage(stringResource(it)) }
             if (unavailable == null) {
@@ -139,16 +146,26 @@ private fun BagInfo(bag: BagDetail) {
 }
 
 @Composable
-private fun StoreInfo(bag: BagDetail, address: String?, addressFailed: Boolean) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(bag.storeName, style = MaterialTheme.typography.titleMedium)
-        Text(
-            address ?: stringResource(
-                if (addressFailed) R.string.detail_address_failed else R.string.detail_address_loading
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = Slate
-        )
+private fun StoreInfo(
+    bag: BagDetail,
+    address: String?,
+    addressFailed: Boolean,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(bag.storeName, style = MaterialTheme.typography.titleMedium)
+            Text(
+                address ?: stringResource(
+                    if (addressFailed) R.string.detail_address_failed else R.string.detail_address_loading
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Slate
+            )
+        }
+        // Wait for the address, because it is saved with the favorite
+        FavoriteButton(isFavorite, onClick = onFavoriteClick, enabled = address != null || addressFailed)
     }
     if (bag.storeLat != null && bag.storeLon != null) {
         val shape = MaterialTheme.shapes.medium

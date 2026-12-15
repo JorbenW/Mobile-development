@@ -231,4 +231,9 @@
     <string name="error_collect_failed">Markeren als opgehaald is niet gelukt. Probeer het opnieuw.</string>
     <string name="error_cancel_failed">Annuleren is niet gelukt. Probeer het opnieuw.</string>
 
+    <!-- Favorieten -->
+    <string name="favorites_empty">Je hebt nog geen favoriete winkels. Tik bij een pakket op het hartje om een winkel te bewaren.</string>
+    <string name="favorite_add">Bewaar als favoriet</string>
+    <string name="favorite_remove">Verwijder uit favorieten</string>
+
 </resources>

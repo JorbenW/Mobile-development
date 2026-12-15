@@ -2,11 +2,8 @@ package edu.ap.savebite.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,7 +29,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -57,6 +53,7 @@ import edu.ap.savebite.ui.login.LoginScreen
 import edu.ap.savebite.ui.detail.BagDetailScreen
 import edu.ap.savebite.ui.detail.BagDetailViewModel
 import edu.ap.savebite.ui.discover.DiscoverScreen
+import edu.ap.savebite.ui.favorites.FavoritesScreen
 import edu.ap.savebite.ui.map.MapScreen
 import edu.ap.savebite.ui.orders.OrdersScreen
 import edu.ap.savebite.ui.register.RegisterScreen
@@ -226,13 +223,8 @@ fun SaveBiteApp(
             composable(SaveBiteScreen.Orders.name) {
                 OrdersScreen()
             }
-            val builtScreens = listOf(
-                SaveBiteScreen.Start, SaveBiteScreen.Login, SaveBiteScreen.Register, SaveBiteScreen.MyStore,
-                SaveBiteScreen.MyBags, SaveBiteScreen.BagForm, SaveBiteScreen.Map, SaveBiteScreen.Discover,
-                SaveBiteScreen.BagDetail, SaveBiteScreen.Orders, SaveBiteScreen.CodeCheck
-            )
-            (SaveBiteScreen.entries - builtScreens).forEach { screen ->
-                composable(screen.name) { PlaceholderScreen(screen) }
+            composable(SaveBiteScreen.Favorites.name) {
+                FavoritesScreen()
             }
         }
     }
@@ -300,17 +292,5 @@ private fun SaveBiteBottomBar(
                 )
             }
         }
-    }
-}
-
-@Composable
-// shortcut: placeholder until each screen is built in its own week
-fun PlaceholderScreen(screen: SaveBiteScreen) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(stringResource(screen.title), style = MaterialTheme.typography.headlineMedium)
     }
 }
