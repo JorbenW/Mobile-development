@@ -46,11 +46,8 @@ import edu.ap.savebite.ui.components.InfoMessage
 import edu.ap.savebite.ui.components.OsmMap
 import edu.ap.savebite.ui.components.SaveBiteButton
 import edu.ap.savebite.ui.components.StatusBadge
-import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
 import edu.ap.savebite.ui.theme.PhotoPeach
-import edu.ap.savebite.ui.theme.Slate
-import edu.ap.savebite.ui.theme.Tomato
 
 /**
  * Pakketdetail (K7): photo, store, address, description, price, pickup window, number left and a small map.
@@ -80,7 +77,7 @@ fun BagDetailScreen(
             OutlinedIconButton(
                 onClick = onBack,
                 shape = MaterialTheme.shapes.small,
-                border = BorderStroke(2.dp, Ink),
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.size(44.dp)
             ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
@@ -90,7 +87,7 @@ fun BagDetailScreen(
 
         if (uiState.isLoading) {
             Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Tomato)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
         }
         uiState.errorMessage?.let { ErrorMessage(stringResource(it)) }
@@ -134,7 +131,7 @@ private fun BagInfo(bag: BagDetail) {
             Text(
                 bag.originalValue,
                 style = MaterialTheme.typography.bodyLarge.copy(textDecoration = TextDecoration.LineThrough),
-                color = Slate,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
             )
             StatusBadge(stringResource(R.string.discover_left, bag.quantityLeft), background = Mustard)
@@ -161,7 +158,7 @@ private fun StoreInfo(
                     if (addressFailed) R.string.detail_address_failed else R.string.detail_address_loading
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Slate
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         // Wait for the address, because it is saved with the favorite
@@ -174,7 +171,7 @@ private fun StoreInfo(
             pinLon = bag.storeLon,
             onPinMoved = null,
             zoom = 16.0,
-            modifier = Modifier.fillMaxWidth().height(180.dp).clip(shape).border(2.dp, Ink, shape)
+            modifier = Modifier.fillMaxWidth().height(180.dp).clip(shape).border(2.dp, MaterialTheme.colorScheme.outline, shape)
         )
     }
 }
@@ -229,7 +226,7 @@ private fun QuantityButton(symbol: String, description: String, enabled: Boolean
         onClick = onClick,
         enabled = enabled,
         shape = MaterialTheme.shapes.small,
-        border = BorderStroke(2.dp, if (enabled) Ink else Ink.copy(alpha = 0.4f)),
+        border = BorderStroke(2.dp, if (enabled) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)),
         modifier = Modifier.size(44.dp)
     ) {
         // TalkBack reads "Eén meer" instead of "+"
@@ -244,7 +241,7 @@ private fun QuantityButton(symbol: String, description: String, enabled: Boolean
 @Composable
 private fun BagPhoto(bag: BagDetail) {
     val shape = MaterialTheme.shapes.large
-    val modifier = Modifier.fillMaxWidth().height(200.dp).clip(shape).border(2.dp, Ink, shape)
+    val modifier = Modifier.fillMaxWidth().height(200.dp).clip(shape).border(2.dp, MaterialTheme.colorScheme.outline, shape)
     if (bag.photo != null) {
         Image(
             bitmap = bag.photo.asImageBitmap(),

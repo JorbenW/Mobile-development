@@ -16,3 +16,17 @@ val ErrorText = Color(0xFF8E2414)
 val PhotoPeach = Color(0xFFFFD9C2)
 // Badge of an active bag (wireframe "Mijn pakketten")
 val StatusGreen = Color(0xFFCFE3D2)
+
+// Dark mode (G4): the same hues on a dark, slightly blue background
+val Night = Color(0xFF151B1E)
+val NightCard = Color(0xFF232C30)
+val NightRaised = Color(0xFF2C373C)
+val NightHighest = Color(0xFF3B484E)
+// Softer than Cream, for borders
+val NightBorder = Color(0xFFA9B3B6)
+val NightShadow = Color(0xFF4A575D)
+val NightSlate = Color(0xFFB4BFC3)
+// Lighter than Tomato, so it stays readable as text on a dark background
+val TomatoLight = Color(0xFFF2755C)
+val NightErrorBackground = Color(0xFF4A2019)
+val NightErrorText = Color(0xFFFFD2C7)

@@ -4,4 +4,6 @@
     <color name="cream">#FFFFF6EC</color>
     <color name="ink">#FF1F2A2E</color>
     <color name="mustard">#FFF2B33D</color>
+    <!-- Behind the app while it starts; dark in values-night -->
+    <color name="window_background">#FFFFF6EC</color>
 </resources>

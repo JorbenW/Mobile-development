@@ -26,7 +26,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -38,8 +37,6 @@ import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.StoresMap
 import edu.ap.savebite.ui.components.hardShadow
 import edu.ap.savebite.ui.location.LocationContent
-import edu.ap.savebite.ui.theme.Ink
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Kaart (K4): the location screen first (K1), then the map with one marker per store. */
 @Composable
@@ -68,7 +65,7 @@ fun MapScreen(
         val messageModifier = Modifier.align(Alignment.TopCenter).padding(12.dp)
         val error = uiState.errorMessage
         when {
-            uiState.isLoading -> CircularProgressIndicator(color = Tomato, modifier = Modifier.align(Alignment.Center))
+            uiState.isLoading -> CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, modifier = Modifier.align(Alignment.Center))
             error != null -> ErrorMessage(stringResource(error), messageModifier)
             uiState.stores.isEmpty() -> InfoMessage(stringResource(R.string.map_no_bags), messageModifier)
         }
@@ -90,8 +87,8 @@ private fun StoreCard(store: StoreMarker, onBagClick: (bagId: String) -> Unit, m
         modifier = modifier
             .fillMaxWidth()
             .hardShadow()
-            .background(Color.White, MaterialTheme.shapes.medium)
-            .border(2.dp, Ink, MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
+            .border(2.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.medium)
             .padding(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -119,7 +116,7 @@ private fun StoreCard(store: StoreMarker, onBagClick: (bagId: String) -> Unit, m
 
 @Composable
 private fun BagChoice(bag: StoreBag, onClick: () -> Unit) {
-    HorizontalDivider(color = Ink)
+    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

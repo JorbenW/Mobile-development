@@ -39,15 +39,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import edu.ap.savebite.R
-import edu.ap.savebite.ui.theme.ErrorBackground
-import edu.ap.savebite.ui.theme.ErrorText
 import edu.ap.savebite.ui.theme.Ink
-import edu.ap.savebite.ui.theme.Tomato
 
 /** The hard offset shadow from the wireframes, drawn behind the element. */
-fun Modifier.hardShadow(offset: Dp = 4.dp, cornerRadius: Dp = 14.dp) = drawBehind {
+@Composable
+fun Modifier.hardShadow(
+    offset: Dp = 4.dp,
+    cornerRadius: Dp = 14.dp,
+    color: Color = MaterialTheme.colorScheme.outlineVariant
+): Modifier = drawBehind {
     drawRoundRect(
-        color = Ink,
+        color = color,
         topLeft = Offset(offset.toPx(), offset.toPx()),
         size = size,
         cornerRadius = CornerRadius(cornerRadius.toPx())
@@ -66,18 +68,18 @@ fun SaveBiteButton(
         onClick = onClick,
         enabled = !isLoading,
         shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(2.dp, Ink),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Tomato,
-            contentColor = Color.White,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             // Keep the brand color while loading, the spinner shows the state
-            disabledContainerColor = Tomato,
-            disabledContentColor = Color.White
+            disabledContainerColor = MaterialTheme.colorScheme.primary,
+            disabledContentColor = MaterialTheme.colorScheme.onPrimary
         ),
         modifier = modifier.fillMaxWidth().heightIn(min = 52.dp).hardShadow()
     ) {
         if (isLoading) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
         } else {
             Text(
                 text,
@@ -101,17 +103,17 @@ fun SaveBiteSecondaryButton(
         onClick = onClick,
         enabled = enabled && !isLoading,
         shape = MaterialTheme.shapes.small,
-        border = BorderStroke(2.dp, Ink),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color.White,
-            contentColor = Ink,
-            disabledContainerColor = Color.White,
-            disabledContentColor = Ink.copy(alpha = 0.4f)
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
         ),
         modifier = modifier.fillMaxWidth().heightIn(min = 42.dp).hardShadow(offset = 3.dp, cornerRadius = 12.dp)
     ) {
         if (isLoading) {
-            CircularProgressIndicator(color = Tomato, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
         } else {
             Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
         }
@@ -162,7 +164,7 @@ fun SaveBiteTextField(
                             contentDescription = stringResource(
                                 if (passwordVisible) R.string.hide_password else R.string.show_password
                             ),
-                            tint = Ink
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -173,13 +175,13 @@ fun SaveBiteTextField(
             supportingText = errorMessage?.let { message -> { Text(message) } },
             shape = MaterialTheme.shapes.small,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
-                errorContainerColor = ErrorBackground,
-                focusedBorderColor = Tomato,
-                unfocusedBorderColor = Ink,
-                errorBorderColor = Tomato,
-                errorSupportingTextColor = ErrorText
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                errorContainerColor = MaterialTheme.colorScheme.errorContainer,
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                errorBorderColor = MaterialTheme.colorScheme.primary,
+                errorSupportingTextColor = MaterialTheme.colorScheme.onErrorContainer
             ),
             modifier = Modifier.fillMaxWidth()
         )
@@ -206,12 +208,12 @@ fun StatusBadge(text: String, background: Color, modifier: Modifier = Modifier) 
 fun InfoMessage(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        color = Ink,
+        color = MaterialTheme.colorScheme.onSurface,
         style = MaterialTheme.typography.bodyMedium,
         modifier = modifier
             .fillMaxWidth()
-            .background(Color.White, MaterialTheme.shapes.small)
-            .border(2.dp, Ink, MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.small)
+            .border(2.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.small)
             .padding(horizontal = 12.dp, vertical = 10.dp)
     )
 }
@@ -221,12 +223,12 @@ fun InfoMessage(text: String, modifier: Modifier = Modifier) {
 fun ErrorMessage(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        color = ErrorText,
+        color = MaterialTheme.colorScheme.onErrorContainer,
         style = MaterialTheme.typography.bodyMedium,
         modifier = modifier
             .fillMaxWidth()
-            .background(ErrorBackground, MaterialTheme.shapes.small)
-            .border(2.dp, Tomato, MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.small)
+            .border(2.dp, MaterialTheme.colorScheme.primary, MaterialTheme.shapes.small)
             .padding(horizontal = 12.dp, vertical = 10.dp)
     )
 }

@@ -41,8 +41,6 @@ import edu.ap.savebite.ui.components.PermissionMessage
 import edu.ap.savebite.ui.components.PermissionRefused
 import edu.ap.savebite.ui.components.SaveBiteButton
 import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
-import edu.ap.savebite.ui.theme.Ink
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Where the customer is in the permission flow. Only screen state, so it lives here. */
 private enum class LocationStep {
@@ -118,7 +116,7 @@ fun LocationContent(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                CircularProgressIndicator(color = Tomato)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 Text(stringResource(R.string.location_loading), style = MaterialTheme.typography.bodyMedium)
             }
             return@Column
@@ -164,7 +162,7 @@ fun LocationContent(
                     .fillMaxWidth()
                     .height(280.dp)
                     .clip(MaterialTheme.shapes.medium)
-                    .border(2.dp, Ink, MaterialTheme.shapes.medium)
+                    .border(2.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.medium)
             )
             val lat = pinLat
             val lon = pinLon

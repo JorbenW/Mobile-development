@@ -25,7 +25,6 @@ import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.hardShadow
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
-import edu.ap.savebite.ui.theme.Slate
 
 /** Shown after reserving: the pickup code (K9) and where and when to pick up. */
 @Composable
@@ -57,7 +56,7 @@ fun ReservationConfirmation(confirmation: Confirmation, address: String?, onDone
                 .fillMaxWidth()
                 .hardShadow(cornerRadius = 16.dp)
                 .background(Mustard, MaterialTheme.shapes.large)
-                .border(2.dp, Ink, MaterialTheme.shapes.large)
+                .border(2.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.large)
                 .padding(vertical = 22.dp)
         )
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -74,7 +73,7 @@ fun ReservationConfirmation(confirmation: Confirmation, address: String?, onDone
                 style = MaterialTheme.typography.bodyLarge
             )
             Text(confirmation.storeName, style = MaterialTheme.typography.titleMedium)
-            if (address != null) Text(address, style = MaterialTheme.typography.bodyMedium, color = Slate)
+            if (address != null) Text(address, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         SaveBiteButton(text = stringResource(R.string.reserved_to_orders), onClick = onOrders)
         SaveBiteSecondaryButton(

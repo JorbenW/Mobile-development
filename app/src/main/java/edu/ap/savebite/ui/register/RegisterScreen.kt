@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role as SemanticsRole
 import androidx.compose.ui.text.input.ImeAction
@@ -60,7 +59,7 @@ fun RegisterScreen(
             .padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
         TextButton(onClick = onBack) {
-            Text(stringResource(R.string.back), color = Ink, style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.back), color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge)
         }
         Text(stringResource(R.string.register_title), style = MaterialTheme.typography.headlineMedium)
 
@@ -133,9 +132,9 @@ private fun RoleCard(
 ) {
     Surface(
         shape = MaterialTheme.shapes.medium,
-        color = if (selected) Mustard else Color.White,
-        contentColor = Ink,
-        border = BorderStroke(2.dp, Ink),
+        color = if (selected) Mustard else MaterialTheme.colorScheme.surfaceContainerLowest,
+        contentColor = if (selected) Ink else MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         modifier = modifier
             .then(if (selected) Modifier.hardShadow(offset = 3.dp) else Modifier)
             .selectable(selected = selected, onClick = onClick, role = SemanticsRole.RadioButton)

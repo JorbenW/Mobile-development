@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,9 +29,6 @@ import edu.ap.savebite.R
 import edu.ap.savebite.data.local.FavoriteStore
 import edu.ap.savebite.ui.components.FavoriteButton
 import edu.ap.savebite.ui.components.hardShadow
-import edu.ap.savebite.ui.theme.Ink
-import edu.ap.savebite.ui.theme.Slate
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Favorieten (K12): the saved stores, with a heart to remove them. A tap on a store does nothing. */
 @Composable
@@ -41,12 +37,12 @@ fun FavoritesScreen(viewModel: FavoritesViewModel = viewModel(factory = Favorite
 
     when {
         uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = Tomato)
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         }
         uiState.stores.isEmpty() -> Text(
             stringResource(R.string.favorites_empty),
             style = MaterialTheme.typography.bodyLarge,
-            color = Slate,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(32.dp)
         )
@@ -70,8 +66,8 @@ private fun FavoriteRow(store: FavoriteStore, onRemove: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .hardShadow(cornerRadius = 16.dp)
-            .background(Color.White, shape)
-            .border(2.dp, Ink, shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest, shape)
+            .border(2.dp, MaterialTheme.colorScheme.outline, shape)
             .padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp)
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -82,7 +78,7 @@ private fun FavoriteRow(store: FavoriteStore, onRemove: () -> Unit) {
                 overflow = TextOverflow.Ellipsis
             )
             if (store.address.isNotBlank()) {
-                Text(store.address, style = MaterialTheme.typography.bodyMedium, color = Slate)
+                Text(store.address, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         FavoriteButton(isFavorite = true, onClick = onRemove)

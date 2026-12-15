@@ -42,12 +42,9 @@ import edu.ap.savebite.ui.components.StatusBadge
 import edu.ap.savebite.ui.components.hardShadow
 import edu.ap.savebite.ui.theme.Cream
 import edu.ap.savebite.ui.theme.CreamDark
-import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
 import edu.ap.savebite.ui.theme.PhotoPeach
-import edu.ap.savebite.ui.theme.Slate
 import edu.ap.savebite.ui.theme.StatusGreen
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Mijn pakketten (H5): own bags with reserved and left, realtime. */
 @Composable
@@ -84,12 +81,12 @@ fun MyBagsScreen(
 
         when {
             uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Tomato)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
             uiState.bags.isEmpty() && uiState.errorMessage == null -> Text(
                 stringResource(R.string.no_bags_yet),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Slate,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(32.dp)
             )
@@ -113,8 +110,8 @@ private fun BagRow(bag: BagItem, onEdit: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .hardShadow(cornerRadius = 16.dp)
-            .background(Color.White, shape)
-            .border(2.dp, Ink, shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest, shape)
+            .border(2.dp, MaterialTheme.colorScheme.outline, shape)
             .padding(10.dp)
     ) {
         BagPhoto(bag)
@@ -149,7 +146,7 @@ private fun BagRow(bag: BagItem, onEdit: () -> Unit) {
 @Composable
 private fun BagPhoto(bag: BagItem) {
     val shape = MaterialTheme.shapes.small
-    val modifier = Modifier.size(64.dp).clip(shape).border(2.dp, Ink, shape)
+    val modifier = Modifier.size(64.dp).clip(shape).border(2.dp, MaterialTheme.colorScheme.outline, shape)
     if (bag.photo != null) {
         Image(
             bitmap = bag.photo.asImageBitmap(),
