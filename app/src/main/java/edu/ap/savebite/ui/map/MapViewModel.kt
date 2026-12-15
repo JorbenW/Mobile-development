@@ -12,6 +12,7 @@ import edu.ap.savebite.SaveBiteApplication
 import edu.ap.savebite.data.BagRepository
 import edu.ap.savebite.data.LocationRepository
 import edu.ap.savebite.data.model.Bag
+import edu.ap.savebite.data.model.StoreCategory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,6 +37,8 @@ data class StoreBag(
 data class StoreMarker(
     val storeId: String,
     val storeName: String,
+    /** Decides the icon of the marker (X2). */
+    val category: StoreCategory,
     val position: GeoPoint,
     val bags: List<StoreBag>,
 )
@@ -101,6 +104,7 @@ class MapViewModel(
                 StoreMarker(
                     storeId = storeId,
                     storeName = bag.storeName,
+                    category = StoreCategory.fromValue(bag.category),
                     position = GeoPoint(bag.location!!.latitude, bag.location.longitude),
                     bags = storeBags.map { StoreBag(it.id, it.title, euro.format(it.price)) }
                 )
