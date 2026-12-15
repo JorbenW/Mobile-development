@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The logo from the login screen: a yellow circle with a bite taken out.
-     240dp with the logo inside the middle 160dp circle, as the splash screen requires. -->
+<!-- The logo for the splash screen: 240dp with the logo inside the middle 160dp circle,
+     as the splash screen requires. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="240dp"
     android:height="240dp"
     android:viewportWidth="240"
     android:viewportHeight="240">
-    <path
-        android:fillColor="@color/mustard"
-        android:strokeColor="@color/ink"
-        android:strokeWidth="3.7"
-        android:pathData="M62,130 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0" />
-    <path
-        android:fillColor="@color/cream"
-        android:strokeColor="@color/ink"
-        android:strokeWidth="3.7"
-        android:pathData="M128.5,85.7 a25.8,25.8 0 1,0 51.6,0 a25.8,25.8 0 1,0 -51.6,0" />
+    <!-- Same path as ic_launcher_foreground.xml -->
+    <group android:scaleX="2" android:scaleY="2" android:translateX="12" android:translateY="12">
+        <path
+            android:fillColor="@color/mustard"
+            android:strokeColor="@color/ink"
+            android:strokeWidth="2.6"
+            android:strokeLineJoin="round"
+            android:pathData="M76.43,45.45 A24,24 0 1,1 62.55,31.57 A11,11 0 0,0 76.43,45.45 Z" />
+    </group>
 </vector>
