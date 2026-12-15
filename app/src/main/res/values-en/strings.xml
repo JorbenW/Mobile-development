@@ -1,0 +1,246 @@
+<resources>
+    <string name="app_name">SaveBite</string>
+
+    <string name="screen_login">Log in</string>
+    <string name="screen_register">Register</string>
+    <string name="screen_discover">Discover</string>
+    <string name="screen_map">Map</string>
+    <string name="screen_orders">Orders</string>
+    <string name="screen_favorites">Favourites</string>
+    <string name="screen_my_bags">My bags</string>
+    <string name="screen_my_store">My store</string>
+
+    <string name="logout">Log out</string>
+    <string name="back">← Back</string>
+
+    <string name="retry">Try again</string>
+
+    <!-- Login -->
+    <string name="tagline">Saving surplus food, right around the corner.</string>
+    <string name="no_account">No account yet?</string>
+    <string name="forgot_password">Forgot your password?</string>
+    <string name="reset_sent">If there is an account for %1$s, you will get an email to reset your password.</string>
+
+    <!-- Register -->
+    <string name="register_title">Create an account</string>
+    <string name="label_name">Name</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_password_confirm">Repeat password</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="label_role">I am a…</string>
+    <string name="placeholder_name">First and last name</string>
+    <string name="placeholder_email">name@example.com</string>
+    <string name="placeholder_password">At least 6 characters</string>
+    <string name="role_customer">Customer</string>
+    <string name="role_customer_hint">I am looking for bags</string>
+    <string name="role_merchant">Merchant</string>
+    <string name="role_merchant_hint">I offer bags</string>
+
+    <!-- Errors -->
+    <string name="error_name_empty">Enter your name.</string>
+    <string name="error_email_empty">Enter your email address.</string>
+    <string name="error_password_short">Your password must have at least 6 characters.</string>
+    <string name="error_password_mismatch">The two passwords are not the same.</string>
+    <string name="error_password_empty">Enter your password.</string>
+    <string name="error_login_failed">Logging in failed. Try again.</string>
+    <string name="error_wrong_credentials">This email address and password do not match.</string>
+    <string name="error_email_in_use">There is already an account with this email address.</string>
+    <string name="error_email_invalid">This is not a valid email address.</string>
+    <string name="error_no_internet">No internet. Check your connection and try again.</string>
+    <string name="error_reset_failed">The email could not be sent. Try again.</string>
+    <string name="error_start_failed">Your details could not be loaded. Try again or log out.</string>
+    <string name="error_register_failed">Registering failed. Try again.</string>
+
+    <!-- Mijn winkel -->
+    <string name="label_store_name">Store name</string>
+    <string name="label_store_category">Category</string>
+    <string name="label_store_address">Street + house number</string>
+    <string name="label_store_postal_code">Postcode</string>
+    <string name="label_store_city">Town</string>
+    <string name="map_pin_hint">Tap or drag the pin</string>
+    <string name="address_hint">The address is filled in when you release the pin. You can also type it yourself and find it on the map.</string>
+    <string name="address_loading">Looking up the address…</string>
+    <string name="address_not_found">No address was found here. Enter it yourself.</string>
+    <string name="address_no_street">No street was found here. Enter the street and house number yourself.</string>
+    <string name="search_address_on_map">Find address on the map</string>
+    <string name="address_search_not_found">This address was not found. Check it, or put the pin on the map yourself.</string>
+    <string name="error_address_search_no_internet">No internet: the address could not be put on the map. Set the pin yourself.</string>
+    <string name="error_address_search_failed">The address could not be put on the map. Set the pin yourself.</string>
+    <string name="use_my_location">Use my current location</string>
+    <string name="location_permission_explain">To put the pin at your current place, SaveBite needs access to your location. Your location is only used to set the pin.</string>
+    <string name="location_permission_allow">Allow location</string>
+    <string name="location_permission_rationale">Without access to your location, SaveBite cannot find your current place. You can also set the pin yourself or look up the address.</string>
+    <string name="location_permission_ask_again">Give access to location</string>
+    <string name="location_permission_denied_forever">Access to your location was refused. Turn it on in the app settings, or set the pin yourself.</string>
+    <string name="location_approximate_only">You only share your approximate location, so the pin can be some distance from your store. Check it, or allow your precise location.</string>
+    <string name="location_allow_precise">Allow precise location</string>
+    <string name="error_location_unavailable">Your location could not be found. Turn on the location of your device, or set the pin yourself.</string>
+    <string name="save_store">Save store</string>
+    <string name="category_baker">Bakery</string>
+    <string name="category_supermarket">Supermarket</string>
+    <string name="category_restaurant">Restaurant</string>
+    <string name="category_caterer">Caterer</string>
+    <string name="category_other">Other</string>
+    <string name="error_store_name_empty">Enter the name of your store.</string>
+    <string name="error_store_pin">Put a pin on the map.</string>
+    <string name="error_store_address_empty">Enter the street and house number.</string>
+    <string name="error_store_city_empty">Enter the town.</string>
+    <string name="error_address_no_internet">No internet: the address could not be looked up. Enter it yourself.</string>
+    <string name="error_address_server">The address service does not respond. Enter the address yourself.</string>
+    <string name="error_address_failed">The address could not be looked up. Enter it yourself.</string>
+    <string name="error_store_load_failed">Your store could not be loaded.</string>
+    <string name="error_store_save_failed">Your store could not be saved. Try again.</string>
+    <string name="error_store_saved_offline">No internet. Your store will be saved as soon as you are connected again.</string>
+
+    <!-- Mijn pakketten -->
+    <string name="status_active">Active</string>
+    <string name="status_sold_out">Sold out</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_ended">Ended</string>
+    <string name="pickup_window">Pick up %1$s</string>
+    <string name="reserved">reserved</string>
+    <string name="left">left</string>
+    <string name="no_bags_yet">You do not have any bags yet. Create one with the button above.</string>
+    <string name="no_store_yet">You do not have a store yet. Fill in your store first, then you can offer bags.</string>
+    <string name="go_to_my_store">Go to My store</string>
+    <string name="error_bags_load_failed">Your bags could not be loaded.</string>
+
+    <!-- Nieuw pakket -->
+    <string name="screen_new_bag">New bag</string>
+    <string name="new_bag">+ New bag</string>
+    <string name="add_photo">+ photo</string>
+    <string name="bag_photo">Photo of the bag</string>
+    <string name="photo_from_gallery">Choose from gallery</string>
+    <string name="photo_from_camera">Take a photo</string>
+    <string name="camera_permission_rationale">To take a photo, SaveBite needs access to your camera. You can also choose a photo from your gallery.</string>
+    <string name="camera_permission_ask_again">Give access to camera</string>
+    <string name="camera_permission_denied_forever">Access to the camera was refused. Turn it on in the app settings, or choose a photo from your gallery.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="label_bag_title">Title</string>
+    <string name="label_bag_description">Description</string>
+    <string name="label_bag_price">Price (€)</string>
+    <string name="label_bag_original_value">Original value (€)</string>
+    <string name="label_bag_quantity">Quantity</string>
+    <string name="label_bag_pickup_start">Pick up from</string>
+    <string name="label_bag_pickup_end">Pick up until</string>
+    <string name="placeholder_bag_title">Surprise bag of bread</string>
+    <string name="placeholder_bag_description">What is roughly in it?</string>
+    <string name="placeholder_bag_price">3.99</string>
+    <string name="placeholder_bag_original_value">12.00</string>
+    <string name="placeholder_bag_quantity">5</string>
+    <string name="offer_bag">Offer bag</string>
+    <string name="screen_edit_bag">Edit bag</string>
+    <string name="save_changes">Save changes</string>
+    <string name="take_offline">Take offline</string>
+    <string name="put_online">Put back online</string>
+    <string name="bag_is_offline">This bag is offline: customers do not see it.</string>
+    <string name="edit_bag">Edit</string>
+    <string name="error_bag_load_failed">This bag could not be loaded.</string>
+    <string name="error_bag_quantity_below_reserved">More bags are already reserved. Choose a higher quantity.</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_bag_photo_empty">Add a photo.</string>
+    <string name="error_bag_photo_failed">The photo could not be read. Choose another photo.</string>
+    <string name="error_bag_title_empty">Enter a title.</string>
+    <string name="error_bag_price_invalid">Enter a price higher than 0.</string>
+    <string name="error_bag_original_invalid">Enter the original value.</string>
+    <string name="error_bag_original_too_low">Must be higher than the price.</string>
+    <string name="error_bag_quantity_invalid">Enter a quantity of at least 1.</string>
+    <string name="error_bag_pickup_start_empty">Choose a start time.</string>
+    <string name="error_bag_pickup_end_empty">Choose an end time.</string>
+    <string name="error_bag_pickup_end_before_start">Must be later than the start time.</string>
+    <string name="error_bag_pickup_past">This time has already passed today.</string>
+    <string name="error_bag_no_store">Create your store in My store first.</string>
+    <string name="error_bag_save_failed">Your bag could not be saved. Try again.</string>
+    <string name="error_bag_saved_offline">No internet. Your bag will be offered as soon as you are connected again.</string>
+
+    <!-- Kaart -->
+    <string name="location_title">Where are you looking for bags?</string>
+    <string name="location_customer_explain">SaveBite shows bags from stores near you. For that we need your location. We only use it to find bags nearby.</string>
+    <string name="location_customer_approximate">You only share your approximate location, so the distances to the stores can be off.</string>
+    <string name="location_continue_approximate">Continue with approximate location</string>
+    <string name="location_customer_rationale">Without your location, SaveBite does not know which bags are nearby. Give access, or set a pin below.</string>
+    <string name="location_customer_denied_forever">Access to your location was refused. Turn it on in the app settings, or set a pin below.</string>
+    <string name="location_pin_hint">Tap the map where you want to look for bags. You can drag the pin afterwards.</string>
+    <string name="location_use_pin">Search around this pin</string>
+    <string name="location_loading">Finding your location…</string>
+    <string name="map_my_location">Your location</string>
+    <string name="map_no_bags">There are no bags available right now. Check again later.</string>
+    <string name="map_view_store">View</string>
+    <string name="error_map_load_failed">The bags could not be loaded. Check your internet connection.</string>
+
+    <!-- Ontdekken -->
+    <string name="discover_nearby">Bags near %1$s</string>
+    <string name="discover_nearby_unknown">Bags near you</string>
+    <string name="discover_no_bags">There are no bags nearby right now. Check again later.</string>
+    <string name="discover_left">%1$d left</string>
+    <string name="discover_distance">%1$s km</string>
+    <string name="error_discover_load_failed">The bags could not be loaded. Try again later.</string>
+
+    <!-- Pakketdetail -->
+    <string name="screen_bag_detail">Bag</string>
+    <string name="detail_address_loading">Loading address…</string>
+    <string name="detail_address_failed">The address could not be loaded. The store is on the map.</string>
+    <string name="detail_offline">The store no longer offers this bag.</string>
+    <string name="detail_pickup_over">The pickup time of this bag is over.</string>
+    <string name="detail_sold_out">This bag is sold out.</string>
+    <string name="quantity_less">One less</string>
+    <string name="quantity_more">One more</string>
+    <string name="reserve_for">Reserve for %1$s</string>
+    <string name="error_reserve_not_enough">There are not enough bags left. Choose a lower quantity.</string>
+    <string name="error_reserve_not_available">This bag is no longer available.</string>
+    <string name="error_reserve_failed">Reserving did not work. Try again.</string>
+    <string name="reserved_title">Reserved!</string>
+    <string name="reserved_show_code">Show this pickup code in the store.</string>
+    <string name="reserved_bags">%1$d × %2$s</string>
+    <string name="reserved_total">Total %1$s</string>
+    <string name="reserved_done">Done</string>
+    <string name="reserved_to_orders">Go to Orders</string>
+
+    <!-- Bestellingen -->
+    <string name="orders_empty">You do not have any reservations yet.</string>
+    <string name="orders_active">Active</string>
+    <string name="orders_past">Past</string>
+    <string name="orders_code">Pickup code %1$s</string>
+    <string name="status_reserved">Reserved</string>
+    <string name="status_collected">Collected</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_expired">Expired</string>
+    <string name="cancel_reservation">Cancel</string>
+    <string name="cancel_busy">Cancelling…</string>
+    <string name="cancel_title">Cancel reservation?</string>
+    <string name="cancel_question">%1$d × %2$s at %3$s. The bags become available again for others.</string>
+    <string name="cancel_confirm">Cancel reservation</string>
+    <string name="cancel_keep">Keep</string>
+    <string name="error_cancel_too_late">You can no longer cancel: the pickup time has started or the reservation is already closed.</string>
+    <string name="screen_code_check">Check code</string>
+    <string name="label_pickup_code">Pickup code</string>
+    <string name="pickup_code_placeholder">e.g. K7RX4P</string>
+    <string name="code_search">Search</string>
+    <string name="code_searching">Searching…</string>
+    <string name="code_mark_collected">Collected</string>
+    <string name="code_collected">Marked as collected. You can enter the next code.</string>
+    <string name="error_code_length">A pickup code has 6 characters.</string>
+    <string name="error_code_not_found">This code does not exist at your store.</string>
+    <string name="error_code_already_collected">This reservation has already been collected.</string>
+    <string name="error_code_cancelled">This reservation was cancelled.</string>
+    <string name="error_code_not_reserved">This reservation has meanwhile been cancelled or collected.</string>
+    <string name="error_code_search_failed">The code could not be looked up. Try again.</string>
+    <string name="error_collect_failed">Marking as collected did not work. Try again.</string>
+    <string name="error_cancel_failed">Cancelling did not work. Try again.</string>
+
+    <!-- QR-code -->
+    <string name="qr_code">QR code of your pickup code</string>
+    <string name="scan_qr">Scan QR code</string>
+    <string name="scan_prompt">Point the camera at the customer\'s QR code.</string>
+    <string name="scan_permission_rationale">To scan a QR code, SaveBite needs access to your camera. You can also type the code.</string>
+    <string name="scan_permission_denied_forever">Access to the camera was refused. Turn it on in the app settings, or type the code.</string>
+
+    <!-- Favorieten -->
+    <string name="favorites_empty">You do not have any favourite stores yet. Tap the heart on a bag to save its store.</string>
+    <string name="favorite_add">Save as favourite</string>
+    <string name="favorite_remove">Remove from favourites</string>
+
+</resources>

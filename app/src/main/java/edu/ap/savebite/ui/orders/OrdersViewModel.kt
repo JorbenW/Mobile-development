@@ -149,7 +149,8 @@ class OrdersViewModel(
     companion object {
         private const val TAG = "OrdersViewModel"
         private val BELGIUM = Locale.forLanguageTag("nl-BE")
-        private val dateFormat = SimpleDateFormat("d MMM", BELGIUM)
+        // The month in the language of the device, like the other texts; get() because that language can change
+        private val dateFormat get() = SimpleDateFormat("d MMM", Locale.getDefault())
         private val timeFormat = SimpleDateFormat("HH:mm", BELGIUM)
 
         val Factory = viewModelFactory {

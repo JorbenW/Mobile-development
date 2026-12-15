@@ -1,0 +1,246 @@
+<resources>
+    <string name="app_name">SaveBite</string>
+
+    <string name="screen_login">Connexion</string>
+    <string name="screen_register">Inscription</string>
+    <string name="screen_discover">Découvrir</string>
+    <string name="screen_map">Carte</string>
+    <string name="screen_orders">Commandes</string>
+    <string name="screen_favorites">Favoris</string>
+    <string name="screen_my_bags">Mes paniers</string>
+    <string name="screen_my_store">Mon magasin</string>
+
+    <string name="logout">Se déconnecter</string>
+    <string name="back">← Retour</string>
+
+    <string name="retry">Réessayer</string>
+
+    <!-- Login -->
+    <string name="tagline">Sauver les invendus, tout près de chez toi.</string>
+    <string name="no_account">Pas encore de compte ?</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="reset_sent">S\'il existe un compte pour %1$s, tu recevras un e-mail pour réinitialiser ton mot de passe.</string>
+
+    <!-- Register -->
+    <string name="register_title">Crée un compte</string>
+    <string name="label_name">Nom</string>
+    <string name="label_email">E-mail</string>
+    <string name="label_password">Mot de passe</string>
+    <string name="label_password_confirm">Répète le mot de passe</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="hide_password">Masquer le mot de passe</string>
+    <string name="label_role">Je suis…</string>
+    <string name="placeholder_name">Prénom et nom</string>
+    <string name="placeholder_email">nom@exemple.be</string>
+    <string name="placeholder_password">Au moins 6 caractères</string>
+    <string name="role_customer">Client</string>
+    <string name="role_customer_hint">Je cherche des paniers</string>
+    <string name="role_merchant">Commerçant</string>
+    <string name="role_merchant_hint">Je propose des paniers</string>
+
+    <!-- Errors -->
+    <string name="error_name_empty">Indique ton nom.</string>
+    <string name="error_email_empty">Indique ton adresse e-mail.</string>
+    <string name="error_password_short">Ton mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="error_password_mismatch">Les deux mots de passe ne sont pas identiques.</string>
+    <string name="error_password_empty">Indique ton mot de passe.</string>
+    <string name="error_login_failed">La connexion a échoué. Réessaie.</string>
+    <string name="error_wrong_credentials">Cette adresse e-mail et ce mot de passe ne correspondent pas.</string>
+    <string name="error_email_in_use">Il existe déjà un compte avec cette adresse e-mail.</string>
+    <string name="error_email_invalid">Cette adresse e-mail n\'est pas valide.</string>
+    <string name="error_no_internet">Pas d\'internet. Vérifie ta connexion et réessaie.</string>
+    <string name="error_reset_failed">L\'e-mail n\'a pas pu être envoyé. Réessaie.</string>
+    <string name="error_start_failed">Tes données n\'ont pas pu être chargées. Réessaie ou déconnecte-toi.</string>
+    <string name="error_register_failed">L\'inscription a échoué. Réessaie.</string>
+
+    <!-- Mijn winkel -->
+    <string name="label_store_name">Nom du magasin</string>
+    <string name="label_store_category">Catégorie</string>
+    <string name="label_store_address">Rue + numéro</string>
+    <string name="label_store_postal_code">Code postal</string>
+    <string name="label_store_city">Commune</string>
+    <string name="map_pin_hint">Touche la carte ou déplace le repère</string>
+    <string name="address_hint">L\'adresse est remplie dès que tu lâches le repère. Tu peux aussi la taper et la chercher sur la carte.</string>
+    <string name="address_loading">Recherche de l\'adresse…</string>
+    <string name="address_not_found">Aucune adresse trouvée à cet endroit. Indique-la toi-même.</string>
+    <string name="address_no_street">Aucune rue trouvée à cet endroit. Indique toi-même la rue et le numéro.</string>
+    <string name="search_address_on_map">Chercher l\'adresse sur la carte</string>
+    <string name="address_search_not_found">Cette adresse est introuvable. Vérifie-la ou place toi-même le repère sur la carte.</string>
+    <string name="error_address_search_no_internet">Pas d\'internet : l\'adresse n\'a pas pu être placée sur la carte. Place le repère toi-même.</string>
+    <string name="error_address_search_failed">L\'adresse n\'a pas pu être placée sur la carte. Place le repère toi-même.</string>
+    <string name="use_my_location">Utiliser ma position actuelle</string>
+    <string name="location_permission_explain">Pour placer le repère à ta position actuelle, SaveBite a besoin d\'accéder à ta position. Elle sert uniquement à placer le repère.</string>
+    <string name="location_permission_allow">Autoriser la position</string>
+    <string name="location_permission_rationale">Sans accès à ta position, SaveBite ne peut pas trouver où tu es. Tu peux aussi placer le repère toi-même ou chercher l\'adresse.</string>
+    <string name="location_permission_ask_again">Donner accès à la position</string>
+    <string name="location_permission_denied_forever">L\'accès à ta position a été refusé. Active-le dans les paramètres de l\'application ou place le repère toi-même.</string>
+    <string name="location_approximate_only">Tu partages seulement ta position approximative. Le repère peut donc être assez loin de ton magasin. Vérifie-le ou autorise ta position exacte.</string>
+    <string name="location_allow_precise">Autoriser la position exacte</string>
+    <string name="error_location_unavailable">Ta position n\'a pas pu être déterminée. Active la localisation de ton appareil ou place le repère toi-même.</string>
+    <string name="save_store">Enregistrer le magasin</string>
+    <string name="category_baker">Boulangerie</string>
+    <string name="category_supermarket">Supermarché</string>
+    <string name="category_restaurant">Restaurant</string>
+    <string name="category_caterer">Traiteur</string>
+    <string name="category_other">Autre</string>
+    <string name="error_store_name_empty">Indique le nom de ton magasin.</string>
+    <string name="error_store_pin">Place un repère sur la carte.</string>
+    <string name="error_store_address_empty">Indique la rue et le numéro.</string>
+    <string name="error_store_city_empty">Indique la commune.</string>
+    <string name="error_address_no_internet">Pas d\'internet : l\'adresse n\'a pas pu être recherchée. Indique-la toi-même.</string>
+    <string name="error_address_server">Le service d\'adresses ne répond pas. Indique l\'adresse toi-même.</string>
+    <string name="error_address_failed">L\'adresse n\'a pas pu être recherchée. Indique-la toi-même.</string>
+    <string name="error_store_load_failed">Ton magasin n\'a pas pu être chargé.</string>
+    <string name="error_store_save_failed">Ton magasin n\'a pas pu être enregistré. Réessaie.</string>
+    <string name="error_store_saved_offline">Pas d\'internet. Ton magasin sera enregistré dès que tu seras reconnecté.</string>
+
+    <!-- Mijn pakketten -->
+    <string name="status_active">Actif</string>
+    <string name="status_sold_out">Épuisé</string>
+    <string name="status_offline">Hors ligne</string>
+    <string name="status_ended">Terminé</string>
+    <string name="pickup_window">Retrait %1$s</string>
+    <string name="reserved">réservés</string>
+    <string name="left">restants</string>
+    <string name="no_bags_yet">Tu n\'as pas encore de paniers. Crée-en un avec le bouton ci-dessus.</string>
+    <string name="no_store_yet">Tu n\'as pas encore de magasin. Crée d\'abord ton magasin, ensuite tu pourras proposer des paniers.</string>
+    <string name="go_to_my_store">Vers Mon magasin</string>
+    <string name="error_bags_load_failed">Tes paniers n\'ont pas pu être chargés.</string>
+
+    <!-- Nieuw pakket -->
+    <string name="screen_new_bag">Nouveau panier</string>
+    <string name="new_bag">+ Nouveau panier</string>
+    <string name="add_photo">+ photo</string>
+    <string name="bag_photo">Photo du panier</string>
+    <string name="photo_from_gallery">Choisir dans la galerie</string>
+    <string name="photo_from_camera">Prendre une photo</string>
+    <string name="camera_permission_rationale">Pour prendre une photo, SaveBite a besoin d\'accéder à ton appareil photo. Tu peux aussi choisir une photo dans ta galerie.</string>
+    <string name="camera_permission_ask_again">Donner accès à l\'appareil photo</string>
+    <string name="camera_permission_denied_forever">L\'accès à l\'appareil photo a été refusé. Active-le dans les paramètres de l\'application ou choisis une photo dans ta galerie.</string>
+    <string name="open_settings">Ouvrir les paramètres</string>
+    <string name="label_bag_title">Titre</string>
+    <string name="label_bag_description">Description</string>
+    <string name="label_bag_price">Prix (€)</string>
+    <string name="label_bag_original_value">Valeur d\'origine (€)</string>
+    <string name="label_bag_quantity">Quantité</string>
+    <string name="label_bag_pickup_start">Retrait à partir de</string>
+    <string name="label_bag_pickup_end">Retrait jusqu\'à</string>
+    <string name="placeholder_bag_title">Panier surprise de pain</string>
+    <string name="placeholder_bag_description">Que contient-il à peu près ?</string>
+    <string name="placeholder_bag_price">3,99</string>
+    <string name="placeholder_bag_original_value">12,00</string>
+    <string name="placeholder_bag_quantity">5</string>
+    <string name="offer_bag">Proposer le panier</string>
+    <string name="screen_edit_bag">Modifier le panier</string>
+    <string name="save_changes">Enregistrer les modifications</string>
+    <string name="take_offline">Mettre hors ligne</string>
+    <string name="put_online">Remettre en ligne</string>
+    <string name="bag_is_offline">Ce panier est hors ligne : les clients ne le voient pas.</string>
+    <string name="edit_bag">Modifier</string>
+    <string name="error_bag_load_failed">Ce panier n\'a pas pu être chargé.</string>
+    <string name="error_bag_quantity_below_reserved">Il y a déjà plus de paniers réservés. Choisis une quantité plus élevée.</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="error_bag_photo_empty">Ajoute une photo.</string>
+    <string name="error_bag_photo_failed">La photo n\'a pas pu être lue. Choisis-en une autre.</string>
+    <string name="error_bag_title_empty">Indique un titre.</string>
+    <string name="error_bag_price_invalid">Indique un prix supérieur à 0.</string>
+    <string name="error_bag_original_invalid">Indique la valeur d\'origine.</string>
+    <string name="error_bag_original_too_low">Doit être supérieure au prix.</string>
+    <string name="error_bag_quantity_invalid">Indique une quantité d\'au moins 1.</string>
+    <string name="error_bag_pickup_start_empty">Choisis une heure de début.</string>
+    <string name="error_bag_pickup_end_empty">Choisis une heure de fin.</string>
+    <string name="error_bag_pickup_end_before_start">Doit être après l\'heure de début.</string>
+    <string name="error_bag_pickup_past">Cette heure est déjà passée aujourd\'hui.</string>
+    <string name="error_bag_no_store">Crée d\'abord ton magasin dans Mon magasin.</string>
+    <string name="error_bag_save_failed">Ton panier n\'a pas pu être enregistré. Réessaie.</string>
+    <string name="error_bag_saved_offline">Pas d\'internet. Ton panier sera proposé dès que tu seras reconnecté.</string>
+
+    <!-- Kaart -->
+    <string name="location_title">Où cherches-tu des paniers ?</string>
+    <string name="location_customer_explain">SaveBite montre les paniers des magasins près de chez toi. Pour cela, nous avons besoin de ta position. Elle sert uniquement à chercher des paniers à proximité.</string>
+    <string name="location_customer_approximate">Tu partages seulement ta position approximative. Les distances jusqu\'aux magasins peuvent donc être inexactes.</string>
+    <string name="location_continue_approximate">Continuer avec la position approximative</string>
+    <string name="location_customer_rationale">Sans ta position, SaveBite ne sait pas quels paniers sont à proximité. Donne l\'accès ou place un repère ci-dessous.</string>
+    <string name="location_customer_denied_forever">L\'accès à ta position a été refusé. Active-le dans les paramètres de l\'application ou place un repère ci-dessous.</string>
+    <string name="location_pin_hint">Touche la carte là où tu veux chercher des paniers. Tu peux ensuite déplacer le repère.</string>
+    <string name="location_use_pin">Chercher autour de ce repère</string>
+    <string name="location_loading">Recherche de ta position…</string>
+    <string name="map_my_location">Ta position</string>
+    <string name="map_no_bags">Aucun panier n\'est disponible pour le moment. Reviens plus tard.</string>
+    <string name="map_view_store">Voir</string>
+    <string name="error_map_load_failed">Les paniers n\'ont pas pu être chargés. Vérifie ta connexion internet.</string>
+
+    <!-- Ontdekken -->
+    <string name="discover_nearby">Paniers près de %1$s</string>
+    <string name="discover_nearby_unknown">Paniers à proximité</string>
+    <string name="discover_no_bags">Aucun panier à proximité pour le moment. Reviens plus tard.</string>
+    <string name="discover_left">Reste : %1$d</string>
+    <string name="discover_distance">%1$s km</string>
+    <string name="error_discover_load_failed">Les paniers n\'ont pas pu être chargés. Réessaie plus tard.</string>
+
+    <!-- Pakketdetail -->
+    <string name="screen_bag_detail">Panier</string>
+    <string name="detail_address_loading">Chargement de l\'adresse…</string>
+    <string name="detail_address_failed">L\'adresse n\'a pas pu être chargée. Le magasin est bien sur la carte.</string>
+    <string name="detail_offline">Le magasin ne propose plus ce panier.</string>
+    <string name="detail_pickup_over">L\'heure de retrait de ce panier est passée.</string>
+    <string name="detail_sold_out">Ce panier est épuisé.</string>
+    <string name="quantity_less">Un de moins</string>
+    <string name="quantity_more">Un de plus</string>
+    <string name="reserve_for">Réserver pour %1$s</string>
+    <string name="error_reserve_not_enough">Il ne reste pas assez de paniers. Choisis une quantité plus petite.</string>
+    <string name="error_reserve_not_available">Ce panier n\'est plus disponible.</string>
+    <string name="error_reserve_failed">La réservation a échoué. Réessaie.</string>
+    <string name="reserved_title">Réservé !</string>
+    <string name="reserved_show_code">Montre ce code de retrait au magasin.</string>
+    <string name="reserved_bags">%1$d × %2$s</string>
+    <string name="reserved_total">Total %1$s</string>
+    <string name="reserved_done">Terminé</string>
+    <string name="reserved_to_orders">Vers Commandes</string>
+
+    <!-- Bestellingen -->
+    <string name="orders_empty">Tu n\'as pas encore de réservations.</string>
+    <string name="orders_active">En cours</string>
+    <string name="orders_past">Passées</string>
+    <string name="orders_code">Code de retrait %1$s</string>
+    <string name="status_reserved">Réservé</string>
+    <string name="status_collected">Retiré</string>
+    <string name="status_cancelled">Annulé</string>
+    <string name="status_expired">Expiré</string>
+    <string name="cancel_reservation">Annuler</string>
+    <string name="cancel_busy">Annulation…</string>
+    <string name="cancel_title">Annuler la réservation ?</string>
+    <string name="cancel_question">%1$d × %2$s chez %3$s. Les paniers seront de nouveau disponibles pour les autres.</string>
+    <string name="cancel_confirm">Annuler la réservation</string>
+    <string name="cancel_keep">Garder</string>
+    <string name="error_cancel_too_late">Tu ne peux plus annuler : l\'heure de retrait a commencé ou la réservation est déjà terminée.</string>
+    <string name="screen_code_check">Vérifier le code</string>
+    <string name="label_pickup_code">Code de retrait</string>
+    <string name="pickup_code_placeholder">p. ex. K7RX4P</string>
+    <string name="code_search">Chercher</string>
+    <string name="code_searching">Recherche…</string>
+    <string name="code_mark_collected">Retiré</string>
+    <string name="code_collected">Marqué comme retiré. Tu peux saisir le code suivant.</string>
+    <string name="error_code_length">Un code de retrait compte 6 caractères.</string>
+    <string name="error_code_not_found">Ce code n\'existe pas dans ton magasin.</string>
+    <string name="error_code_already_collected">Cette réservation a déjà été retirée.</string>
+    <string name="error_code_cancelled">Cette réservation a été annulée.</string>
+    <string name="error_code_not_reserved">Cette réservation a entre-temps été annulée ou retirée.</string>
+    <string name="error_code_search_failed">Le code n\'a pas pu être recherché. Réessaie.</string>
+    <string name="error_collect_failed">Le marquage comme retiré a échoué. Réessaie.</string>
+    <string name="error_cancel_failed">L\'annulation a échoué. Réessaie.</string>
+
+    <!-- QR-code -->
+    <string name="qr_code">Code QR de ton code de retrait</string>
+    <string name="scan_qr">Scanner le code QR</string>
+    <string name="scan_prompt">Dirige l\'appareil photo vers le code QR du client.</string>
+    <string name="scan_permission_rationale">Pour scanner un code QR, SaveBite a besoin d\'accéder à ton appareil photo. Tu peux aussi taper le code.</string>
+    <string name="scan_permission_denied_forever">L\'accès à l\'appareil photo a été refusé. Active-le dans les paramètres de l\'application ou tape le code.</string>
+
+    <!-- Favorieten -->
+    <string name="favorites_empty">Tu n\'as pas encore de magasins favoris. Touche le cœur d\'un panier pour enregistrer son magasin.</string>
+    <string name="favorite_add">Ajouter aux favoris</string>
+    <string name="favorite_remove">Retirer des favoris</string>
+
+</resources>
