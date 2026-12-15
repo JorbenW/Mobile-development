@@ -52,7 +52,7 @@ class LocationViewModel(private val locationRepository: LocationRepository) : Vi
     }
 
     fun usePin(lat: Double, lon: Double) {
-        locationRepository.chosenLocation.value = GeoPoint(lat, lon)
+        viewModelScope.launch { locationRepository.chooseAndRemember(GeoPoint(lat, lon)) }
     }
 
     companion object {

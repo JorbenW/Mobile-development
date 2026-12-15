@@ -20,6 +20,6 @@ class AppContainer(context: Context) {
     val reservationRepository = ReservationRepository(firestore, database.cachedReservationDao())
     val favoriteRepository = FavoriteRepository(database.favoriteStoreDao())
     val photoConverter = PhotoConverter(context.contentResolver)
-    val locationRepository = LocationRepository(context)
     val settingsRepository = SettingsRepository(context)
+    val locationRepository = LocationRepository(context, settingsRepository)
 }
