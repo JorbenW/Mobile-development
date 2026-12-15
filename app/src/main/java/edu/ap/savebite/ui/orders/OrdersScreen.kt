@@ -33,6 +33,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import edu.ap.savebite.R
 import edu.ap.savebite.data.model.ReservationStatus
 import edu.ap.savebite.ui.components.ErrorMessage
+import edu.ap.savebite.ui.components.PickupQrCode
 import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.StatusBadge
 import edu.ap.savebite.ui.components.hardShadow
@@ -152,6 +153,7 @@ private fun OrderRow(
                     .border(2.dp, Ink, MaterialTheme.shapes.small)
                     .padding(vertical = 8.dp)
             )
+            PickupQrCode(order.pickupCode, Modifier.align(Alignment.CenterHorizontally))
         } else {
             Text(
                 stringResource(R.string.orders_code, order.pickupCode),

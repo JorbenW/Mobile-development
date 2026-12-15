@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- osmdroid checks the network state before downloading map tiles (lab OSM) -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Photo of a bag with the camera (H4); asked only when the merchant taps "Neem een foto" -->
+    <!-- Photo of a bag (H4) and scanning a QR code (X1); asked only when the merchant taps that button -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Current location, e.g. to put the pin of a store there; FINE and COARSE together since Android 12 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -33,6 +33,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- QR scanner of ZXing (ADR 0007): the library only allows landscape, we follow the device -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            tools:replace="screenOrientation" />
     </application>
 
 </manifest>

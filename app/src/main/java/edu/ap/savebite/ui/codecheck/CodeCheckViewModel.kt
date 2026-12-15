@@ -45,7 +45,7 @@ data class CodeCheckUiState(
     @StringRes val errorMessage: Int? = null,
 )
 
-/** Code controleren (H6): the merchant types a pickup code and marks the reservation as collected. */
+/** Code controleren (H6): the merchant types or scans a pickup code and marks the reservation as collected. */
 class CodeCheckViewModel(
     private val authRepository: AuthRepository,
     private val reservationRepository: ReservationRepository,
@@ -61,6 +61,13 @@ class CodeCheckViewModel(
             successMessage = null,
             errorMessage = null
         )
+    }
+
+    /** A scanned QR code holds the pickup code (X1), so search it at once. Any other QR code is not one of ours. */
+    fun onCodeScanned(code: String) {
+        onCodeChange(code)
+        if (code.length == CODE_LENGTH) search()
+        else _uiState.update { it.copy(code = "", errorMessage = R.string.error_code_not_found) }
     }
 
     fun search() {

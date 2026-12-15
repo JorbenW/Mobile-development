@@ -16,6 +16,7 @@ import edu.ap.savebite.SaveBiteApplication
 import edu.ap.savebite.data.AuthRepository
 import edu.ap.savebite.data.BagNotAvailableException
 import edu.ap.savebite.data.BagRepository
+import edu.ap.savebite.data.FavoriteRepository
 import edu.ap.savebite.data.NotEnoughLeftException
 import edu.ap.savebite.data.ReservationRepository
 import edu.ap.savebite.data.StoreRepository
@@ -39,6 +40,7 @@ import java.util.Locale
 
 /** The bag of the detail screen, ready to show (K7). */
 data class BagDetail(
+    val storeId: String,
     val storeName: String,
     val title: String,
     val description: String,
@@ -62,6 +64,8 @@ data class BagDetailUiState(
     val address: String? = null,
     /** True when the store could not be loaded; the rest of the screen still works (G1). */
     val addressFailed: Boolean = false,
+    /** The store is saved with the heart (K12). */
+    val isFavorite: Boolean = false,
     /** Why the bag cannot be reserved (any more): offline, pickup over or sold out. */
     @StringRes val unavailableMessage: Int? = null,
     val isLoading: Boolean = true,
@@ -94,6 +98,7 @@ class BagDetailViewModel(
     private val reservationRepository: ReservationRepository,
     private val bagRepository: BagRepository,
     private val storeRepository: StoreRepository,
+    private val favoriteRepository: FavoriteRepository,
     private val photoConverter: PhotoConverter,
 ) : ViewModel() {
     /** From the route "BagDetail?bagId=…". */
@@ -151,6 +156,7 @@ class BagDetailViewModel(
         if (!addressRequested) {
             addressRequested = true
             loadAddress(bag.storeId)
+            observeFavorite(bag.storeId)
         }
     }
 
@@ -220,6 +226,24 @@ class BagDetailViewModel(
         }
     }
 
+    private fun observeFavorite(storeId: String) {
+        viewModelScope.launch {
+            favoriteRepository.observeIsFavorite(storeId).collect { isFavorite ->
+                _uiState.update { it.copy(isFavorite = isFavorite) }
+            }
+        }
+    }
+
+    /** Saves or removes the store (K12); the heart changes when Room sends the new value. */
+    fun toggleFavorite() {
+        val state = _uiState.value
+        val bag = state.bag ?: return
+        viewModelScope.launch {
+            if (state.isFavorite) favoriteRepository.remove(bag.storeId)
+            else favoriteRepository.add(bag.storeId, bag.storeName, state.address.orEmpty())
+        }
+    }
+
     @StringRes
     private fun unavailableMessage(bag: Bag, now: Date): Int? = when {
         !bag.active -> R.string.detail_offline
@@ -229,6 +253,7 @@ class BagDetailViewModel(
     }
 
     private suspend fun toDetail(bag: Bag) = BagDetail(
+        storeId = bag.storeId,
         storeName = bag.storeName,
         title = bag.title,
         description = bag.description,
@@ -278,6 +303,7 @@ class BagDetailViewModel(
                     container.reservationRepository,
                     container.bagRepository,
                     container.storeRepository,
+                    container.favoriteRepository,
                     container.photoConverter
                 )
             }

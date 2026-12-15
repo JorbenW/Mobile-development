@@ -1,5 +1,6 @@
 package edu.ap.savebite.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -10,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import edu.ap.savebite.R
+import edu.ap.savebite.data.model.StoreCategory
 import edu.ap.savebite.ui.map.StoreMarker
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -89,6 +91,8 @@ fun StoresMap(
                 storeMarkers += Marker(map).apply {
                     position = store.position
                     title = store.storeName
+                    // Without our own icon OSMDroid shows its default pin
+                    store.category.markerIcon()?.let { icon = ContextCompat.getDrawable(context, it) }
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     // Our own store card instead of the OSMDroid info bubble
                     setOnMarkerClickListener { _, _ ->
@@ -112,4 +116,14 @@ fun StoresMap(
         },
         modifier = modifier
     )
+}
+
+/** The marker of a category (X2); null is the default pin. */
+@DrawableRes
+private fun StoreCategory.markerIcon(): Int? = when (this) {
+    StoreCategory.BAKER -> R.drawable.ic_marker_baker
+    StoreCategory.SUPERMARKET -> R.drawable.ic_marker_supermarket
+    StoreCategory.RESTAURANT -> R.drawable.ic_marker_restaurant
+    StoreCategory.CATERER -> R.drawable.ic_marker_caterer
+    StoreCategory.OTHER -> null
 }

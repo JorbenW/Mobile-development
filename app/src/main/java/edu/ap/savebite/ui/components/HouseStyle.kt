@@ -5,7 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -35,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import edu.ap.savebite.R
@@ -73,12 +74,16 @@ fun SaveBiteButton(
             disabledContainerColor = Tomato,
             disabledContentColor = Color.White
         ),
-        modifier = modifier.fillMaxWidth().height(52.dp).hardShadow()
+        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp).hardShadow()
     ) {
         if (isLoading) {
             CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
         } else {
-            Text(text, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+            Text(
+                text,
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
@@ -102,9 +107,9 @@ fun SaveBiteSecondaryButton(
             disabledContainerColor = Color.White,
             disabledContentColor = Ink.copy(alpha = 0.4f)
         ),
-        modifier = modifier.fillMaxWidth().height(42.dp).hardShadow(offset = 3.dp, cornerRadius = 12.dp)
+        modifier = modifier.fillMaxWidth().heightIn(min = 42.dp).hardShadow(offset = 3.dp, cornerRadius = 12.dp)
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 

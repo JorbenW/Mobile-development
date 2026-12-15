@@ -1,0 +1,246 @@
+<resources>
+    <string name="app_name">SaveBite</string>
+
+    <string name="screen_login">Anmelden</string>
+    <string name="screen_register">Registrieren</string>
+    <string name="screen_discover">Entdecken</string>
+    <string name="screen_map">Karte</string>
+    <string name="screen_orders">Bestellungen</string>
+    <string name="screen_favorites">Favoriten</string>
+    <string name="screen_my_bags">Meine Pakete</string>
+    <string name="screen_my_store">Mein Geschäft</string>
+
+    <string name="logout">Abmelden</string>
+    <string name="back">← Zurück</string>
+
+    <string name="retry">Erneut versuchen</string>
+
+    <!-- Login -->
+    <string name="tagline">Überschüsse retten, ganz in deiner Nähe.</string>
+    <string name="no_account">Noch kein Konto?</string>
+    <string name="forgot_password">Passwort vergessen?</string>
+    <string name="reset_sent">Wenn es ein Konto für %1$s gibt, bekommst du eine E-Mail, um dein Passwort zurückzusetzen.</string>
+
+    <!-- Register -->
+    <string name="register_title">Erstelle ein Konto</string>
+    <string name="label_name">Name</string>
+    <string name="label_email">E-Mail</string>
+    <string name="label_password">Passwort</string>
+    <string name="label_password_confirm">Passwort wiederholen</string>
+    <string name="show_password">Passwort anzeigen</string>
+    <string name="hide_password">Passwort verbergen</string>
+    <string name="label_role">Ich bin…</string>
+    <string name="placeholder_name">Vor- und Nachname</string>
+    <string name="placeholder_email">name@beispiel.de</string>
+    <string name="placeholder_password">Mindestens 6 Zeichen</string>
+    <string name="role_customer">Kunde</string>
+    <string name="role_customer_hint">Ich suche Pakete</string>
+    <string name="role_merchant">Händler</string>
+    <string name="role_merchant_hint">Ich biete Pakete an</string>
+
+    <!-- Errors -->
+    <string name="error_name_empty">Gib deinen Namen ein.</string>
+    <string name="error_email_empty">Gib deine E-Mail-Adresse ein.</string>
+    <string name="error_password_short">Dein Passwort muss mindestens 6 Zeichen haben.</string>
+    <string name="error_password_mismatch">Die beiden Passwörter stimmen nicht überein.</string>
+    <string name="error_password_empty">Gib dein Passwort ein.</string>
+    <string name="error_login_failed">Die Anmeldung ist fehlgeschlagen. Versuche es erneut.</string>
+    <string name="error_wrong_credentials">Diese E-Mail-Adresse und dieses Passwort passen nicht zusammen.</string>
+    <string name="error_email_in_use">Es gibt bereits ein Konto mit dieser E-Mail-Adresse.</string>
+    <string name="error_email_invalid">Das ist keine gültige E-Mail-Adresse.</string>
+    <string name="error_no_internet">Kein Internet. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="error_reset_failed">Die E-Mail konnte nicht gesendet werden. Versuche es erneut.</string>
+    <string name="error_start_failed">Deine Daten konnten nicht geladen werden. Versuche es erneut oder melde dich ab.</string>
+    <string name="error_register_failed">Die Registrierung ist fehlgeschlagen. Versuche es erneut.</string>
+
+    <!-- Mijn winkel -->
+    <string name="label_store_name">Name des Geschäfts</string>
+    <string name="label_store_category">Kategorie</string>
+    <string name="label_store_address">Straße + Hausnummer</string>
+    <string name="label_store_postal_code">Postleitzahl</string>
+    <string name="label_store_city">Ort</string>
+    <string name="map_pin_hint">Tippe oder verschiebe die Markierung</string>
+    <string name="address_hint">Die Adresse wird ausgefüllt, sobald du die Markierung loslässt. Du kannst sie auch selbst eingeben und auf der Karte suchen.</string>
+    <string name="address_loading">Adresse wird gesucht…</string>
+    <string name="address_not_found">Hier wurde keine Adresse gefunden. Gib sie selbst ein.</string>
+    <string name="address_no_street">Hier wurde keine Straße gefunden. Gib Straße und Hausnummer selbst ein.</string>
+    <string name="search_address_on_map">Adresse auf der Karte suchen</string>
+    <string name="address_search_not_found">Diese Adresse wurde nicht gefunden. Prüfe sie oder setze die Markierung selbst auf die Karte.</string>
+    <string name="error_address_search_no_internet">Kein Internet: Die Adresse konnte nicht auf der Karte angezeigt werden. Setze die Markierung selbst.</string>
+    <string name="error_address_search_failed">Die Adresse konnte nicht auf der Karte angezeigt werden. Setze die Markierung selbst.</string>
+    <string name="use_my_location">Meinen aktuellen Standort verwenden</string>
+    <string name="location_permission_explain">Um die Markierung an deinen aktuellen Ort zu setzen, braucht SaveBite Zugriff auf deinen Standort. Er wird nur dafür verwendet.</string>
+    <string name="location_permission_allow">Standort erlauben</string>
+    <string name="location_permission_rationale">Ohne Zugriff auf deinen Standort kann SaveBite deinen aktuellen Ort nicht finden. Du kannst die Markierung auch selbst setzen oder die Adresse suchen.</string>
+    <string name="location_permission_ask_again">Zugriff auf Standort geben</string>
+    <string name="location_permission_denied_forever">Der Zugriff auf deinen Standort wurde abgelehnt. Schalte ihn in den App-Einstellungen ein oder setze die Markierung selbst.</string>
+    <string name="location_approximate_only">Du teilst nur deinen ungefähren Standort. Die Markierung kann deshalb ein Stück neben deinem Geschäft liegen. Prüfe sie oder erlaube den genauen Standort.</string>
+    <string name="location_allow_precise">Genauen Standort erlauben</string>
+    <string name="error_location_unavailable">Dein Standort konnte nicht bestimmt werden. Schalte den Standort deines Geräts ein oder setze die Markierung selbst.</string>
+    <string name="save_store">Geschäft speichern</string>
+    <string name="category_baker">Bäckerei</string>
+    <string name="category_supermarket">Supermarkt</string>
+    <string name="category_restaurant">Restaurant</string>
+    <string name="category_caterer">Feinkost</string>
+    <string name="category_other">Andere</string>
+    <string name="error_store_name_empty">Gib den Namen deines Geschäfts ein.</string>
+    <string name="error_store_pin">Setze eine Markierung auf die Karte.</string>
+    <string name="error_store_address_empty">Gib Straße und Hausnummer ein.</string>
+    <string name="error_store_city_empty">Gib den Ort ein.</string>
+    <string name="error_address_no_internet">Kein Internet: Die Adresse konnte nicht gesucht werden. Gib sie selbst ein.</string>
+    <string name="error_address_server">Der Adressdienst antwortet nicht. Gib die Adresse selbst ein.</string>
+    <string name="error_address_failed">Die Adresse konnte nicht gesucht werden. Gib sie selbst ein.</string>
+    <string name="error_store_load_failed">Dein Geschäft konnte nicht geladen werden.</string>
+    <string name="error_store_save_failed">Dein Geschäft konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="error_store_saved_offline">Kein Internet. Dein Geschäft wird gespeichert, sobald du wieder verbunden bist.</string>
+
+    <!-- Mijn pakketten -->
+    <string name="status_active">Aktiv</string>
+    <string name="status_sold_out">Ausverkauft</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_ended">Vorbei</string>
+    <string name="pickup_window">Abholung %1$s</string>
+    <string name="reserved">reserviert</string>
+    <string name="left">übrig</string>
+    <string name="no_bags_yet">Du hast noch keine Pakete. Erstelle eines mit der Schaltfläche oben.</string>
+    <string name="no_store_yet">Du hast noch kein Geschäft. Trage zuerst dein Geschäft ein, danach kannst du Pakete anbieten.</string>
+    <string name="go_to_my_store">Zu Mein Geschäft</string>
+    <string name="error_bags_load_failed">Deine Pakete konnten nicht geladen werden.</string>
+
+    <!-- Nieuw pakket -->
+    <string name="screen_new_bag">Neues Paket</string>
+    <string name="new_bag">+ Neues Paket</string>
+    <string name="add_photo">+ Foto</string>
+    <string name="bag_photo">Foto des Pakets</string>
+    <string name="photo_from_gallery">Aus Galerie wählen</string>
+    <string name="photo_from_camera">Foto aufnehmen</string>
+    <string name="camera_permission_rationale">Um ein Foto aufzunehmen, braucht SaveBite Zugriff auf deine Kamera. Du kannst auch ein Foto aus deiner Galerie wählen.</string>
+    <string name="camera_permission_ask_again">Zugriff auf Kamera geben</string>
+    <string name="camera_permission_denied_forever">Der Zugriff auf die Kamera wurde abgelehnt. Schalte ihn in den App-Einstellungen ein oder wähle ein Foto aus deiner Galerie.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="label_bag_title">Titel</string>
+    <string name="label_bag_description">Beschreibung</string>
+    <string name="label_bag_price">Preis (€)</string>
+    <string name="label_bag_original_value">Ursprünglicher Wert (€)</string>
+    <string name="label_bag_quantity">Anzahl</string>
+    <string name="label_bag_pickup_start">Abholung ab</string>
+    <string name="label_bag_pickup_end">Abholung bis</string>
+    <string name="placeholder_bag_title">Überraschungspaket Brot</string>
+    <string name="placeholder_bag_description">Was ist ungefähr drin?</string>
+    <string name="placeholder_bag_price">3,99</string>
+    <string name="placeholder_bag_original_value">12,00</string>
+    <string name="placeholder_bag_quantity">5</string>
+    <string name="offer_bag">Paket anbieten</string>
+    <string name="screen_edit_bag">Paket bearbeiten</string>
+    <string name="save_changes">Änderungen speichern</string>
+    <string name="take_offline">Offline nehmen</string>
+    <string name="put_online">Wieder online stellen</string>
+    <string name="bag_is_offline">Dieses Paket ist offline: Kunden sehen es nicht.</string>
+    <string name="edit_bag">Bearbeiten</string>
+    <string name="error_bag_load_failed">Dieses Paket konnte nicht geladen werden.</string>
+    <string name="error_bag_quantity_below_reserved">Es sind schon mehr Pakete reserviert. Wähle eine höhere Anzahl.</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="error_bag_photo_empty">Füge ein Foto hinzu.</string>
+    <string name="error_bag_photo_failed">Das Foto konnte nicht gelesen werden. Wähle ein anderes Foto.</string>
+    <string name="error_bag_title_empty">Gib einen Titel ein.</string>
+    <string name="error_bag_price_invalid">Gib einen Preis über 0 ein.</string>
+    <string name="error_bag_original_invalid">Gib den ursprünglichen Wert ein.</string>
+    <string name="error_bag_original_too_low">Muss höher sein als der Preis.</string>
+    <string name="error_bag_quantity_invalid">Gib eine Anzahl von mindestens 1 ein.</string>
+    <string name="error_bag_pickup_start_empty">Wähle eine Startzeit.</string>
+    <string name="error_bag_pickup_end_empty">Wähle eine Endzeit.</string>
+    <string name="error_bag_pickup_end_before_start">Muss nach der Startzeit liegen.</string>
+    <string name="error_bag_pickup_past">Diese Uhrzeit ist heute schon vorbei.</string>
+    <string name="error_bag_no_store">Erstelle zuerst dein Geschäft unter Mein Geschäft.</string>
+    <string name="error_bag_save_failed">Dein Paket konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="error_bag_saved_offline">Kein Internet. Dein Paket wird angeboten, sobald du wieder verbunden bist.</string>
+
+    <!-- Kaart -->
+    <string name="location_title">Wo suchst du Pakete?</string>
+    <string name="location_customer_explain">SaveBite zeigt Pakete von Geschäften in deiner Nähe. Dafür brauchen wir deinen Standort. Wir verwenden ihn nur, um Pakete in der Nähe zu suchen.</string>
+    <string name="location_customer_approximate">Du teilst nur deinen ungefähren Standort. Die Entfernungen zu den Geschäften können deshalb abweichen.</string>
+    <string name="location_continue_approximate">Mit ungefährem Standort fortfahren</string>
+    <string name="location_customer_rationale">Ohne deinen Standort weiß SaveBite nicht, welche Pakete in der Nähe sind. Gib Zugriff oder setze unten selbst eine Markierung.</string>
+    <string name="location_customer_denied_forever">Der Zugriff auf deinen Standort wurde abgelehnt. Schalte ihn in den App-Einstellungen ein oder setze unten selbst eine Markierung.</string>
+    <string name="location_pin_hint">Tippe auf der Karte dorthin, wo du Pakete suchen willst. Danach kannst du die Markierung verschieben.</string>
+    <string name="location_use_pin">Um diese Markierung suchen</string>
+    <string name="location_loading">Dein Standort wird bestimmt…</string>
+    <string name="map_my_location">Dein Standort</string>
+    <string name="map_no_bags">Im Moment sind keine Pakete verfügbar. Schau später noch einmal vorbei.</string>
+    <string name="map_view_store">Ansehen</string>
+    <string name="error_map_load_failed">Die Pakete konnten nicht geladen werden. Prüfe deine Internetverbindung.</string>
+
+    <!-- Ontdekken -->
+    <string name="discover_nearby">Pakete in der Nähe von %1$s</string>
+    <string name="discover_nearby_unknown">Pakete in der Nähe</string>
+    <string name="discover_no_bags">Im Moment gibt es keine Pakete in der Nähe. Schau später noch einmal vorbei.</string>
+    <string name="discover_left">%1$d übrig</string>
+    <string name="discover_distance">%1$s km</string>
+    <string name="error_discover_load_failed">Die Pakete konnten nicht geladen werden. Versuche es später erneut.</string>
+
+    <!-- Pakketdetail -->
+    <string name="screen_bag_detail">Paket</string>
+    <string name="detail_address_loading">Adresse wird geladen…</string>
+    <string name="detail_address_failed">Die Adresse konnte nicht geladen werden. Das Geschäft ist aber auf der Karte.</string>
+    <string name="detail_offline">Das Geschäft bietet dieses Paket nicht mehr an.</string>
+    <string name="detail_pickup_over">Die Abholzeit dieses Pakets ist vorbei.</string>
+    <string name="detail_sold_out">Dieses Paket ist ausverkauft.</string>
+    <string name="quantity_less">Eins weniger</string>
+    <string name="quantity_more">Eins mehr</string>
+    <string name="reserve_for">Für %1$s reservieren</string>
+    <string name="error_reserve_not_enough">Es sind nicht mehr genug Pakete übrig. Wähle eine niedrigere Anzahl.</string>
+    <string name="error_reserve_not_available">Dieses Paket ist nicht mehr verfügbar.</string>
+    <string name="error_reserve_failed">Die Reservierung hat nicht geklappt. Versuche es erneut.</string>
+    <string name="reserved_title">Reserviert!</string>
+    <string name="reserved_show_code">Zeige diesen Abholcode im Geschäft.</string>
+    <string name="reserved_bags">%1$d × %2$s</string>
+    <string name="reserved_total">Gesamt %1$s</string>
+    <string name="reserved_done">Fertig</string>
+    <string name="reserved_to_orders">Zu Bestellungen</string>
+
+    <!-- Bestellingen -->
+    <string name="orders_empty">Du hast noch keine Reservierungen.</string>
+    <string name="orders_active">Aktiv</string>
+    <string name="orders_past">Früher</string>
+    <string name="orders_code">Abholcode %1$s</string>
+    <string name="status_reserved">Reserviert</string>
+    <string name="status_collected">Abgeholt</string>
+    <string name="status_cancelled">Storniert</string>
+    <string name="status_expired">Abgelaufen</string>
+    <string name="cancel_reservation">Stornieren</string>
+    <string name="cancel_busy">Wird storniert…</string>
+    <string name="cancel_title">Reservierung stornieren?</string>
+    <string name="cancel_question">%1$d × %2$s bei %3$s. Die Pakete werden wieder für andere frei.</string>
+    <string name="cancel_confirm">Stornieren</string>
+    <string name="cancel_keep">Behalten</string>
+    <string name="error_cancel_too_late">Stornieren ist nicht mehr möglich: Die Abholzeit hat begonnen oder die Reservierung ist schon abgeschlossen.</string>
+    <string name="screen_code_check">Code prüfen</string>
+    <string name="label_pickup_code">Abholcode</string>
+    <string name="pickup_code_placeholder">z. B. K7RX4P</string>
+    <string name="code_search">Suchen</string>
+    <string name="code_searching">Suche läuft…</string>
+    <string name="code_mark_collected">Abgeholt</string>
+    <string name="code_collected">Als abgeholt markiert. Du kannst den nächsten Code eingeben.</string>
+    <string name="error_code_length">Ein Abholcode hat 6 Zeichen.</string>
+    <string name="error_code_not_found">Diesen Code gibt es in deinem Geschäft nicht.</string>
+    <string name="error_code_already_collected">Diese Reservierung wurde schon abgeholt.</string>
+    <string name="error_code_cancelled">Diese Reservierung wurde storniert.</string>
+    <string name="error_code_not_reserved">Diese Reservierung wurde inzwischen storniert oder abgeholt.</string>
+    <string name="error_code_search_failed">Der Code konnte nicht gesucht werden. Versuche es erneut.</string>
+    <string name="error_collect_failed">Das Markieren als abgeholt hat nicht geklappt. Versuche es erneut.</string>
+    <string name="error_cancel_failed">Das Stornieren hat nicht geklappt. Versuche es erneut.</string>
+
+    <!-- QR-code -->
+    <string name="qr_code">QR-Code deines Abholcodes</string>
+    <string name="scan_qr">QR-Code scannen</string>
+    <string name="scan_prompt">Richte die Kamera auf den QR-Code des Kunden.</string>
+    <string name="scan_permission_rationale">Um einen QR-Code zu scannen, braucht SaveBite Zugriff auf deine Kamera. Du kannst den Code auch eintippen.</string>
+    <string name="scan_permission_denied_forever">Der Zugriff auf die Kamera wurde abgelehnt. Schalte ihn in den App-Einstellungen ein oder tippe den Code ein.</string>
+
+    <!-- Favorieten -->
+    <string name="favorites_empty">Du hast noch keine Lieblingsgeschäfte. Tippe bei einem Paket auf das Herz, um das Geschäft zu speichern.</string>
+    <string name="favorite_add">Als Favorit speichern</string>
+    <string name="favorite_remove">Aus Favoriten entfernen</string>
+
+</resources>
