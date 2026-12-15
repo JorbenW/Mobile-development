@@ -1,15 +1,27 @@
 package edu.ap.savebite
 
+import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import edu.ap.savebite.data.model.ThemeMode
+import edu.ap.savebite.ui.AppViewModel
 import edu.ap.savebite.ui.SaveBiteApp
 import edu.ap.savebite.ui.theme.SaveBiteTheme
 import org.osmdroid.config.Configuration
 import java.io.File
 
-class MainActivity : ComponentActivity() {
+/** AppCompatActivity, because AppCompat changes the language of the app. */
+class MainActivity : AppCompatActivity() {
+    private val appViewModel: AppViewModel by viewModels { AppViewModel.Factory }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -25,7 +37,20 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
         setContent {
-            SaveBiteTheme {
+            val themeMode by appViewModel.themeMode.collectAsStateWithLifecycle()
+            val darkTheme = when (themeMode) {
+                // DataStore is read in a moment; until then only the window background shows
+                null -> return@setContent
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            // Dark icons in the status bar on a light theme, and the other way around
+            LaunchedEffect(darkTheme) {
+                val style = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+            SaveBiteTheme(darkTheme) {
                 SaveBiteApp()
             }
         }

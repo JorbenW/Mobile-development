@@ -21,4 +21,5 @@ class AppContainer(context: Context) {
     val favoriteRepository = FavoriteRepository(database.favoriteStoreDao())
     val photoConverter = PhotoConverter(context.contentResolver)
     val locationRepository = LocationRepository(context)
+    val settingsRepository = SettingsRepository(context)
 }

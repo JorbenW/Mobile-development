@@ -1,6 +1,5 @@
 package edu.ap.savebite.ui.discover
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,10 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,11 +38,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import edu.ap.savebite.R
 import edu.ap.savebite.data.model.StoreCategory
+import edu.ap.savebite.ui.components.ChoiceChip
 import edu.ap.savebite.ui.components.ErrorMessage
 import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.StatusBadge
 import edu.ap.savebite.ui.components.hardShadow
-import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
 import edu.ap.savebite.ui.theme.PhotoPeach
 
@@ -109,13 +105,13 @@ private fun Filters(
 ) {
     Column(Modifier.padding(top = 4.dp)) {
         FilterRow {
-            Choice(
+            ChoiceChip(
                 text = stringResource(R.string.filter_any_distance),
                 selected = filters.maxDistanceKm == null,
                 onClick = { onMaxDistanceChange(null) }
             )
             DiscoverViewModel.DISTANCES_KM.forEach { km ->
-                Choice(
+                ChoiceChip(
                     text = stringResource(R.string.filter_distance, km),
                     selected = filters.maxDistanceKm == km,
                     onClick = { onMaxDistanceChange(km) }
@@ -123,13 +119,13 @@ private fun Filters(
             }
         }
         FilterRow {
-            Choice(
+            ChoiceChip(
                 text = stringResource(R.string.filter_all_categories),
                 selected = filters.category == null,
                 onClick = { onCategoryChange(null) }
             )
             StoreCategory.entries.forEach { category ->
-                Choice(
+                ChoiceChip(
                     text = stringResource(category.label),
                     selected = filters.category == category,
                     onClick = { onCategoryChange(category) }
@@ -145,23 +141,6 @@ private fun FilterRow(content: @Composable RowScope.() -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.horizontalScroll(rememberScrollState()),
         content = content
-    )
-}
-
-@Composable
-private fun Choice(text: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = { Text(text) },
-        shape = CircleShape,
-        colors = FilterChipDefaults.filterChipColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-            labelColor = MaterialTheme.colorScheme.onSurface,
-            selectedContainerColor = Mustard,
-            selectedLabelColor = Ink
-        ),
-        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline)
     )
 }
 

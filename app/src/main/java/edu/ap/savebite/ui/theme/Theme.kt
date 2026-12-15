@@ -90,7 +90,7 @@ private val SaveBiteShapes = Shapes(
     extraLarge = RoundedCornerShape(20.dp)
 )
 
-/** Follows the light or dark setting of the device (G4). */
+/** Light or dark (G4); MainActivity passes the choice of the user in Profiel. */
 @Composable
 fun SaveBiteTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(

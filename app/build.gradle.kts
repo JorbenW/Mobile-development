@@ -36,6 +36,10 @@ android {
     buildFeatures {
         compose = true
     }
+    androidResources {
+        // The languages of the values folders, for the language setting of the phone
+        generateLocaleConfig = true
+    }
 }
 
 dependencies {
@@ -73,4 +77,8 @@ dependencies {
     implementation(libs.play.services.location)
     // Make and scan the QR code of a pickup code (ADR 0007)
     implementation(libs.zxing.android.embedded)
+    // Theme of the app (lab DataStore)
+    implementation(libs.androidx.datastore.preferences)
+    // Language of the app, also before Android 13
+    implementation(libs.androidx.appcompat)
 }

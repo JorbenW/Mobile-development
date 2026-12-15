@@ -248,4 +248,13 @@
     <string name="favorite_add">Ajouter aux favoris</string>
     <string name="favorite_remove">Retirer des favoris</string>
 
+    <!-- Profiel -->
+    <string name="screen_profile">Profil</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_system">Comme le téléphone</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="error_profile_failed">Ton profil n\'a pas pu être chargé. Réessaie plus tard.</string>
+
 </resources>

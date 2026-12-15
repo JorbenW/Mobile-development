@@ -248,4 +248,13 @@
     <string name="favorite_add">Als Favorit speichern</string>
     <string name="favorite_remove">Aus Favoriten entfernen</string>
 
+    <!-- Profiel -->
+    <string name="screen_profile">Profil</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_theme">Design</string>
+    <string name="settings_system">Wie Telefon</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="error_profile_failed">Dein Profil konnte nicht geladen werden. Versuche es später erneut.</string>
+
 </resources>
