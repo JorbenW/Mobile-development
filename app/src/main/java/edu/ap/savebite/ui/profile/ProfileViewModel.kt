@@ -37,9 +37,9 @@ data class ProfileUiState(
     val role: Role? = null,
     /** Bags this customer collected, or that were collected at this store; null while unknown. */
     val collectedBags: Int? = null,
-    /** Where the customer searches (K1): true once chosen, with the municipality when that is known (K2). */
+    /** Where the customer searches (K1): true once chosen, with the address when that is known. */
     val hasSearchLocation: Boolean = false,
-    val municipality: String? = null,
+    val searchAddress: String? = null,
     val language: AppLanguage = AppLanguage.SYSTEM,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val isLoading: Boolean = true,
@@ -127,16 +127,19 @@ class ProfileViewModel(
     private fun observeSearchLocation() {
         viewModelScope.launch {
             locationRepository.chosenLocation.collectLatest { location ->
-                _uiState.update { it.copy(hasSearchLocation = location != null, municipality = null) }
+                _uiState.update { it.copy(hasSearchLocation = location != null, searchAddress = null) }
                 if (location == null) return@collectLatest
-                val municipality = try {
-                    geocodingRepository.municipality(location.latitude, location.longitude)
+                val address = try {
+                    geocodingRepository.reverse(location.latitude, location.longitude)?.let { found ->
+                        val city = listOfNotNull(found.postcode, found.city).joinToString(" ")
+                        listOf(found.street, city).filter { it.isNotEmpty() }.joinToString(", ").ifEmpty { null }
+                    }
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
-                    Log.w(TAG, "Finding the municipality failed", e)
+                    Log.w(TAG, "Finding the address failed", e)
                     null
                 }
-                _uiState.update { it.copy(municipality = municipality) }
+                _uiState.update { it.copy(searchAddress = address) }
             }
         }
     }

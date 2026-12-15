@@ -267,6 +267,9 @@
     <string name="search_location_default">Anvers, jusqu\'à ce que tu choisisses un lieu</string>
     <string name="search_location_chosen">Choisi sur la carte</string>
     <string name="search_location_change">Modifier le lieu de recherche</string>
+    <string name="search_location_hint">Touche la carte ou tape une adresse. Une commune seule suffit aussi.</string>
+    <string name="search_location_no_address">Aucune adresse trouvée ici. Tu peux quand même chercher autour.</string>
+    <string name="search_location_confirm">Chercher autour de ce lieu</string>
     <!-- "one" is also 0 in French, but the number is shown above the text and never 0 here -->
     <plurals name="impact_customer" tools:ignore="ImpliedQuantity">
         <item quantity="one">panier sauvé de la poubelle</item>

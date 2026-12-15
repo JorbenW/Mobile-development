@@ -19,8 +19,6 @@ import org.osmdroid.util.GeoPoint
 data class LocationUiState(
     val isLoading: Boolean = false,
     @StringRes val errorMessage: Int? = null,
-    /** True once a location is set here; SearchLocationScreen then goes back. */
-    val isChosen: Boolean = false,
 )
 
 /**
@@ -30,10 +28,6 @@ data class LocationUiState(
 class LocationViewModel(private val locationRepository: LocationRepository) : ViewModel() {
     private val _uiState = MutableStateFlow(LocationUiState())
     val uiState: StateFlow<LocationUiState> = _uiState.asStateFlow()
-
-    /** Where the customer searches from now, to start the map there. */
-    val currentLocation: GeoPoint?
-        get() = locationRepository.chosenLocation.value
 
     fun hasPermission(): Boolean = locationRepository.hasPermission()
 
@@ -51,15 +45,14 @@ class LocationViewModel(private val locationRepository: LocationRepository) : Vi
                 // Location of the device turned off: the customer can still set a pin
                 _uiState.value = LocationUiState(errorMessage = R.string.error_location_unavailable)
             } else {
+                _uiState.value = LocationUiState()
                 locationRepository.chosenLocation.value = GeoPoint(location.latitude, location.longitude)
-                _uiState.value = LocationUiState(isChosen = true)
             }
         }
     }
 
     fun usePin(lat: Double, lon: Double) {
         locationRepository.chosenLocation.value = GeoPoint(lat, lon)
-        _uiState.value = LocationUiState(isChosen = true)
     }
 
     companion object {

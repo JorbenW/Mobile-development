@@ -16,4 +16,8 @@ data class CachedAddress(
     val postcode: String?,
     val city: String?,
     val fetchedAt: Long,
-)
+) {
+    /** "Meir 1", or empty when there is no street here. */
+    val street: String
+        get() = listOfNotNull(road, houseNumber).joinToString(" ")
+}

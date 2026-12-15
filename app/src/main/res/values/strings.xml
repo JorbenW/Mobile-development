@@ -272,6 +272,9 @@
     <string name="search_location_default">Antwerpen, tot je zelf een plek kiest</string>
     <string name="search_location_chosen">Zelf gekozen op de kaart</string>
     <string name="search_location_change">Zoeklocatie wijzigen</string>
+    <string name="search_location_hint">Tik op de kaart of typ een adres. Alleen een gemeente is ook goed.</string>
+    <string name="search_location_no_address">Op deze plek is geen adres gevonden. Je kan er wel rond zoeken.</string>
+    <string name="search_location_confirm">Zoek rond deze plek</string>
     <plurals name="impact_customer">
         <item quantity="one">pakket gered van de vuilnisbak</item>
         <item quantity="other">pakketten gered van de vuilnisbak</item>

@@ -102,7 +102,7 @@ fun ProfileScreen(
         uiState.collectedBags?.let { ImpactCard(it, isCustomer = uiState.role == Role.CUSTOMER) }
 
         if (uiState.role == Role.CUSTOMER) {
-            SearchLocation(uiState.hasSearchLocation, uiState.municipality, onChange = onChangeLocation)
+            SearchLocation(uiState.hasSearchLocation, uiState.searchAddress, onChange = onChangeLocation)
         }
 
         Setting(R.string.settings_language) {
@@ -258,13 +258,13 @@ private fun ImpactCard(bags: Int, isCustomer: Boolean) {
 }
 
 @Composable
-private fun SearchLocation(isChosen: Boolean, municipality: String?, onChange: () -> Unit) {
+private fun SearchLocation(isChosen: Boolean, address: String?, onChange: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(stringResource(R.string.screen_search_location), style = MaterialTheme.typography.titleMedium)
         Text(
             when {
                 !isChosen -> stringResource(R.string.search_location_default)
-                municipality != null -> municipality
+                address != null -> address
                 else -> stringResource(R.string.search_location_chosen)
             },
             style = MaterialTheme.typography.bodyLarge,

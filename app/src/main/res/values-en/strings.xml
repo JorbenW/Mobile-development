@@ -267,6 +267,9 @@
     <string name="search_location_default">Antwerp, until you choose a place yourself</string>
     <string name="search_location_chosen">Chosen on the map</string>
     <string name="search_location_change">Change search location</string>
+    <string name="search_location_hint">Tap the map or type an address. Just a town is fine too.</string>
+    <string name="search_location_no_address">No address was found here. You can still search around it.</string>
+    <string name="search_location_confirm">Search around this place</string>
     <plurals name="impact_customer">
         <item quantity="one">bag saved from the bin</item>
         <item quantity="other">bags saved from the bin</item>
