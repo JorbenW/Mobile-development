@@ -40,9 +40,6 @@ import edu.ap.savebite.ui.components.ErrorMessage
 import edu.ap.savebite.ui.components.InfoMessage
 import edu.ap.savebite.ui.components.SaveBiteButton
 import edu.ap.savebite.ui.components.SaveBiteTextField
-import edu.ap.savebite.ui.theme.Ink
-import edu.ap.savebite.ui.theme.Slate
-import edu.ap.savebite.ui.theme.Tomato
 
 @Composable
 fun LoginScreen(
@@ -68,7 +65,7 @@ fun LoginScreen(
         Text(
             stringResource(R.string.tagline),
             style = MaterialTheme.typography.bodyLarge,
-            color = Slate,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
         )
@@ -101,7 +98,7 @@ fun LoginScreen(
             enabled = !uiState.isLoading,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
-            Text(stringResource(R.string.forgot_password), color = Ink)
+            Text(stringResource(R.string.forgot_password), color = MaterialTheme.colorScheme.onSurface)
         }
 
         Spacer(Modifier.height(24.dp))
@@ -114,7 +111,7 @@ fun LoginScreen(
                         append(stringResource(R.string.screen_register))
                     }
                 },
-                color = Ink
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }
@@ -129,7 +126,7 @@ private fun Logo(modifier: Modifier = Modifier) {
         Text(
             buildAnnotatedString {
                 append("Save")
-                withStyle(SpanStyle(color = Tomato)) { append("Bite") }
+                withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) { append("Bite") }
             },
             style = MaterialTheme.typography.displaySmall.copy(fontSize = 36.sp)
         )

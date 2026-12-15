@@ -59,7 +59,6 @@ import edu.ap.savebite.ui.orders.OrdersScreen
 import edu.ap.savebite.ui.register.RegisterScreen
 import edu.ap.savebite.ui.start.StartScreen
 import edu.ap.savebite.ui.store.MyStoreScreen
-import edu.ap.savebite.ui.theme.Cream
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
 
@@ -251,7 +250,7 @@ private fun SaveBiteTopBar(title: String, onLogout: () -> Unit) {
             OutlinedIconButton(
                 onClick = onLogout,
                 shape = MaterialTheme.shapes.small,
-                border = BorderStroke(2.dp, Ink),
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.padding(end = 8.dp)
             ) {
                 Icon(
@@ -260,7 +259,7 @@ private fun SaveBiteTopBar(title: String, onLogout: () -> Unit) {
                 )
             }
         },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Cream)
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
     )
 }
 
@@ -272,7 +271,7 @@ private fun SaveBiteBottomBar(
 ) {
     Box(Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
         NavigationBar(
-            containerColor = Ink,
+            containerColor = MaterialTheme.colorScheme.inverseSurface,
             windowInsets = WindowInsets(0),
             modifier = Modifier.clip(RoundedCornerShape(20.dp))
         ) {
@@ -286,8 +285,8 @@ private fun SaveBiteBottomBar(
                         selectedIconColor = Ink,
                         selectedTextColor = Mustard,
                         indicatorColor = Mustard,
-                        unselectedIconColor = Cream,
-                        unselectedTextColor = Cream
+                        unselectedIconColor = MaterialTheme.colorScheme.inverseOnSurface,
+                        unselectedTextColor = MaterialTheme.colorScheme.inverseOnSurface
                     )
                 )
             }

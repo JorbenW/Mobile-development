@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -20,8 +21,6 @@ import edu.ap.savebite.R
 import edu.ap.savebite.ui.SaveBiteScreen
 import edu.ap.savebite.ui.components.ErrorMessage
 import edu.ap.savebite.ui.components.SaveBiteButton
-import edu.ap.savebite.ui.theme.Ink
-import edu.ap.savebite.ui.theme.Tomato
 
 @Composable
 fun StartScreen(
@@ -41,12 +40,12 @@ fun StartScreen(
     ) {
         val error = uiState.errorMessage
         if (error == null) {
-            CircularProgressIndicator(color = Tomato)
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         } else {
             ErrorMessage(stringResource(error))
             SaveBiteButton(text = stringResource(R.string.retry), onClick = viewModel::load)
             TextButton(onClick = viewModel::logout) {
-                Text(stringResource(R.string.logout), color = Ink)
+                Text(stringResource(R.string.logout), color = MaterialTheme.colorScheme.onSurface)
             }
         }
     }

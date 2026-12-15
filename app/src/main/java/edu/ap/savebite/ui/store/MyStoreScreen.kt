@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -53,11 +52,8 @@ import edu.ap.savebite.ui.components.SaveBiteButton
 import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.UseMyLocationButton
 import edu.ap.savebite.ui.components.SaveBiteTextField
-import edu.ap.savebite.ui.theme.ErrorText
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
-import edu.ap.savebite.ui.theme.Slate
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Mijn winkel (H1, H2): the merchant sets name, category and the pin of his store. */
 @Composable
@@ -75,7 +71,7 @@ fun MyStoreScreen(
 
     if (uiState.isLoading) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = Tomato)
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         }
         return
     }
@@ -114,7 +110,7 @@ fun MyStoreScreen(
             hasError = uiState.pinError != null
         )
         uiState.pinError?.let {
-            Text(stringResource(it), color = ErrorText, style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(it), color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodySmall)
         }
         // A third way to set the pin, next to tapping the map and searching the address
         UseMyLocationButton(
@@ -124,11 +120,11 @@ fun MyStoreScreen(
 
         if (uiState.isLoadingAddress) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CircularProgressIndicator(color = Tomato, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
-                Text(stringResource(R.string.address_loading), style = MaterialTheme.typography.bodySmall, color = Slate)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                Text(stringResource(R.string.address_loading), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else {
-            Text(stringResource(R.string.address_hint), style = MaterialTheme.typography.bodySmall, color = Slate)
+            Text(stringResource(R.string.address_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         uiState.addressMessage?.let { InfoMessage(stringResource(it)) }
 
@@ -186,7 +182,7 @@ private fun StoreMap(lat: Double?, lon: Double?, onPinMoved: (Double, Double) ->
             .fillMaxWidth()
             .height(230.dp)
             .clip(shape)
-            .border(2.dp, if (hasError) Tomato else Ink, shape)
+            .border(2.dp, if (hasError) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, shape)
     ) {
         OsmMap(pinLat = lat, pinLon = lon, onPinMoved = onPinMoved, modifier = Modifier.fillMaxSize())
         Text(
@@ -223,10 +219,10 @@ private fun CategoryField(selected: StoreCategory, onSelect: (StoreCategory) -> 
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 shape = MaterialTheme.shapes.small,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
-                    focusedBorderColor = Tomato,
-                    unfocusedBorderColor = Ink
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
                 ),
                 modifier = Modifier
                     .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)

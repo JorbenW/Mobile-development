@@ -37,13 +37,10 @@ import edu.ap.savebite.ui.components.PickupQrCode
 import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.StatusBadge
 import edu.ap.savebite.ui.components.hardShadow
-import edu.ap.savebite.ui.theme.Cream
 import edu.ap.savebite.ui.theme.CreamDark
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
-import edu.ap.savebite.ui.theme.Slate
 import edu.ap.savebite.ui.theme.StatusGreen
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Bestellingen (K10): active and past reservations with status and pickup code, from Room. */
 @Composable
@@ -57,26 +54,26 @@ fun OrdersScreen(viewModel: OrdersViewModel = viewModel(factory = OrdersViewMode
             text = { Text(stringResource(R.string.cancel_question, order.quantity, order.bagTitle, order.storeName)) },
             confirmButton = {
                 TextButton(onClick = viewModel::cancel) {
-                    Text(stringResource(R.string.cancel_confirm), color = Tomato)
+                    Text(stringResource(R.string.cancel_confirm), color = MaterialTheme.colorScheme.primary)
                 }
             },
             dismissButton = {
                 TextButton(onClick = viewModel::onCancelDismiss) {
-                    Text(stringResource(R.string.cancel_keep), color = Ink)
+                    Text(stringResource(R.string.cancel_keep), color = MaterialTheme.colorScheme.onSurface)
                 }
             },
-            containerColor = Cream
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
         )
     }
 
     when {
         uiState.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = Tomato)
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         }
         uiState.active.isEmpty() && uiState.past.isEmpty() -> Text(
             stringResource(R.string.orders_empty),
             style = MaterialTheme.typography.bodyLarge,
-            color = Slate,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(32.dp)
         )
@@ -122,8 +119,8 @@ private fun OrderRow(
         modifier = Modifier
             .fillMaxWidth()
             .hardShadow(cornerRadius = 16.dp)
-            .background(Color.White, shape)
-            .border(2.dp, Ink, shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest, shape)
+            .border(2.dp, MaterialTheme.colorScheme.outline, shape)
             .padding(12.dp)
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
@@ -146,11 +143,13 @@ private fun OrderRow(
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 4.sp
                 ),
+                // Always dark on mustard, also in dark mode
+                color = Ink,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Mustard, MaterialTheme.shapes.small)
-                    .border(2.dp, Ink, MaterialTheme.shapes.small)
+                    .border(2.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.small)
                     .padding(vertical = 8.dp)
             )
             PickupQrCode(order.pickupCode, Modifier.align(Alignment.CenterHorizontally))
@@ -158,7 +157,7 @@ private fun OrderRow(
             Text(
                 stringResource(R.string.orders_code, order.pickupCode),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Slate
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         if (order.canCancel) {

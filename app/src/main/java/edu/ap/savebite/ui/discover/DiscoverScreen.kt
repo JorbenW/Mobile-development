@@ -30,7 +30,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
@@ -50,8 +49,6 @@ import edu.ap.savebite.ui.components.hardShadow
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.Mustard
 import edu.ap.savebite.ui.theme.PhotoPeach
-import edu.ap.savebite.ui.theme.Slate
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Ontdekken (K2, K3, K6): available bags near the customer, nearest first, realtime, with filters. */
 @Composable
@@ -86,7 +83,7 @@ fun DiscoverScreen(
             // G3: a loading indicator until the first list arrived
             uiState.isLoading -> item {
                 Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = Tomato)
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 }
             }
             // G1: no internet or loading failed
@@ -159,12 +156,12 @@ private fun Choice(text: String, selected: Boolean, onClick: () -> Unit) {
         label = { Text(text) },
         shape = CircleShape,
         colors = FilterChipDefaults.filterChipColors(
-            containerColor = Color.White,
-            labelColor = Ink,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            labelColor = MaterialTheme.colorScheme.onSurface,
             selectedContainerColor = Mustard,
             selectedLabelColor = Ink
         ),
-        border = BorderStroke(2.dp, Ink)
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline)
     )
 }
 
@@ -175,7 +172,7 @@ private fun EmptyMessage(noMatch: Boolean, onClearFilters: () -> Unit) {
         Text(
             stringResource(if (noMatch) R.string.discover_no_match else R.string.discover_no_bags),
             style = MaterialTheme.typography.bodyLarge,
-            color = Slate,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
@@ -193,9 +190,9 @@ private fun DiscoverCard(bag: DiscoverItem, onClick: () -> Unit) {
             .fillMaxWidth()
             .hardShadow(cornerRadius = 16.dp)
             .clip(shape)
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
             .clickable(onClick = onClick)
-            .border(2.dp, Ink, shape)
+            .border(2.dp, MaterialTheme.colorScheme.outline, shape)
             .padding(10.dp)
     ) {
         BagPhoto(bag)
@@ -204,7 +201,7 @@ private fun DiscoverCard(bag: DiscoverItem, onClick: () -> Unit) {
                 Text(
                     bag.storeName,
                     style = MaterialTheme.typography.labelMedium,
-                    color = Slate,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -223,7 +220,7 @@ private fun DiscoverCard(bag: DiscoverItem, onClick: () -> Unit) {
                 Text(
                     bag.originalValue,
                     style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.LineThrough),
-                    color = Slate
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Text(stringResource(R.string.pickup_window, bag.pickupWindow), style = MaterialTheme.typography.bodyMedium)
@@ -238,7 +235,7 @@ private fun DiscoverCard(bag: DiscoverItem, onClick: () -> Unit) {
 @Composable
 private fun BagPhoto(bag: DiscoverItem) {
     val shape = MaterialTheme.shapes.small
-    val modifier = Modifier.size(72.dp).clip(shape).border(2.dp, Ink, shape)
+    val modifier = Modifier.size(72.dp).clip(shape).border(2.dp, MaterialTheme.colorScheme.outline, shape)
     if (bag.photo != null) {
         Image(
             bitmap = bag.photo.asImageBitmap(),

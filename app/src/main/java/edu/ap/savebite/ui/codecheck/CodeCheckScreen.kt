@@ -29,7 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -50,7 +49,6 @@ import edu.ap.savebite.ui.components.SaveBiteButton
 import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.SaveBiteTextField
 import edu.ap.savebite.ui.components.hardShadow
-import edu.ap.savebite.ui.theme.Ink
 
 /** Code controleren (H6): type or scan (X1) the pickup code, see the reservation, mark it as collected. */
 @OptIn(ExperimentalPermissionsApi::class)
@@ -105,7 +103,7 @@ fun CodeCheckScreen(
             OutlinedIconButton(
                 onClick = onBack,
                 shape = MaterialTheme.shapes.small,
-                border = BorderStroke(2.dp, Ink),
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.size(44.dp)
             ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
@@ -154,8 +152,8 @@ fun CodeCheckScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .hardShadow(cornerRadius = 16.dp)
-                    .background(Color.White, shape)
-                    .border(2.dp, Ink, shape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerLowest, shape)
+                    .border(2.dp, MaterialTheme.colorScheme.outline, shape)
                     .padding(12.dp)
             ) {
                 Text(

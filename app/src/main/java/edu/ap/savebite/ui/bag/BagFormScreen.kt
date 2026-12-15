@@ -47,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -72,11 +71,8 @@ import edu.ap.savebite.ui.components.PermissionRefused
 import edu.ap.savebite.ui.components.SaveBiteButton
 import edu.ap.savebite.ui.components.SaveBiteSecondaryButton
 import edu.ap.savebite.ui.components.SaveBiteTextField
-import edu.ap.savebite.ui.theme.ErrorBackground
-import edu.ap.savebite.ui.theme.ErrorText
 import edu.ap.savebite.ui.theme.Ink
 import edu.ap.savebite.ui.theme.PhotoPeach
-import edu.ap.savebite.ui.theme.Tomato
 
 /** Which time picker is open. */
 private enum class PickupField { START, END }
@@ -137,7 +133,7 @@ fun BagFormScreen(
             OutlinedIconButton(
                 onClick = onBack,
                 shape = MaterialTheme.shapes.small,
-                border = BorderStroke(2.dp, Ink),
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.size(44.dp)
             ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
@@ -150,7 +146,7 @@ fun BagFormScreen(
 
         if (uiState.isLoading) {
             Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Tomato)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
             return@Column
         }
@@ -297,7 +293,7 @@ fun BagFormScreen(
 @Composable
 private fun PhotoBox(uiState: BagFormUiState, onClick: () -> Unit) {
     val shape = MaterialTheme.shapes.medium
-    val borderColor = if (uiState.photoError != null) Tomato else Ink
+    val borderColor = if (uiState.photoError != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -317,14 +313,19 @@ private fun PhotoBox(uiState: BagFormUiState, onClick: () -> Unit) {
             }
     ) {
         when {
-            uiState.isProcessingPhoto -> CircularProgressIndicator(color = Tomato, strokeWidth = 2.dp)
+            uiState.isProcessingPhoto -> CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, strokeWidth = 2.dp)
             uiState.photo != null -> Image(
                 bitmap = uiState.photo.asImageBitmap(),
                 contentDescription = stringResource(R.string.bag_photo),
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().border(2.dp, Ink, shape)
+                modifier = Modifier.fillMaxSize().border(2.dp, MaterialTheme.colorScheme.outline, shape)
             )
-            else -> Text(stringResource(R.string.add_photo), style = MaterialTheme.typography.labelMedium)
+            // The peach background is light in both themes
+            else -> Text(
+                stringResource(R.string.add_photo),
+                style = MaterialTheme.typography.labelMedium,
+                color = Ink
+            )
         }
     }
 }
@@ -347,15 +348,15 @@ private fun TimeField(
                 .fillMaxWidth()
                 .height(56.dp)
                 .clip(shape)
-                .background(if (errorMessage != null) ErrorBackground else Color.White)
-                .border(2.dp, if (errorMessage != null) Tomato else Ink, shape)
+                .background(if (errorMessage != null) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainerLowest)
+                .border(2.dp, if (errorMessage != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, shape)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp)
         ) {
             Text(
                 text = minutes?.let(::formatTime).orEmpty(),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Ink
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
         errorMessage?.let { FieldError(it, Modifier.padding(start = 16.dp, top = 4.dp)) }
@@ -364,7 +365,7 @@ private fun TimeField(
 
 @Composable
 private fun FieldError(text: String, modifier: Modifier = Modifier) {
-    Text(text, color = ErrorText, style = MaterialTheme.typography.bodySmall, modifier = modifier)
+    Text(text, color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodySmall, modifier = modifier)
 }
 
 /**
@@ -392,11 +393,11 @@ private fun TimePickerDialog(initialMinutes: Int, onConfirm: (Int) -> Unit, onDi
         properties = DialogProperties(usePlatformDefaultWidth = false),
         confirmButton = {
             TextButton(onClick = { onConfirm(state.hour * 60 + roundToStep(state.minute)) }) {
-                Text(stringResource(R.string.ok), color = Ink)
+                Text(stringResource(R.string.ok), color = MaterialTheme.colorScheme.onSurface)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = Ink) }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = MaterialTheme.colorScheme.onSurface) }
         },
         text = { TimePicker(state = state) }
     )
